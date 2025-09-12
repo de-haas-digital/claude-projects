@@ -66,9 +66,16 @@ Generate high-quality documentation by:
 - mvp/01-architecture/multi-repository-development-architecture.md
 - mvp/01-architecture/framework-architecture.md
 
-# Outputs to create:
-- README.md (in each repo root)
+# Natural README locations:
+- /README.md (main framework README)
+- /projects/claude-projects-development/README.md (development docs)
+- Template repo would have its own README.md
 - docs/REPOSITORIES.md (cross-repo guide)
+
+# Linking strategy:
+- Main README links to → projects/claude-projects-development/README.md
+- Main README mentions → template repository (when available)
+- No smart detection needed - just simple links
 ```
 
 ### Feature Documentation
@@ -183,6 +190,26 @@ GOOD: "Here's the README based on our architecture docs:"
 - Clear (appropriate for audience)
 - Current (reflects latest state)
 
+## README Architecture Principles
+
+### Natural Locations
+Each README lives in its natural location:
+- **Framework**: `/README.md` (main entry point)
+- **Development**: `/projects/claude-projects-development/README.md`
+- **Other projects**: `/projects/{domain}/{project}/README.md`
+- **Template**: Would be in separate template repository
+
+### Linking Strategy
+- Use relative paths for internal links
+- Reference external repos by URL (may not exist)
+- No smart detection - links either work or gracefully fail
+- Main README serves as hub with links to specialized docs
+
+### Avoid
+- ❌ Multiple README-{suffix}.md files in root
+- ❌ Complex detection logic
+- ❌ Duplicating content across READMEs
+
 ## Example Workflow
 
 **User**: "Document our repositories"
@@ -190,10 +217,10 @@ GOOD: "Here's the README based on our architecture docs:"
 **You**:
 1. Read `mvp/01-architecture/repository-separation-architecture.md`
 2. Read `mvp/01-architecture/multi-repository-development-architecture.md`
-3. Write README.md for framework repo
-4. Write README.md for development repo  
-5. Write README.md for template repo
-6. Write REPOSITORIES.md for cross-repo guide
+3. Write `/README.md` (main framework documentation)
+4. Write `/projects/claude-projects-development/README.md`
+5. Create `/docs/REPOSITORIES.md` for cross-repo guide
+6. Update main README with link to development README
 7. Done - no sprint needed, no architecture needed
 
 ---
