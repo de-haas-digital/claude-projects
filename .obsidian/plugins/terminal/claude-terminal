@@ -36,33 +36,28 @@ echo -e "${BLUE}     ═══════════════════�
 
 echo ""
 
-# CRITICAL INSTRUCTION - Simplified colors
+# Welcome message with quick start
 echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
 echo ""
-echo -e "     ${ORANGE}${BOLD}🎯 IMPORTANT: Choose Your Domain with the output-style command!${NC}"
+echo -e "     ${ORANGE}${BOLD}🚀 Welcome to Claude Projects!${NC}"
 echo ""
-echo -e "     ${WHITE}Type this command first:  ${ORANGE}/output-style${NC}"
-echo ""
-echo -e "     ${WHITE}This cycles through available domains. Or use:${NC}"
-echo -e "     ${ORANGE}/output-style development     ${WHITE}(for building features)${NC}"
-echo -e "     ${ORANGE}/output-style setup           ${WHITE}(for configuring tools)${NC}"
-echo -e "     ${ORANGE}/output-style research        ${WHITE}(for research & analysis)${NC}"
+echo -e "     ${WHITE}Start with:  ${ORANGE}/output-style${NC}  ${WHITE}(cycles through domains)${NC}"
+echo -e "     ${WHITE}Or jump to:  ${ORANGE}/output-style [domain-name]${NC}"
 echo ""
 echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
 echo ""
 
-# Available Domains Reference (smaller, secondary)
+# Available Domains with descriptions
 echo ""
-echo -e "     ${WHITE}${BOLD}Available Domains:${NC}"
-echo -e "     ${BLUE}─────────────────────────────────────────────────${NC}"
-echo -e "     ${WHITE}development         - Build features & fixes${NC}"
-echo -e "     ${WHITE}setup               - Configure tools & env${NC}"
-echo -e "     ${WHITE}research-innovation - Research & innovation${NC}"
+echo -e "     ${WHITE}${BOLD}Available Output Styles:${NC}"
+echo -e "     ${BLUE}─────────────────────────────────────────────────────────────────${NC}"
+echo -e "     ${ORANGE}claude-projects-builder${NC}  ${WHITE}- Build output-styles & architectures${NC}"
+echo -e "     ${ORANGE}app-prototyping-rapid${NC}    ${WHITE}- Rapid web app prototypes${NC}"
+echo -e "     ${ORANGE}deep-research${NC}            ${WHITE}- AI-powered research workflows${NC}"
+echo -e "     ${ORANGE}documentation-writer${NC}     ${WHITE}- Create technical documentation${NC}"
 echo ""
 
-# Quick reminder
-echo -e "     ${ORANGE}▶ Remember: Start with /output-style to choose your domain${NC}"
-echo ""
+
 echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
 echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
 echo ""

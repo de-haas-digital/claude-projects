@@ -184,10 +184,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/test-user-prompt.sh",
-            "timeout": 2,
-            "name": "test-user-prompt-hook",
-            "description": "Simple test to verify UserPromptSubmit hook works"
+            "command": ".claude/hooks/auto-switch-injector.sh",
+            "timeout": 5,
+            "name": "auto-domain-switch",
+            "description": "Automatically switches to correct output-style based on domain detection"
           }
         ]
       }
