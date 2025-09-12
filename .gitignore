@@ -1,0 +1,53 @@
+# Private content - not for public distribution
+# These exist locally for development but shouldn't be in public repo
+
+# Private development project
+projects/claude-projects-development/
+
+# Private builder components
+.claude/output-styles/claude-projects-builder.md
+.claude/agents/subagent-builder.md
+.claude/agents/validation-specialist.md
+.claude/agents/documentation-generator.md
+.claude/agents/hook-manager.md
+
+# Private operations
+ops/
+builder/
+
+# Private hooks (keep only basic ones public)
+.claude/hooks/pre-builder-*.sh
+.claude/hooks/pre-parallel-chains.sh
+.claude/hooks/post-chains-quality-gate.sh
+.claude/hooks/auto-switch-injector.sh
+.claude/hooks/pre-task-interface-validation.sh
+.claude/hooks/post-architecture-docs-sync.sh
+.claude/hooks/post-build-completion-check.sh
+
+# Private commands
+.claude/commands/builder-*.md
+
+# Private scripts
+.claude/scripts/
+
+# Local settings
+.claude/settings.local.json
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Node modules (if any)
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Obsidian workspace (user-specific)
+.obsidian/workspace.json
