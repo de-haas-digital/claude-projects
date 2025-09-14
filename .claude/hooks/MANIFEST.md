@@ -2,23 +2,32 @@
 
 ## Repository Assignment
 
-This MANIFEST defines which hooks belong in which repository for the claude-projects framework.
+This MANIFEST defines which hooks belong in which repository based on their domain component.
+
+### Naming Convention
+All hooks follow the pattern: `{lifecycle}-{domain}-{action}[-{target}].sh`
+
+The **domain** component determines repository assignment:
+- `framework` → Public repository
+- `builder`, `research`, `prototype` → Private repository
 
 ### Public Repository: `claude-projects/framework`
 
-These hooks provide core framework functionality required by all users:
+These hooks provide core framework functionality required by all users (domain: `framework`):
 
 ```
-post-framework-docs-sync.sh
-post-framework-validation-trigger.sh
-pre-framework-structure-validate.sh
-stop-framework-quality-gate.sh
-auto-switch-injector.sh
-pre-domain-boundary-check.sh
-post-write-trigger-docs-update.sh
+prompt-framework-trigger-switch.sh          # Auto-switches output styles based on context
+post-framework-sync-docs.sh                 # Syncs documentation after changes
+post-framework-trigger-validation.sh        # Triggers validation after operations
+pre-framework-validate-structure.sh         # Validates project structure before operations
+pre-framework-validate-sprint-naming.sh     # Validates sprint naming conventions
+stop-framework-check-quality.sh             # Quality checks at session end
+pre-framework-check-boundary.sh             # Checks domain boundaries before operations
+post-framework-trigger-docs.sh              # Triggers documentation updates after writes
 ```
 
-**Count**: 7 hooks
+**Count**: 8 hooks
+**Domain**: framework
 **Purpose**: Universal framework operations
 **Access**: Public
 
@@ -26,29 +35,31 @@ post-write-trigger-docs-update.sh
 
 These hooks contain proprietary methodologies and internal tools:
 
-#### Claude-Projects-Builder Domain
+#### Claude-Projects-Builder Domain (domain: `builder`)
 ```
-pre-cpb-sprint-enforce.sh
-post-cpb-parallel-monitor.sh
-pre-builder-self-modification.sh
-pre-task-validate-subagent.sh
+pre-builder-enforce-sprint.sh               # Enforces sprint creation for architectural work
+post-builder-monitor-parallel.sh            # Monitors parallel task execution
+pre-builder-guard-modification.sh           # Guards against self-modification
+pre-builder-validate-subagent.sh            # Validates subagent usage patterns
 ```
 
 **Count**: 4 hooks
+**Domain**: builder
 **Purpose**: Internal development workflow
 **Access**: Private (internal team only)
 
-#### Deep-Research Domain
+#### Deep-Research Domain (domain: `research`)
 ```
-pre-plan-research.sh
-plan-to-search-transition.sh
-search-citation-guardian.sh
-knowledge-base-integrity.sh
-post-search-quality-gate.sh
-post-validate-research-iteration.sh
+pre-research-validate-plan.sh               # Validates research planning phase
+post-research-check-transition.sh           # Checks phase transitions
+pre-research-guard-citations.sh             # Guards citation integrity
+post-research-validate-knowledge.sh         # Validates knowledge graph updates
+post-research-check-quality.sh              # Quality gates for search results
+post-research-validate-iteration.sh         # Validates research iterations
 ```
 
 **Count**: 6 hooks
+**Domain**: research
 **Purpose**: Proprietary research methodology
 **Access**: Private (competitive advantage)
 
@@ -66,12 +77,24 @@ post-validate-research-iteration.sh
 
 ## Validation
 
-Total hooks: 17
-- Public: 7 (41%)
-- Private: 10 (59%)
+Total hooks: 18
+- Public: 8 (44%)
+- Private: 10 (56%)
+
+## Migration Status
+
+### Sprint 57 Update
+- **Status**: ✅ Migration Complete
+- **Old hooks**: Removed (backed up to `.claude/hooks/backup-sprint-57/`)
+- **New hooks**: All 18 hooks using mandatory domain components
+- **settings.json**: Updated to use new hook names
 
 ## Last Updated
 
-Sprint 56 - Hooks Optimization
+Sprint 57 - Hook Naming Improvements
 Date: 2025-01-14
-Version: 1.0.0
+Version: 2.0.0
+
+### Change Log
+- v2.0.0 (Sprint 57): Mandatory domain naming convention
+- v1.0.1 (Sprint 56): Initial MANIFEST creation

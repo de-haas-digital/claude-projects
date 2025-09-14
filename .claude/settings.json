@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-task-validate-subagent.sh",
+            "command": ".claude/hooks/pre-builder-validate-subagent.sh",
             "timeout": 3,
             "name": "task-subagent-validation",
             "description": "Validates correct subagent usage patterns"
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-builder-self-modification.sh",
+            "command": ".claude/hooks/pre-builder-guard-modification.sh",
             "timeout": 10,
             "name": "builder-self-modification-check",
             "description": "Validates changes to claude-projects-builder follow 5-phase workflow"
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-cpb-sprint-enforce.sh",
+            "command": ".claude/hooks/pre-builder-enforce-sprint.sh",
             "timeout": 10,
             "name": "cpb-sprint-enforcement",
             "description": "Enforces sprint creation for claude-projects-builder architectural work"
@@ -42,35 +42,42 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-framework-structure-validate.sh",
+            "command": ".claude/hooks/pre-framework-validate-structure.sh",
             "timeout": 15,
             "name": "framework-structure-validation",
             "description": "Validates project structure follows framework standards"
           },
           {
             "type": "command",
-            "command": ".claude/hooks/pre-plan-research.sh",
+            "command": ".claude/hooks/pre-framework-validate-sprint-naming.sh",
+            "timeout": 10,
+            "name": "framework-sprint-naming",
+            "description": "Framework sprint naming convention validation (sprint-{N}-{kebab-case-context})"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/pre-research-validate-plan.sh",
             "timeout": 10,
             "name": "deep-research-plan-validation",
             "description": "Validates research prerequisites before planning phase"
           },
           {
             "type": "command",
-            "command": ".claude/hooks/plan-to-search-transition.sh",
+            "command": ".claude/hooks/post-research-check-transition.sh",
             "timeout": 15,
             "name": "deep-research-search-transition",
             "description": "Manages transition from planning to search execution"
           },
           {
             "type": "command",
-            "command": ".claude/hooks/search-citation-guardian.sh",
+            "command": ".claude/hooks/pre-research-guard-citations.sh",
             "timeout": 5,
             "name": "deep-research-citation-monitor",
             "description": "Monitors citation standards during searches"
           },
           {
             "type": "command",
-            "command": ".claude/hooks/knowledge-base-integrity.sh",
+            "command": ".claude/hooks/post-research-validate-knowledge.sh",
             "timeout": 10,
             "name": "deep-research-knowledge-integrity",
             "description": "Maintains hierarchical structure integrity"
@@ -84,7 +91,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/post-cpb-parallel-monitor.sh",
+            "command": ".claude/hooks/post-builder-monitor-parallel.sh",
             "timeout": 15,
             "name": "cpb-parallel-execution-monitor",
             "description": "Monitor parallel task execution patterns and provide optimization guidance for claude-projects-builder"
@@ -96,21 +103,21 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/post-framework-validation-trigger.sh",
+            "command": ".claude/hooks/post-framework-trigger-validation.sh",
             "timeout": 5,
             "name": "framework-validation-trigger",
             "description": "Framework validation trigger for critical components (replaces 3 redundant hooks)"
           },
           {
             "type": "command",
-            "command": ".claude/hooks/post-search-quality-gate.sh",
+            "command": ".claude/hooks/post-research-check-quality.sh",
             "timeout": 20,
             "name": "deep-research-search-quality",
             "description": "Enforces search quality standards before validation"
           },
           {
             "type": "command",
-            "command": ".claude/hooks/post-validate-research-iteration.sh",
+            "command": ".claude/hooks/post-research-validate-iteration.sh",
             "timeout": 25,
             "name": "deep-research-iteration-logic",
             "description": "Triggers knowledge base expansion after validation"
@@ -123,7 +130,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/auto-switch-injector.sh",
+            "command": ".claude/hooks/prompt-framework-trigger-switch.sh",
             "timeout": 5,
             "name": "auto-domain-switch",
             "description": "Automatically switches to correct output-style based on domain detection"
@@ -137,7 +144,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/stop-framework-quality-gate.sh",
+            "command": ".claude/hooks/stop-framework-check-quality.sh",
             "timeout": 5,
             "name": "framework-quality-gate",
             "description": "Framework quality gate that triggers validation-specialist"
