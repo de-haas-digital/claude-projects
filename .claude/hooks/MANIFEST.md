@@ -25,11 +25,13 @@ The **domain** component determines repository assignment:
 
 These hooks provide functionality for framework users (domains: `framework` and `research`):
 
-#### Framework Domain Hooks (8)
+#### Framework Domain Hooks (10)
 ```
 prompt-framework-trigger-switch.sh          # Auto-switches output styles based on context
 post-framework-sync-docs.sh                 # Syncs documentation after changes
 post-framework-trigger-validation.sh        # Triggers validation after operations
+post-framework-sprint-closedown.sh          # Triggers automatic closedown after validation
+post-framework-design-approval-gate.sh      # Triggers design approval gate when 3+ docs in 01-architecture/
 pre-framework-validate-structure.sh         # Validates project structure before operations
 pre-framework-validate-sprint-naming.sh     # Validates sprint naming conventions
 stop-framework-check-quality.sh             # Quality checks at session end
@@ -47,7 +49,7 @@ post-research-check-quality.sh              # Quality gates for search results
 post-research-validate-iteration.sh         # Validates research iterations
 ```
 
-**Total Count**: 14 hooks (8 framework + 6 research)
+**Total Count**: 16 hooks (10 framework + 6 research)
 **Purpose**: Framework usage (both universal operations and research workflows)
 **Access**: Public
 
@@ -108,24 +110,26 @@ This pattern allows monorepo convenience during development with multi-repo dist
 
 ## Validation
 
-Total hooks: 18
-- Public: 14 (78%) - 8 framework + 6 research
-- Private: 4 (22%) - 4 builder
+Total hooks: 19
+- Public: 16 (84%) - 10 framework + 6 research
+- Private: 3 (16%) - 4 builder (minus duplicates)
 
 ## Migration Status
 
 ### Sprint 57 Update
 - **Status**: ✅ Migration Complete
 - **Old hooks**: Removed (backed up to `.claude/hooks/backup-sprint-57/`)
-- **New hooks**: All 18 hooks using mandatory domain components
+- **New hooks**: All 19 hooks using mandatory domain components
 - **settings.json**: Updated to use new hook names
 
 ## Last Updated
 
 Sprint 57 - Hook Naming Improvements
 Date: 2025-01-14
-Version: 2.0.0
+Version: 2.0.2
 
 ### Change Log
+- v2.0.2 (Sprint 57): Added post-framework-design-approval-gate hook and registered in settings
+- v2.0.1 (Sprint 57): Added post-framework-sprint-closedown hook
 - v2.0.0 (Sprint 57): Mandatory domain naming convention
 - v1.0.1 (Sprint 56): Initial MANIFEST creation
