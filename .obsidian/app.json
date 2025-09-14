@@ -4,5 +4,10 @@
   "showLineNumber": true,
   "readableLineLength": false,
   "rightToLeft": false,
-  "strictLineBreaks": true
+  "strictLineBreaks": true,
+  "showUnsupportedFiles": true,
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [],
+  "showHiddenFiles": true,
+  "showDotFiles": true
 }

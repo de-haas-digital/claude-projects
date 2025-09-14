@@ -1,7 +1,7 @@
 {
-  "theme": "obsidian",
-  "cssTheme": "Minimal",
-  "baseFontSize": 16,
+  "theme": "moonstone",
+  "cssTheme": "",
+  "baseFontSize": 17,
   "interfaceFontFamily": "Courier New,BlinkMacSystemFont,SF Pro Display,-apple-system,Segoe UI,Helvetica,Arial,sans-serif",
   "textFontFamily": "Courier New,JetBrains Mono,SF Mono,Monaco,Menlo,Consolas,monospace",
   "monospaceFontFamily": "monospace,JetBrains Mono,SF Mono,Monaco,Menlo,Consolas",
@@ -11,7 +11,7 @@
     "productivity-enhancements",
     "terminal-theme"
   ],
-  "accentColor": "#7C3AED",
+  "accentColor": "",
   "nativeMenus": true,
   "translucency": false,
   "showViewHeader": true

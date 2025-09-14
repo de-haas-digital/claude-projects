@@ -90,8 +90,17 @@ ops/                    # Operations layer (quality/automation)
 └── test/             # Testing
 
 .obsidian/             # Presentation layer (UI only)
-└── plugins/terminal/  # Claude Code integration
+├── plugins/           # Essential plugins directory
+│   ├── terminal/     # Claude Code integration
+│   └── show-hidden-files/  # Builder visibility
+└── *.json            # Configuration files
 ```
+
+### Obsidian Plugin Requirements
+
+- **Terminal**: Required for Claude Code commands
+- **Show Hidden Files**: Required for development (to see `.claude/` directory)
+- Setup guide: `.obsidian/PLUGIN-SETUP.md`
 
 ### Universal Project Structure
 
@@ -319,6 +328,36 @@ Run: /output-style [correct-style]
 - **Format**: Markdown for documentation
 - **Organization**: Phase-based methodology
 - **Maintenance**: Edit existing files over creating new
+
+## 📋 MANIFEST Maintenance
+
+The framework uses MANIFEST files to define repository boundaries:
+
+### Repository-Level MANIFEST
+**Location**: `/MANIFEST.md`
+**Purpose**: Overall content distribution strategy
+**Update When**:
+- Adding/removing domains
+- Changing repository boundaries
+- Major architectural changes
+
+### Component-Level MANIFESTs
+**Locations**:
+- `.claude/hooks/MANIFEST.md` - Hook distribution
+- `.claude/agents/MANIFEST.md` - Agent distribution (if needed)
+- `.claude/output-styles/MANIFEST.md` - Style distribution (if needed)
+
+**Purpose**: Detailed component distribution lists
+**Update When**:
+- Adding/removing components
+- Changing component visibility (public/private)
+- Sprint completions affecting distribution
+
+### Distribution Rules
+- **Public (Framework)**: Core functionality, examples, documentation
+- **Private (Development)**: Methodologies, sprints, internal tools
+- **Check Before Sync**: Always verify MANIFEST before repository sync
+- **Version Tracking**: Update sprint number in MANIFEST when modified
 
 ## 🚫 Critical Anti-Patterns
 

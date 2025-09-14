@@ -22,11 +22,6 @@ This manifest tracks what content belongs in which repository to maintain clear 
 #### Projects
 ```
 projects/
-├── app-prototyping/          # ✅ Example domain (public)
-│   ├── README.md
-│   ├── architecture-summary.md
-│   ├── best-practices.md
-│   └── task-flow-app/       # Example project
 ├── deep-research/            # ✅ Example domain (public)
 │   ├── README.md
 │   ├── ARCHITECTURE.md
@@ -39,7 +34,6 @@ projects/
 #### Output Styles
 ```
 .claude/output-styles/
-├── app-prototyping-rapid.md     # ✅ Public domain style
 ├── deep-research.md              # ✅ Public domain style
 └── claude-projects-builder.md   # ⚠️ Builder (normally private)
 ```
@@ -55,16 +49,26 @@ projects/
 └── hook-manager.md              # ⚠️ Builder agent (normally private)
 ```
 
-#### Hooks
+#### Hooks (17 total - Sprint 56 optimized)
 ```
 .claude/hooks/
-├── pre-write-validate-*.sh     # ✅ Basic validation hooks
-├── post-write-trigger-*.sh     # ✅ Basic trigger hooks
-├── stop-quality-gate-*.sh      # ✅ Basic quality hooks
-├── *-app-prototyping-*.sh      # ✅ Domain-specific hooks
-├── *-deep-research-*.sh         # ✅ Domain-specific hooks
-└── *-builder-*.sh               # ⚠️ Builder hooks (normally private)
+├── *-framework-*.sh             # ✅ Core framework hooks (7)
+│   ├── pre-framework-structure-validate.sh
+│   ├── post-framework-validation-trigger.sh
+│   ├── post-framework-docs-sync.sh
+│   └── stop-framework-quality-gate.sh
+├── auto-switch-injector.sh      # ✅ Domain switching (framework)
+├── *-domain-boundary-*.sh       # ✅ Domain enforcement (framework)
+├── *-cpb-*.sh                   # 🔒 Claude-projects-builder hooks (4)
+├── *-builder-*.sh               # 🔒 Builder validation (private)
+├── *-research-*.sh              # 🔒 Deep-research hooks (6)
+├── *-plan-*.sh                  # 🔒 Deep-research planning (private)
+├── *-search-*.sh                # 🔒 Deep-research search (private)
+├── *-knowledge-*.sh             # 🔒 Deep-research knowledge (private)
+└── MANIFEST.md                  # ✅ Distribution manifest
 ```
+
+**Note**: App-prototyping domain removed in Sprint 56
 
 #### Commands
 ```
@@ -155,16 +159,18 @@ builder/                        # 🔒 Meta-architecture tools
 - Has working copies of everything needed
 - Can modify locally without affecting development
 
-## Current Status (Sprint 47)
+## Current Status (Sprint 56)
 
-⚠️ **EXCEPTION**: Currently, the framework repo has a COMPLETE COPY of everything for convenience:
-- claude-projects-development/mvp is copied (not symlinked)
-- Builder components are copied
-- All hooks/agents/commands are copied
+✅ **OPTIMIZED**: Hooks system refactored with clear distribution:
+- Framework hooks (7): Core functionality for all users
+- Private hooks (10): CPB (4) + Deep-research (6)
+- App-prototyping domain: Removed (obsolete)
+- Total hooks: Reduced from 28 to 17 (39% reduction)
 
-This is a **temporary working state** for convenience. The proper separation should be:
-- Framework: Public components only
-- Development: Private + source of truth
+**Separation Status**:
+- Framework: Public components clearly identified
+- Development: Private methodologies protected
+- Distribution: MANIFEST.md files define boundaries
 
 ## Maintenance Commands
 
@@ -188,5 +194,5 @@ diff -r claude-projects/.claude claude-projects-development/.claude
 5. **Builder stays private** - The claude-projects-builder is internal tool
 
 ---
-Last Updated: Sprint 47
-Status: Migration in progress - temporary complete copy in framework
+Last Updated: Sprint 56
+Status: Hooks optimization complete - clear repository boundaries established

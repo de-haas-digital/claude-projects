@@ -6,10 +6,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-task-interface-validation.sh",
-            "timeout": 5,
-            "name": "task-interface-validation",
-            "description": "Validates Task calls include required deliverable_location and interface context"
+            "command": ".claude/hooks/pre-task-validate-subagent.sh",
+            "timeout": 3,
+            "name": "task-subagent-validation",
+            "description": "Validates correct subagent usage patterns"
           }
         ]
       },
@@ -26,49 +26,26 @@
         ]
       },
       {
+        "matcher": {"tools": ["Write", "Edit", "Task"]},
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/pre-cpb-sprint-enforce.sh",
+            "timeout": 10,
+            "name": "cpb-sprint-enforcement",
+            "description": "Enforces sprint creation for claude-projects-builder architectural work"
+          }
+        ]
+      },
+      {
         "matcher": {"tools": ["Write", "Edit", "MultiEdit"]},
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-write-guardian.sh",
-            "timeout": 5,
-            "name": "guardian-stage1-detect",
-            "description": "Guardian Stage 1: Detect critical changes requiring validation cascade"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/pre-write-validate-structure.sh",
-            "timeout": 5,
-            "name": "validate-project-structure",
-            "description": "Validates project structure follows claude-projects standards"
-          },
-          {
-            "type": "command", 
-            "command": ".claude/hooks/pre-write-validate-output-style.sh",
-            "timeout": 10,
-            "name": "validate-output-style-quality",
-            "description": "Validates output-style quality before creation to ensure framework compliance"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/pre-analyze-sketches.sh",
+            "command": ".claude/hooks/pre-framework-structure-validate.sh",
             "timeout": 15,
-            "name": "app-prototyping-analyze-validation",
-            "description": "Validates solution sketches and prerequisites before technical analysis"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/analyze-to-build-transition.sh",
-            "timeout": 20,
-            "name": "app-prototyping-build-transition",
-            "description": "Ensures technical requirements are complete before prototype building"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/pre-validate-prototype.sh",
-            "timeout": 15,
-            "name": "app-prototyping-validate-readiness",
-            "description": "Ensures prototype is ready for user validation"
+            "name": "framework-structure-validation",
+            "description": "Validates project structure follows framework standards"
           },
           {
             "type": "command",
@@ -99,44 +76,30 @@
             "description": "Maintains hierarchical structure integrity"
           }
         ]
-      },
-      {
-        "matcher": {"tools": ["Task", "Write"], "patterns": ["domain.*architecture", "build.*output-style", "parallel.*chains", "subagent-builder"]},
-        "hooks": [
-          {
-            "type": "command",
-            "command": ".claude/hooks/pre-parallel-chains.sh",
-            "timeout": 10,
-            "name": "parallel-chains-init",
-            "description": "Initialize 4 parallel QA chains execution for domain architecture"
-          }
-        ]
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": {"tools": ["Task"]},
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/post-cpb-parallel-monitor.sh",
+            "timeout": 15,
+            "name": "cpb-parallel-execution-monitor",
+            "description": "Monitor parallel task execution patterns and provide optimization guidance for claude-projects-builder"
+          }
+        ]
+      },
       {
         "matcher": {"tools": ["Write", "Edit", "MultiEdit"]},
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/post-write-validation-trigger.sh",
-            "timeout": 10,
-            "name": "guardian-stage2-validate",
-            "description": "Guardian Stage 2: Trigger validation for critical changes"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/post-build-quality-gate.sh",
-            "timeout": 25,
-            "name": "app-prototyping-build-quality",
-            "description": "Validates working prototype before user testing"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/post-validate-iteration-trigger.sh",
-            "timeout": 30,
-            "name": "app-prototyping-iteration-logic",
-            "description": "Triggers next iteration or completion based on validation results"
+            "command": ".claude/hooks/post-framework-validation-trigger.sh",
+            "timeout": 5,
+            "name": "framework-validation-trigger",
+            "description": "Framework validation trigger for critical components (replaces 3 redundant hooks)"
           },
           {
             "type": "command",
@@ -151,30 +114,6 @@
             "timeout": 25,
             "name": "deep-research-iteration-logic",
             "description": "Triggers knowledge base expansion after validation"
-          }
-        ]
-      },
-      {
-        "matcher": {"tools": ["Task"], "patterns": ["validation-specialist"]},
-        "hooks": [
-          {
-            "type": "command",
-            "command": ".claude/hooks/post-validation-test-trigger.sh",
-            "timeout": 15,
-            "name": "guardian-stage3-test",
-            "description": "Guardian Stage 3: Trigger tests after successful validation"
-          }
-        ]
-      },
-      {
-        "matcher": {"tools": ["Write"]},
-        "hooks": [
-          {
-            "type": "command",
-            "command": ".claude/hooks/post-write-trigger-validation.sh",
-            "timeout": 3,
-            "name": "trigger-validation",
-            "description": "Triggers validation-specialist for new framework artifacts"
           }
         ]
       }
@@ -198,17 +137,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/stop-quality-gate-enhanced.sh",
+            "command": ".claude/hooks/stop-framework-quality-gate.sh",
             "timeout": 5,
-            "name": "quality-gate-enhanced",
-            "description": "Enhanced quality gate that triggers validation-specialist"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/post-chains-quality-gate.sh",
-            "timeout": 30,
-            "name": "parallel-chains-quality-gate",
-            "description": "Aggregate quality results from all 4 parallel QA chains"
+            "name": "framework-quality-gate",
+            "description": "Framework quality gate that triggers validation-specialist"
           }
         ]
       }
