@@ -28,11 +28,30 @@ fi
 | **claude-projects/development** | Framework development | Private | `git clone [url] claude-projects-development` |
 | **claude-projects/template** | Project starter | Template | Use GitHub template button |
 
+### Development vs Distribution Model
+
+**Development (Local)**: All work happens in `claude-projects/` directory with complete functionality.
+
+**Distribution (Remote)**: Components are selectively synced to appropriate repositories based on visibility and domain.
+
+```
+Development Workspace:
+$HOME/GitHub/claude-projects/           # Primary development environment
+├── .claude/
+│   ├── hooks/                          # ALL hooks (public + private)
+│   ├── agents/                         # ALL agents (public + private)
+│   └── output-styles/                  # ALL styles (public + private)
+
+Distribution Repositories:
+claude-projects/framework               # Public hooks/agents (framework domain)
+claude-projects/development            # Private hooks/agents (builder/research domains)
+```
+
 ### Universal Workspace Structure
 ```
 $HOME/GitHub/
-├── claude-projects/              # Framework (public)
-├── claude-projects-development/  # Development (private)
+├── claude-projects/              # Primary development (all components)
+├── claude-projects-development/  # Alternative development environment
 └── [your-projects]/              # Your custom projects
 ```
 

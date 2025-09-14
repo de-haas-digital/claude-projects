@@ -1,8 +1,16 @@
 # Hooks Distribution MANIFEST
 
-## Repository Assignment
+## Purpose
 
-This MANIFEST defines which hooks belong in which repository based on their domain component.
+This MANIFEST defines the **distribution rules** for hooks across repositories, NOT the local development structure.
+
+## Development vs Distribution Model
+
+**Development (Local)**: All hooks live in `~/GitHub/claude-projects/.claude/hooks/` for convenience.
+
+**Distribution (Release)**: Hooks are selectively copied to different repositories based on domain:
+
+## Repository Assignment Rules
 
 ### Naming Convention
 All hooks follow the pattern: `{lifecycle}-{domain}-{action}[-{target}].sh`
@@ -65,15 +73,26 @@ post-research-validate-iteration.sh         # Validates research iterations
 
 ## Distribution Rules
 
-1. **Public Hooks**:
+1. **Public Hooks** (domain: `framework`):
    - Ship with framework distribution
    - Open source, MIT licensed
    - Community contributions accepted
+   - **Location**: `claude-projects/framework`
 
-2. **Private Hooks**:
+2. **Private Hooks** (domain: `builder`, `research`, `prototype`):
    - Remain in development repository
    - Proprietary, not distributed
    - Internal maintenance only
+   - **Location**: `claude-projects/development`
+
+## Local Development Workflow
+
+1. **Develop**: Work with all hooks in local `claude-projects/.claude/hooks/`
+2. **Test**: All hooks available locally for testing
+3. **Distribute**: Use domain component to copy to appropriate repositories
+4. **Release**: Each repository contains only its designated hooks
+
+This pattern allows monorepo convenience during development with multi-repo distribution for users.
 
 ## Validation
 
