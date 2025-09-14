@@ -16,13 +16,16 @@ This MANIFEST defines the **distribution rules** for hooks across repositories, 
 All hooks follow the pattern: `{lifecycle}-{domain}-{action}[-{target}].sh`
 
 The **domain** component determines repository assignment:
-- `framework` → Public repository
-- `builder`, `research`, `prototype` → Private repository
+- `framework` → Public repository (universal framework operations)
+- `research` → Public repository (users doing deep-research with framework)
+- `builder` → Private repository (developing/building the framework itself)
+- `prototype` → Private repository (internal prototyping tools)
 
 ### Public Repository: `claude-projects/framework`
 
-These hooks provide core framework functionality required by all users (domain: `framework`):
+These hooks provide functionality for framework users (domains: `framework` and `research`):
 
+#### Framework Domain Hooks (8)
 ```
 prompt-framework-trigger-switch.sh          # Auto-switches output styles based on context
 post-framework-sync-docs.sh                 # Syncs documentation after changes
@@ -34,9 +37,18 @@ pre-framework-check-boundary.sh             # Checks domain boundaries before op
 post-framework-trigger-docs.sh              # Triggers documentation updates after writes
 ```
 
-**Count**: 8 hooks
-**Domain**: framework
-**Purpose**: Universal framework operations
+#### Research Domain Hooks (6)
+```
+pre-research-validate-plan.sh               # Validates research planning phase
+post-research-check-transition.sh           # Checks phase transitions
+pre-research-guard-citations.sh             # Guards citation integrity
+post-research-validate-knowledge.sh         # Validates knowledge graph updates
+post-research-check-quality.sh              # Quality gates for search results
+post-research-validate-iteration.sh         # Validates research iterations
+```
+
+**Total Count**: 14 hooks (8 framework + 6 research)
+**Purpose**: Framework usage (both universal operations and research workflows)
 **Access**: Public
 
 ### Private Repository: `claude-projects/development`
@@ -66,10 +78,10 @@ post-research-check-quality.sh              # Quality gates for search results
 post-research-validate-iteration.sh         # Validates research iterations
 ```
 
-**Count**: 6 hooks
-**Domain**: research
-**Purpose**: Proprietary research methodology
-**Access**: Private (competitive advantage)
+**Count**: 4 hooks
+**Domain**: builder
+**Purpose**: Framework development and building
+**Access**: Private (internal development only)
 
 ## Distribution Rules
 
@@ -97,8 +109,8 @@ This pattern allows monorepo convenience during development with multi-repo dist
 ## Validation
 
 Total hooks: 18
-- Public: 8 (44%)
-- Private: 10 (56%)
+- Public: 14 (78%) - 8 framework + 6 research
+- Private: 4 (22%) - 4 builder
 
 ## Migration Status
 

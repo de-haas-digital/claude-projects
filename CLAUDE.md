@@ -43,8 +43,8 @@ $HOME/GitHub/claude-projects/           # Primary development environment
 │   └── output-styles/                  # ALL styles (public + private)
 
 Distribution Repositories:
-claude-projects/framework               # Public hooks/agents (framework domain)
-claude-projects/development            # Private hooks/agents (builder/research domains)
+claude-projects/framework               # Public: framework & research domains (for users)
+claude-projects/development            # Private: builder domain (for framework developers)
 ```
 
 ### Universal Workspace Structure
@@ -54,6 +54,22 @@ $HOME/GitHub/
 ├── claude-projects-development/  # Alternative development environment
 └── [your-projects]/              # Your custom projects
 ```
+
+## 🎯 Domain Components and Distribution
+
+### Domain Purpose Clarification
+
+**For Framework USERS (Public Distribution):**
+- `framework` domain - Universal framework operations (validation, structure, boundaries)
+- `research` domain - Deep-research workflows using the framework
+
+**For Framework DEVELOPERS (Private Distribution):**
+- `builder` domain - Building and developing the framework itself
+- `prototype` domain - Internal prototyping and experimentation
+
+**Key Insight**: The domain in a component's name determines its distribution:
+- Components for USING the framework → Public repository
+- Components for BUILDING the framework → Private repository
 
 ## 📚 Universal Principles
 
