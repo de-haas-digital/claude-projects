@@ -416,5 +416,5 @@ Remember the fundamental question: "Can users use the framework without this?" -
 ---
 
 For detailed architecture documentation, see:
-- [Framework Architecture](../projects/claude-projects-development/mvp/01-architecture/framework-architecture.md)
-- [Repository Separation Architecture](../projects/claude-projects-development/mvp/01-architecture/repository-separation-architecture.md)
+- [Framework Architecture](projects/claude-projects-development/mvp%20(depricated)/01-architecture/framework-architecture.md)
+- [Repository Separation Architecture](projects/claude-projects-development/mvp%20(depricated)/01-architecture/repository-separation-architecture.md)

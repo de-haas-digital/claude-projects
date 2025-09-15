@@ -1,11 +1,26 @@
 #!/bin/bash
-# Hook: pre-framework-enforce-initialization.sh
-# Classification: Framework (Public)
-# Event: PreToolUse
-# Purpose: Ensure initialization ceremony completes before work begins
-# Domain: framework
-# Performance: 3-5s (Sprint 56 framework tier)
-# Exit codes: 0=success, 2=block
+# <!-- <metadata>
+#   <hook>
+#     <name>pre-framework-enforce-initialization</name>
+#     <classification>Framework (Public)</classification>
+#     <event>PreToolUse</event>
+#     <purpose>Ensure initialization ceremony completes before work begins</purpose>
+#     <domain>framework</domain>
+#     <performance>3-5s (Sprint 56 framework tier)</performance>
+#     <exit_codes>0=success, 2=block</exit_codes>
+#     <sprint>Sprint 02 - Tag/Trigger Standards</sprint>
+#   </hook>
+# </metadata> -->
+
+# <!-- <critical>
+#   <behavioral_triggers>
+#     MUST complete initialization ceremony before sprint work
+#     MUST block all work until .ceremony-state.json exists with initialized=true
+#     NEVER allow work in sprint directories without proper initialization
+#     ALWAYS permit initialization files (README.md, 01-status.md, .ceremony-state.json)
+#     ALWAYS exit 0 for non-sprint/project work to avoid blocking framework operations
+#   </behavioral_triggers>
+# </critical> -->
 
 set -e
 
@@ -51,8 +66,8 @@ if [[ "$FILE_PATH" =~ (sprint-[0-9]+|projects/[^/]+/[^/]+) ]]; then
     exit 0  # Part of initialization ceremony
   fi
 
-  # Block other work - minimal output as requested
-  echo "🚀 Sprint initialization required"
+  # Block other work - Sprint 02 UPPERCASE behavioral trigger
+  echo "SPRINT INITIALIZATION REQUIRED"
   exit 2
 fi
 

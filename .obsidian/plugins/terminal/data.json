@@ -5,7 +5,7 @@
   "errorNoticeTimeout": 0,
   "exposeInternalModules": true,
   "focusOnNewInstance": true,
-  "hideStatusBar": "focused",
+  "hideStatusBar": "never",
   "interceptLogging": true,
   "language": "",
   "newInstanceBehavior": "newHorizontalSplit",

@@ -42,6 +42,13 @@
         "hooks": [
           {
             "type": "command",
+            "command": ".claude/hooks/pre-framework-enforce-sprint-structure.sh",
+            "timeout": 5,
+            "name": "framework-sprint-structure-enforcement",
+            "description": "Enforces complete sprint structure with .ceremony-state.json (blocks ALL work without it)"
+          },
+          {
+            "type": "command",
             "command": ".claude/hooks/pre-framework-enforce-initialization.sh",
             "timeout": 10,
             "name": "framework-initialization-enforcement",

@@ -147,14 +147,27 @@ projects/{DOMAIN}/{PROJECT}/
 │   ├── 01-status.md         # Current status
 │   ├── 02-charter.md        # Project charter
 │   ├── 03-stakeholders.md   # Stakeholder map
-│   ├── 04-requirements.md   # Requirements
-│   └── 05-sprints/          # Sprint management
-│       └── sprint-{N}/      # Individual sprints
-├── 01-{PHASE}/              # First methodology phase
-├── 02-{PHASE}/              # Second methodology phase
-├── 03-{PHASE}/              # Third methodology phase (if needed)
-└── 99-research/             # Continuous research (REQUIRED)
+│   └── 04-requirements.md   # Requirements
+├── 00-sprints/              # Sprint execution (REQUIRED)
+│   └── sprint-{N}-{slug}/   # Individual sprints
+│       ├── README.md        # Sprint goals & deliverables
+│       ├── .ceremony-state.json  # Workflow tracking (REQUIRED)
+│       ├── 01-{step}/       # Sprint workflow steps
+│       ├── 02-{step}/       # Based on sprint methodology
+│       └── 99-artifacts/    # Sprint-specific outputs
+├── 01-{PHASE}/              # Methodology phases (OPTIONAL)
+├── 02-{PHASE}/              # Based on methodology needs
+└── 99-research/             # Knowledge accumulation (OPTIONAL)
 ```
+
+**Required Components:**
+- `00-pm/` - Project management and coordination
+- `00-sprints/` - Sprint-based execution (can be empty initially)
+- `.ceremony-state.json` - REQUIRED in every sprint directory
+
+**Optional Components:**
+- `01-{PHASE}/` folders - When methodology delivers in phases
+- `99-research/` - When continuous knowledge accumulation is needed
 
 ## 🔀 Context-Specific Capabilities
 
@@ -245,64 +258,6 @@ Based on detected context, I automatically adjust:
 - **Framework**: User guides, examples, tutorials
 - **Development**: Architecture decisions, internals, sprint docs
 
-## 🚀 Quick Start Guide
-
-### For Framework Users
-```bash
-# Clone framework
-git clone https://github.com/claude-projects/framework.git claude-projects
-cd claude-projects
-
-# Start using
-claude --help
-```
-
-### For Framework Developers
-```bash
-# Clone both repositories
-git clone https://github.com/claude-projects/framework.git claude-projects
-git clone https://github.com/claude-projects/development.git claude-projects-development
-
-# Work in development
-cd claude-projects-development
-```
-
-### For Project Collaboration
-
-When you want to share a specific project for collaboration:
-
-1. **Select Your Project**
-   ```bash
-   # From your local workspace
-   cd projects/my-domain/my-project
-   ```
-
-2. **Create GitHub Repository**
-   ```bash
-   # Create new repo for this project
-   gh repo create my-team/project-name --public
-   ```
-
-3. **Copy Project Structure**
-   ```bash
-   # Copy project to new repo (preserving structure)
-   cp -r 00-pm 01-* 02-* 99-research /path/to/new-repo/
-   ```
-
-4. **Add CLAUDE.md**
-   ```bash
-   # Get the framework CLAUDE.md
-   curl -O https://raw.githubusercontent.com/claude-projects/framework/main/CLAUDE.md
-   ```
-
-5. **Push and Collaborate**
-   ```bash
-   git add .
-   git commit -m "Initial project setup for collaboration"
-   git push
-   ```
-
-Now others can clone and collaborate on this single project!
 
 ## 🔍 Dynamic Path Discovery
 
@@ -400,14 +355,14 @@ The framework uses MANIFEST files to define repository boundaries:
 - ❌ Put workflow logic in Obsidian plugins
 - ❌ Mix deliverables with operations
 - ❌ Create project-specific CLAUDE.md files
-- ❌ Skip required directories (00-pm/, 99-research/)
+- ❌ Skip required directories (00-pm/, 00-sprints/)
 - ❌ Work outside project structure
 
 **ALWAYS:**
 - ✅ Keep logic in output-styles and subagents
 - ✅ Maintain layer separation
 - ✅ Follow universal project structure
-- ✅ Use phase-based organization
+- ✅ Create sprints in 00-sprints/ directory
 - ✅ Assign work to projects
 
 ## 🔗 Hook Guidelines

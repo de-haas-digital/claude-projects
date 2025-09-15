@@ -47,7 +47,7 @@ should_trigger_docs_update() {
     fi
     
     # Sprint completions
-    if [[ "$file_path" =~ projects/claude-projects-development/.*05-sprints/.*retrospective ]]; then
+    if [[ "$file_path" =~ projects/claude-projects-development/.*00-sprints/.*retrospective ]]; then
         return 0  # Sprint retrospectives update methodology docs
     fi
     

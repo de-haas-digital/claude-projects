@@ -1,0 +1,483 @@
+{
+  "metadata": {
+    "created_date": "2025-09-15T00:00:00Z",
+    "source_file": "01-plan/refined-questions.md",
+    "mode": "comprehensive_quality",
+    "total_searches": 15,
+    "total_batches": 3,
+    "strategy_summary": "Knowledge-aware comprehensive parallel search strategy focusing on Sprint 1 foundational understanding of KUKA's business model, market position, and core capabilities in industrial automation and robotics",
+    "estimated_duration": "3-4 hours for comprehensive quality research",
+    "knowledge_context": {
+      "existing_knowledge_files": [],
+      "knowledge_completeness": {
+        "corporate_strategy": "missing",
+        "market_position": "missing",
+        "technical_capabilities": "missing",
+        "sustainability_initiatives": "missing",
+        "competitive_landscape": "missing"
+      },
+      "identified_gaps": [
+        "KUKA corporate structure and business segments",
+        "Financial performance and revenue composition",
+        "Market position in robotics and automation",
+        "Technical capabilities and product portfolio",
+        "R&D investments and innovation focus",
+        "Sustainability commitments and ESG initiatives",
+        "Digital transformation and Industry 4.0 strategy",
+        "Competitive analysis and market differentiation",
+        "Customer base and key industries served",
+        "Recent strategic developments and partnerships"
+      ],
+      "gap_priority_scores": {
+        "corporate_fundamentals": 10,
+        "market_position": 9,
+        "technical_capabilities": 9,
+        "competitive_landscape": 8,
+        "sustainability_strategy": 8
+      }
+    }
+  },
+  "search_strategy": {
+    "approach": "Comprehensive parallel search strategy targeting Sprint 1 foundational knowledge gaps about KUKA's business model, market position, and core capabilities",
+    "gap_targeting": "15 targeted searches covering corporate strategy, financial performance, market position, technical capabilities, R&D focus, sustainability initiatives, competitive landscape, and strategic partnerships",
+    "knowledge_exclusion": "No existing knowledge to exclude - clean slate research approach",
+    "source_diversity": "Academic databases, corporate reports, industry analysis, financial filings, technology publications, sustainability reports, and competitive intelligence across multiple geographic regions",
+    "parallel_optimization": "3 optimized batches of 5 searches each for maximum parallel execution efficiency while maintaining comprehensive quality",
+    "quality_criteria": "Corporate documentation verification, multiple source triangulation, recent data prioritization (2020-2024), and comprehensive coverage validation",
+    "knowledge_integration": "Results will establish foundational knowledge graph for subsequent sprint progression and strategic analysis"
+  },
+  "batches": [
+    {
+      "batch_id": "KNOWLEDGE-BATCH-01",
+      "batch_size": 5,
+      "execution_type": "parallel",
+      "estimated_duration": "60-90 minutes",
+      "gap_focus": "Corporate fundamentals, financial performance, and business structure",
+      "searches": [
+        {
+          "search_id": "KNOWLEDGE-001",
+          "source_question": "What is KUKA's current business model, core industrial automation markets, revenue streams, key products/services, organizational structure, and fundamental market positioning?",
+          "target_gap": "KUKA corporate structure and business segments",
+          "query": "KUKA AG corporate structure business segments revenue breakdown 2024 2023 annual report organizational chart divisions",
+          "search_type": "corporate",
+          "target_sources": ["KUKA official website", "Annual reports", "SEC filings", "Corporate presentations", "Investor relations materials"],
+          "gap_priority_score": 10,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2020-2024",
+            "language": "English, German",
+            "region": "Global",
+            "result_limit": 50
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-001-kuka-corporate-structure.md",
+          "quality_criteria": "Official corporate documentation, verified organizational structure, comprehensive business segment analysis",
+          "expected_result_type": "Annual reports, corporate presentations, organizational charts",
+          "knowledge_metadata": {
+            "gap_id": "corporate_structure",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-002",
+          "source_question": "What is KUKA's current business model, core industrial automation markets, revenue streams, key products/services?",
+          "target_gap": "Financial performance and revenue composition",
+          "query": "KUKA AG financial performance revenue composition 2024 2023 2022 quarterly earnings profit margins market segments industrial automation robotics",
+          "search_type": "financial",
+          "target_sources": ["Bloomberg", "Reuters", "Yahoo Finance", "KUKA investor relations", "Financial databases"],
+          "gap_priority_score": 9,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2020-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 40
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-002-kuka-financial-performance.md",
+          "quality_criteria": "Verified financial data, multiple source validation, recent performance metrics",
+          "expected_result_type": "Financial reports, earnings statements, analyst reports",
+          "knowledge_metadata": {
+            "gap_id": "financial_performance",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-003",
+          "source_question": "What is KUKA's fundamental market positioning in the global industrial automation landscape?",
+          "target_gap": "Market position in robotics and automation",
+          "query": "KUKA market share global industrial robotics automation market position ranking competitors 2024 market analysis",
+          "search_type": "industry",
+          "target_sources": ["Industry research reports", "Market analysis firms", "Trade publications", "Industry associations"],
+          "gap_priority_score": 9,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2022-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 35
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-003-kuka-market-position.md",
+          "quality_criteria": "Independent market research, verified market share data, comprehensive competitive analysis",
+          "expected_result_type": "Market research reports, industry analysis, competitive studies",
+          "knowledge_metadata": {
+            "gap_id": "market_position",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-004",
+          "source_question": "What are KUKA's key products/services and core technical capabilities?",
+          "target_gap": "Technical capabilities and product portfolio",
+          "query": "KUKA products portfolio industrial robots automation systems technology capabilities articulated robots mobile robots software solutions",
+          "search_type": "technical",
+          "target_sources": ["KUKA product catalogs", "Technical specifications", "Industry publications", "Technology reviews"],
+          "gap_priority_score": 9,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2022-2024",
+            "language": "English, German",
+            "region": "Global",
+            "result_limit": 45
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-004-kuka-product-portfolio.md",
+          "quality_criteria": "Official product documentation, comprehensive capability overview, technical specification accuracy",
+          "expected_result_type": "Product catalogs, technical specifications, capability overviews",
+          "knowledge_metadata": {
+            "gap_id": "product_portfolio",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-005",
+          "source_question": "What are KUKA's R&D investments and innovation focus areas?",
+          "target_gap": "R&D investments and innovation focus",
+          "query": "KUKA R&D spending research development investment 2024 2023 innovation labs technology roadmap patents artificial intelligence collaborative robotics",
+          "search_type": "academic",
+          "target_sources": ["R&D reports", "Patent databases", "Technology publications", "Innovation announcements"],
+          "gap_priority_score": 8,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2020-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 40
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-005-kuka-rd-innovation.md",
+          "quality_criteria": "Verified R&D investment data, patent analysis, comprehensive innovation overview",
+          "expected_result_type": "R&D reports, patent filings, innovation announcements",
+          "knowledge_metadata": {
+            "gap_id": "rd_innovation",
+            "completeness_target": "comprehensive",
+            "integration_priority": "medium"
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "KNOWLEDGE-BATCH-02",
+      "batch_size": 5,
+      "execution_type": "parallel",
+      "estimated_duration": "60-90 minutes",
+      "gap_focus": "Sustainability initiatives, digital transformation, and strategic positioning",
+      "searches": [
+        {
+          "search_id": "KNOWLEDGE-006",
+          "source_question": "What are KUKA's sustainability commitments and ESG initiatives?",
+          "target_gap": "Sustainability commitments and ESG initiatives",
+          "query": "KUKA sustainability report ESG environmental social governance carbon emissions circular economy green manufacturing 2024 2023",
+          "search_type": "sustainability",
+          "target_sources": ["Sustainability reports", "ESG databases", "Environmental publications", "Corporate responsibility documents"],
+          "gap_priority_score": 8,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2020-2024",
+            "language": "English, German",
+            "region": "Global",
+            "result_limit": 35
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-006-kuka-sustainability.md",
+          "quality_criteria": "Official sustainability documentation, verified ESG metrics, comprehensive environmental strategy",
+          "expected_result_type": "Sustainability reports, ESG assessments, environmental initiatives",
+          "knowledge_metadata": {
+            "gap_id": "sustainability_initiatives",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-007",
+          "source_question": "What is KUKA's Industry 4.0 and digital transformation strategy?",
+          "target_gap": "Digital transformation and Industry 4.0 strategy",
+          "query": "KUKA Industry 4.0 digital transformation smart manufacturing IoT artificial intelligence digital twin cloud computing automation platform",
+          "search_type": "technology",
+          "target_sources": ["Technology publications", "Industry 4.0 reports", "Digital transformation case studies", "Technology announcements"],
+          "gap_priority_score": 8,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2021-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 40
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-007-kuka-industry40.md",
+          "quality_criteria": "Technology strategy verification, digital transformation roadmap analysis, Industry 4.0 capability assessment",
+          "expected_result_type": "Technology strategy documents, digital transformation reports, Industry 4.0 analyses",
+          "knowledge_metadata": {
+            "gap_id": "digital_strategy",
+            "completeness_target": "comprehensive",
+            "integration_priority": "medium"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-008",
+          "source_question": "How does KUKA position itself relative to major competitors like ABB, Fanuc, and Yaskawa?",
+          "target_gap": "Competitive analysis and market differentiation",
+          "query": "KUKA vs ABB Fanuc Yaskawa competitive analysis market share industrial robotics automation comparison strengths weaknesses differentiation 2024",
+          "search_type": "competitive",
+          "target_sources": ["Competitive intelligence reports", "Industry analyses", "Market research", "Trade publications"],
+          "gap_priority_score": 8,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2022-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 45
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-008-kuka-competitive-analysis.md",
+          "quality_criteria": "Independent competitive analysis, verified market positioning data, comprehensive competitor comparison",
+          "expected_result_type": "Competitive intelligence reports, market comparisons, industry analyses",
+          "knowledge_metadata": {
+            "gap_id": "competitive_landscape",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-009",
+          "source_question": "What is KUKA's customer base and key industries served?",
+          "target_gap": "Customer base and key industries served",
+          "query": "KUKA customers industries automotive aerospace electronics consumer goods healthcare pharmaceutical manufacturing sectors market segments",
+          "search_type": "market",
+          "target_sources": ["Customer case studies", "Industry reports", "Market segmentation analyses", "Trade publications"],
+          "gap_priority_score": 7,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2022-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 35
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-009-kuka-customer-base.md",
+          "quality_criteria": "Customer diversity verification, industry segmentation accuracy, comprehensive market coverage analysis",
+          "expected_result_type": "Customer case studies, market segmentation reports, industry analyses",
+          "knowledge_metadata": {
+            "gap_id": "customer_base",
+            "completeness_target": "comprehensive",
+            "integration_priority": "medium"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-010",
+          "source_question": "What are KUKA's recent acquisitions and strategic partnerships?",
+          "target_gap": "Recent acquisitions and partnerships",
+          "query": "KUKA acquisitions mergers partnerships strategic alliances joint ventures 2024 2023 2022 2021 Midea Group ownership technology partnerships",
+          "search_type": "corporate",
+          "target_sources": ["Business news", "M&A databases", "Press releases", "Corporate announcements"],
+          "gap_priority_score": 7,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2020-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 30
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-010-kuka-partnerships.md",
+          "quality_criteria": "Transaction verification, partnership impact assessment, strategic alignment analysis",
+          "expected_result_type": "M&A reports, partnership announcements, strategic alliance documentation",
+          "knowledge_metadata": {
+            "gap_id": "strategic_partnerships",
+            "completeness_target": "comprehensive",
+            "integration_priority": "medium"
+          }
+        }
+      ]
+    },
+    {
+      "batch_id": "KNOWLEDGE-BATCH-03",
+      "batch_size": 5,
+      "execution_type": "parallel",
+      "estimated_duration": "60-90 minutes",
+      "gap_focus": "Geographic presence, market trends, regulatory environment, and strategic outlook",
+      "searches": [
+        {
+          "search_id": "KNOWLEDGE-011",
+          "source_question": "What is KUKA's global presence and regional market strategies?",
+          "target_gap": "Global presence and regional strategies",
+          "query": "KUKA global presence regional offices manufacturing facilities China Europe North America Asia Pacific market strategies localization",
+          "search_type": "geographic",
+          "target_sources": ["Regional reports", "Geographic analyses", "International business publications", "Local market studies"],
+          "gap_priority_score": 7,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2021-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 35
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-011-kuka-global-presence.md",
+          "quality_criteria": "Geographic coverage verification, regional strategy analysis, market presence assessment",
+          "expected_result_type": "Geographic reports, regional analyses, international market studies",
+          "knowledge_metadata": {
+            "gap_id": "global_presence",
+            "completeness_target": "comprehensive",
+            "integration_priority": "medium"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-012",
+          "source_question": "What are the current market trends affecting KUKA's industrial automation business?",
+          "target_gap": "Industry trends and market dynamics",
+          "query": "industrial automation market trends 2024 robotics growth drivers labor shortages supply chain automation smart manufacturing trends affecting KUKA",
+          "search_type": "industry",
+          "target_sources": ["Industry trend reports", "Market forecasts", "Technology trend analyses", "Economic research"],
+          "gap_priority_score": 8,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2023-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 40
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-012-industry-trends.md",
+          "quality_criteria": "Trend verification through multiple sources, market impact assessment, future outlook analysis",
+          "expected_result_type": "Industry trend reports, market forecasts, technology analyses",
+          "knowledge_metadata": {
+            "gap_id": "industry_trends",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-013",
+          "source_question": "What regulatory and policy factors impact KUKA's operations and strategy?",
+          "target_gap": "Regulatory environment and policy impacts",
+          "query": "KUKA regulatory environment industrial automation regulations safety standards cybersecurity requirements trade policies China Europe US regulations",
+          "search_type": "regulatory",
+          "target_sources": ["Regulatory databases", "Policy reports", "Compliance documentation", "Government publications"],
+          "gap_priority_score": 6,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2021-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 30
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-013-regulatory-environment.md",
+          "quality_criteria": "Regulatory accuracy verification, policy impact assessment, compliance requirement analysis",
+          "expected_result_type": "Regulatory reports, policy analyses, compliance documentation",
+          "knowledge_metadata": {
+            "gap_id": "regulatory_environment",
+            "completeness_target": "moderate",
+            "integration_priority": "low"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-014",
+          "source_question": "What is KUKA's strategic outlook and future plans?",
+          "target_gap": "Strategic outlook and future planning",
+          "query": "KUKA strategy 2025 2030 strategic plan future roadmap vision mission strategic objectives growth targets transformation initiatives",
+          "search_type": "strategic",
+          "target_sources": ["Strategic planning documents", "Vision statements", "Corporate communications", "Executive presentations"],
+          "gap_priority_score": 9,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2022-2024",
+            "language": "English, German",
+            "region": "Global",
+            "result_limit": 35
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-014-strategic-outlook.md",
+          "quality_criteria": "Strategic document verification, future planning accuracy, vision-reality alignment assessment",
+          "expected_result_type": "Strategic plans, vision documents, executive communications",
+          "knowledge_metadata": {
+            "gap_id": "strategic_outlook",
+            "completeness_target": "comprehensive",
+            "integration_priority": "high"
+          }
+        },
+        {
+          "search_id": "KNOWLEDGE-015",
+          "source_question": "What are KUKA's key financial metrics and investment priorities?",
+          "target_gap": "Investment priorities and capital allocation",
+          "query": "KUKA capital allocation investment priorities CAPEX R&D spending strategic investments 2024 2023 financial strategy cash flow debt equity",
+          "search_type": "financial",
+          "target_sources": ["Investment reports", "Financial analyses", "Capital allocation studies", "Investor communications"],
+          "gap_priority_score": 8,
+          "existing_knowledge": "No existing knowledge - foundational research",
+          "knowledge_exclusion_terms": [],
+          "builds_on_knowledge": [],
+          "parameters": {
+            "date_range": "2021-2024",
+            "language": "English",
+            "region": "Global",
+            "result_limit": 30
+          },
+          "output_path": "01-plan/search-results/KNOWLEDGE-015-investment-priorities.md",
+          "quality_criteria": "Financial data accuracy, investment strategy verification, capital allocation analysis",
+          "expected_result_type": "Investment reports, financial strategy documents, capital allocation analyses",
+          "knowledge_metadata": {
+            "gap_id": "investment_priorities",
+            "completeness_target": "comprehensive",
+            "integration_priority": "medium"
+          }
+        }
+      ]
+    }
+  ],
+  "validation_checklist": [
+    "All identified knowledge gaps addressed by targeted searches",
+    "Searches exclude already-known information effectively (N/A - no existing knowledge)",
+    "Knowledge graph integration planned for all results",
+    "Source diversity achieved across information ecosystems",
+    "Parallel execution optimized with appropriate batching (3 batches of 5 searches)",
+    "Comprehensive quality standards maintained (15 total searches)",
+    "Gap priority scoring completed for all searches",
+    "Unique IDs assigned with knowledge-focused formatting (KNOWLEDGE-001 to KNOWLEDGE-015)",
+    "Output paths defined with gap-description naming",
+    "Quality criteria defined for knowledge validation",
+    "Sprint 1 foundational focus maintained across all searches",
+    "Corporate strategy, financial performance, market position, technical capabilities comprehensively covered",
+    "Sustainability, competitive landscape, and strategic partnerships included for complete foundation"
+  ]
+}

@@ -63,12 +63,12 @@ This creates **documentation-as-consciousness** where agents can understand thei
 
 ### For Agent Operations
 - **Browse all agents**: [agents/](agents/)
-- **Agent documentation**: [docs/](docs/README.md)
+- **Agent documentation**: [docs/](projects/claude-projects-development/mvp%20(depricated)/00-pm/05-sprints/sprint-48/02-implementation/template-docs/README.md)
 - **Communication patterns**: [output-styles/](output-styles/)
 
 ### For System Understanding
 - **System overview**: [../README.md](../README.md)
-- **System documentation**: [../docs/](../docs/README.md)
+- **System documentation**: [../docs/](projects/claude-projects-development/mvp%20(depricated)/00-pm/05-sprints/sprint-48/02-implementation/template-docs/README.md)
 - **Project work**: [../projects/](../projects/)
 
 ### For Development
