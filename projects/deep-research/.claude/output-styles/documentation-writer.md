@@ -1,0 +1,1 @@
+../../claude-projects-development/.claude/output-styles/documentation-writer.md

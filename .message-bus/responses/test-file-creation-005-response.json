@@ -1,0 +1,17 @@
+{
+  "request_id": "test-file-creation-005",
+  "status": "completed",
+  "timestamp": "2025-09-17T04:44:08",
+  "service": "file-creation-test",
+  "results": {
+    "file_created": "/tmp/miele-proof-20250917_044408.txt",
+    "content": "SUCCESS: Miele sustainable innovations research request processed at 20250917_044408. The message bus is working!",
+    "message": "Proof file successfully created as requested"
+  },
+  "metadata": {
+    "processing_time_ms": 1200,
+    "timestamp_used": "20250917_044408",
+    "file_size_bytes": 105,
+    "service_version": "1.0"
+  }
+}

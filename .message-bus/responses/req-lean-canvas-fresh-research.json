@@ -1,0 +1,44 @@
+{
+  "response_id": "req-lean-canvas-fresh-research",
+  "status": "success",
+  "timestamp": "2025-09-16T18:30:00Z",
+  "service_type": "market-research",
+  "results": {
+    "summary": "Comprehensive sustainable packaging market analysis for European market completed. Market size: €18.7B (sustainable segment), 12.3% CAGR. Key findings include competitive landscape analysis (top 3 control 40% market), regulatory compliance requirements (EU directives driving change), customer segmentation (32% conscious consumers willing to pay 15-25% premium), and pricing models (25-85% cost premium justified by value-based pricing). Strategic recommendations provided for lean canvas validation including value propositions, customer segment prioritization, revenue streams, and market entry strategy.",
+    "project_location": "projects/deep-research/services/req-lean-canvas-fresh-research",
+    "results_file": "99-research/RESULTS.md",
+    "artifacts_location": "99-research/",
+    "citations_count": 11,
+    "key_metrics": {
+      "market_size_eur_billions": 18.7,
+      "growth_rate_cagr": "12.3%",
+      "competitive_concentration": "51.3%",
+      "consumer_premium_acceptance": "15-25%",
+      "cost_premium_range": "25-85%"
+    }
+  },
+  "focus_areas_completed": [
+    "market_size",
+    "competitors",
+    "regulations",
+    "customer_segments",
+    "pricing_models"
+  ],
+  "deliverables": {
+    "market_size_analysis": "99-research/raw-data/search-001-market-size.json",
+    "competitive_landscape": "99-research/raw-data/search-002-competitors.json",
+    "regulatory_framework": "99-research/raw-data/search-003-regulations.json",
+    "customer_segmentation": "99-research/raw-data/search-004-customer-segments.json",
+    "pricing_analysis": "99-research/raw-data/search-005-pricing-models.json",
+    "comprehensive_report": "99-research/RESULTS.md",
+    "citations": "99-research/citations.md"
+  },
+  "metadata": {
+    "processing_time": "45 minutes",
+    "specialist_agent": "deep-research-executor",
+    "sources_consulted": 11,
+    "search_tasks_completed": 5,
+    "data_points_analyzed": 150,
+    "errors": []
+  }
+}

@@ -1,0 +1,83 @@
+#!/bin/bash
+# Claude Terminal Launcher with Welcome Screen
+
+# Add local bin to PATH
+export PATH="/Users/stephan/.local/bin:/usr/local/bin:$PATH"
+
+# Navigate to project directory
+cd /Users/stephan/GitHub/claude-projects
+
+# SIMPLIFIED TWO-COLOR PALETTE - Maximum contrast
+BLUE='\033[38;5;26m'       # Dark blue for all lines and structure
+ORANGE='\033[38;5;208m'    # Bright orange for highlights only
+WHITE='\033[1;37m'         # White for better text visibility
+BOLD='\033[1m'             # Bold for emphasis
+NC='\033[0m'               # No Color/Reset
+
+# Show welcome banner
+clear
+echo ""
+sleep 0.1
+
+# PROJECTS banner - simplified two colors
+echo ""
+echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+echo -e "${BLUE}     ██████╗ ██████╗  ██████╗      ██╗███████╗ ██████╗████████╗███████╗${NC}"
+echo -e "${BLUE}     ██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝██╔════╝╚══██╔══╝██╔════╝${NC}"
+echo -e "${ORANGE}     ██████╔╝██████╔╝██║   ██║     ██║█████╗  ██║        ██║   ███████╗${NC}"
+echo -e "${ORANGE}     ██╔═══╝ ██╔══██╗██║   ██║██   ██║██╔══╝  ██║        ██║   ╚════██║${NC}"
+echo -e "${BLUE}     ██║     ██║  ██║╚██████╔╝╚█████╔╝███████╗╚██████╗   ██║   ███████║${NC}"
+echo -e "${BLUE}     ╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚════╝ ╚══════╝ ╚═════╝   ╚═╝   ╚══════╝${NC}"
+echo ""
+echo -e "${WHITE}                      w i t h   c l a u d e   c o d e${NC}"
+echo ""
+echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
+
+echo ""
+
+# Welcome message with quick start
+echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
+echo ""
+echo -e "     ${ORANGE}${BOLD}🚀 Welcome to Claude Projects!${NC}"
+echo ""
+echo -e "     ${WHITE}Start with:  ${ORANGE}/output-style${NC}  ${WHITE}(cycles through domains)${NC}"
+echo -e "     ${WHITE}Or jump to:  ${ORANGE}/output-style [domain-name]${NC}"
+echo ""
+echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
+echo ""
+
+# Available Domains with descriptions
+echo ""
+echo -e "     ${WHITE}${BOLD}Available Output Styles:${NC}"
+echo -e "     ${BLUE}─────────────────────────────────────────────────────────────────${NC}"
+echo -e "     ${ORANGE}claude-projects-builder${NC}  ${WHITE}- Build output-styles & architectures${NC}"
+echo -e "     ${ORANGE}app-prototyping-rapid${NC}    ${WHITE}- Rapid web app prototypes${NC}"
+echo -e "     ${ORANGE}deep-research${NC}            ${WHITE}- AI-powered research workflows${NC}"
+echo -e "     ${ORANGE}documentation-writer${NC}     ${WHITE}- Create technical documentation${NC}"
+echo ""
+
+
+echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
+echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
+echo ""
+sleep 0.5
+
+# Direct path to Claude binary
+CLAUDE_BIN="/Users/stephan/.local/share/claude/versions/1.0.86"
+
+# Launch Claude directly
+if [ -f "$CLAUDE_BIN" ]; then
+    exec "$CLAUDE_BIN"
+else
+    # Fallback: try to find claude in PATH
+    if command -v claude &> /dev/null; then
+        exec claude
+    else
+        echo "Error: Claude CLI not found"
+        echo "Expected at: $CLAUDE_BIN"
+        echo ""
+        echo "Starting bash shell instead..."
+        exec /bin/bash
+    fi
+fi

@@ -1,0 +1,101 @@
+{
+  "request_id": "lean-canvas-market-validation-001",
+  "timestamp": "2025-01-17T00:00:00Z",
+  "service": "market-research",
+  "requester": "lean-canvas-researcher",
+  "priority": "high",
+  "context": {
+    "project": "Supporting Research Framework for Lean Canvas Validation",
+    "domain": "lean-canvas",
+    "sprint": "sprint-03-supporting-research",
+    "research_type": "investor-grade market validation"
+  },
+  "research_questions": [
+    {
+      "category": "market_sizing",
+      "questions": [
+        "What is the total addressable market (TAM) for business validation tools globally in 2024?",
+        "What is the compound annual growth rate (CAGR) of research automation tools market 2020-2024?",
+        "What is the adoption rate of lean startup methodology across different industry sectors?",
+        "How is the market segmented between enterprise (>1000 employees) vs SMB (<1000 employees) for validation tools?",
+        "What is the serviceable addressable market (SAM) for AI-powered research automation tools?",
+        "What is the realistic serviceable obtainable market (SOM) for a new entrant in business validation tools?"
+      ]
+    },
+    {
+      "category": "competitive_analysis",
+      "questions": [
+        "Comprehensive feature and pricing analysis of Strategyzer Business Model Designer",
+        "Market position and customer base analysis of Miro for business planning",
+        "Feature comparison of Aha! product management platform for validation workflows",
+        "ProductPlan roadmapping tool analysis for validation integration",
+        "Identification and analysis of indirect competitors: Airtable, Notion, Figma for business validation",
+        "Analysis of consulting services market for business validation (McKinsey, BCG, Bain)",
+        "Market gaps analysis - unmet needs in current validation tool landscape",
+        "Competitive pricing models and revenue strategies across validation tools"
+      ]
+    },
+    {
+      "category": "customer_validation",
+      "questions": [
+        "Primary customer segments analysis: Early-stage startups (0-2 years), Growth-stage companies (2-5 years), Enterprise innovation teams",
+        "Product managers pain points in current research and validation processes",
+        "Innovation team challenges in evidence-based decision making",
+        "Willingness to pay analysis for automated research tools across customer segments",
+        "Decision criteria for validation tool adoption in different organization sizes",
+        "Procurement processes and budget allocation for research automation tools",
+        "User persona analysis: Individual contributors vs team leaders vs executives",
+        "Geographic market analysis: North America, Europe, Asia-Pacific adoption patterns"
+      ]
+    },
+    {
+      "category": "industry_trends",
+      "questions": [
+        "Growth projections for AI-powered research automation tools 2025-2030",
+        "Integration requirements with existing business tools (CRM, project management, analytics)",
+        "Regulatory and compliance considerations for automated research in different industries",
+        "Future market direction: consolidation vs fragmentation trends",
+        "Technology adoption patterns: API-first vs integrated platform preferences",
+        "Remote work impact on validation tool adoption and requirements",
+        "Data privacy and security requirements for research automation tools",
+        "Emerging technologies impact: LLMs, automation, real-time collaboration"
+      ]
+    }
+  ],
+  "research_requirements": {
+    "statistical_validation": true,
+    "confidence_intervals": true,
+    "primary_sources": true,
+    "financial_modeling": true,
+    "competitive_intelligence": true,
+    "evidence_standards": "investor-grade"
+  },
+  "deliverables": {
+    "market_sizing_report": {
+      "tam_sam_som_analysis": true,
+      "growth_projections": true,
+      "confidence_scores": true
+    },
+    "competitive_landscape": {
+      "feature_matrix": true,
+      "pricing_analysis": true,
+      "positioning_map": true,
+      "market_share_estimates": true
+    },
+    "customer_analysis": {
+      "persona_validation": true,
+      "willingness_to_pay": true,
+      "decision_criteria": true,
+      "procurement_analysis": true
+    },
+    "trend_analysis": {
+      "technology_roadmap": true,
+      "market_evolution": true,
+      "risk_assessment": true,
+      "opportunity_identification": true
+    }
+  },
+  "output_location": "/Users/stephan/GitHub/claude-projects/projects/lean-canvas/claude-projects/00-sprints/sprint-03-supporting-research/99-research/",
+  "deadline": "2025-01-20T00:00:00Z",
+  "status": "submitted"
+}

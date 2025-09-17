@@ -1,7 +1,12 @@
-What is the strategy and the priorities of KUKA. What are the three commercially viable, technically feasible innovations aligned with its strategy and priorities and that KUKA can implement within the next 3-5 years to simultaneously advance sustainability goals and strengthen business performance in their core industrial automation markets, with measurable environmental impact and clear ROI pathways?
+What is the strategy and the priorities of KUKA. What are the three commercially viable, technically feasible innovations aligned with its strategy and priorities and that KUKA can implement within the next 3-5 years to simultaneously advance sustainability goals and strengthen business performance?
+
+
+What is the strategy and the priorities of MIELE. What are the three commercially viable, technically feasible innovations aligned with its strategy and priorities and that MIELE can implement within the next 3-5 years to simultaneously advance sustainability goals and strengthen business performance in their core industrial automation markets, with measurable environmental impact and clear ROI pathways?
 
 
 Please help to improve the Universal Project Structure. Goal is to make the sprint folder required in which our lightweight PM and sprint execution will be hosted and the remaining structure a little more flexible where and how deliverable are located. E.g. deep-search delivers it's main output into 99-research but has in it's phase folders very little deliverables and uses it more to coordinate its phases. Whereas othe future output-styles like the double doamand would clearly deliver in phases. Consider the below structure as a first tought that need your thinking to be solid or / and changed.
+
+
 
 Let's analyze our existing projects to build our design on.
 
@@ -22,3 +27,48 @@ projects/{DOMAIN}/{PROJECT}/
 └── 99-research/             # Continuous research (if needed)
 
 
+create a communication output-style or command (maybe even better) in the claude-projects-development domain with top copy-editor capabilities:
+
+- users: SMBs, boutique consulting companies, knowledge workers, 
+- customers: above users that upgrade to customers and developers from customers 
+
+that:
+
+- documents the framework repo components considering:
+    - why they need claude-projects (or become a partner)
+    - what use cases they can use it for
+    - how they use it for these use cases
+    - how they install it to test it
+    - deployment options
+    - Why they want to upgrade to customers and what partnership options exist
+    
+- documents the builder repo components for users considering:
+    - what use cases they can use it for (developing claude-projects)
+    - what services the partners are providing
+    - how they use it for these use cases
+    - how they install it to test it
+    - how to contribute to claude-projects
+  
+
+using copy-editor and editorial capabilities to create targeted and polished communication.
+
+--- 
+
+Please create a customer presentation using the template from ˜{{TEMPLATE}}:
+
+TITLE: "{{MAIN}}" / "{{SUB}}"
+
+STRUCTURE:
+1. Title slide (magenta background)
+2. Agenda - 3 sections
+3. Section 01: Current State
+   - Bullet points about challenges
+4. Chart: Quarterly growth metrics
+5. Key message: "85% efficiency improvement" with 3 stats
+6. Section 02: Implementation 
+   - Timeline visual
+7. Thank you slide
+
+Follow all customer brand guidelines from the TEMPLATE.
+
+Using {{TEMPLATE}}, create a [NUMBER]-slide presentation about [TOPIC]. Include title, sections, content slides.

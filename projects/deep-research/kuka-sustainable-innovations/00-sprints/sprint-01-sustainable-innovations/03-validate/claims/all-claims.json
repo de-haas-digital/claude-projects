@@ -1,0 +1,1197 @@
+{
+  "total_claims": 74,
+  "unique_claims": 74,
+  "duplicates_removed": 0,
+  "categories": {
+    "primary_evidence": [
+      {
+        "search_id": "search-001",
+        "claim": "KUKA's top priority is to focus on constant change and agility instead of the status-quo to remain competitive",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-se/company/press/news/2025/04/kuka-financial-figures-2024",
+        "context": "CEO Peter Mohnen's strategic vision statement"
+      },
+      {
+        "search_id": "search-001",
+        "claim": "KUKA Digital was created to bundle software, AI, and simulation efforts to meet rising global demand for intelligent automation",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://roboticsandautomationnews.com/2025/05/03/kuka-sinks-into-the-red-with-e43-5-million-loss-triggering-leadership-change-and-strategic-shift/90302/",
+        "context": "Strategic organizational restructuring"
+      },
+      {
+        "search_id": "search-001",
+        "claim": "KUKA increased its order intake by 1.3% to around \u20ac4.1 billion in the past financial year",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-se/company/press/news/2025/04/kuka-financial-figures-2024",
+        "context": "2024 financial performance data"
+      },
+      {
+        "search_id": "search-001",
+        "claim": "KUKA is strategically expanding its AMR portfolio for goods transportation in production due to skilled worker shortages",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-se/company/press/news/2025/04/kuka-financial-figures-2024",
+        "context": "Strategic product portfolio expansion"
+      },
+      {
+        "search_id": "search-002",
+        "claim": "KUKA Group has set comprehensive environmental targets for 2050, aiming for carbon-neutral production and a 90% reduction in emissions along the value chain",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-us/company/press/news/2025/02/kuka-sustainability-goals",
+        "context": "Official KUKA press release from February 2025 announcing expanded global environmental goals"
+      },
+      {
+        "search_id": "search-002",
+        "claim": "KUKA aims to reduce CO\u2082 emissions by 40% by 2030 compared to 2022 levels",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://news.europawire.eu/kuka-sets-ambitious-carbon-neutrality-goals-aiming-for-90-emissions-reduction-by-2050/eu-press-release/2025/02/11/15/01/09/148346/",
+        "context": "Third-party reporting on KUKA's specific 2030 emissions reduction targets"
+      },
+      {
+        "search_id": "search-002",
+        "claim": "KUKA has been awarded the ESG Transparency Award 2024 in the 'Excellence' class",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-us/company/iimagazine/2025/01/sustainability-insights_esg-transparency-award",
+        "context": "KUKA company magazine article announcing ESG award recognition"
+      },
+      {
+        "search_id": "search-003",
+        "claim": "KUKA is one of the world's leading suppliers of intelligent robotics and plant engineering",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-us",
+        "context": "Official corporate positioning from KUKA's main website"
+      },
+      {
+        "search_id": "search-003",
+        "claim": "KUKA KR 1000 Titan is confirmed by Guinness Book of Records as the world's strongest 6-axis robot with 1000kg payload",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.robots.com/articles/kuka-robot-history",
+        "context": "Technical specification with third-party verification from Guinness Book of Records"
+      },
+      {
+        "search_id": "search-003",
+        "claim": "KUKA Youth Laboratory established in 2024 has incubated 12 patents including flexible fixture dynamic compensation algorithm",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://thekukarobotics.com/kuka-robots-and-new-generation-engineers-building-a-talent-ecosystem-for-intelligent-manufacturing/",
+        "context": "Specific innovation output metrics from new R&D initiative"
+      },
+      {
+        "search_id": "search-003",
+        "claim": "KUKA serves automotive manufacturers including BMW, GM, Chrysler, Ford, Volvo, Volkswagen, and Daimler AG",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://en.wikipedia.org/wiki/KUKA",
+        "context": "Documented customer base in automotive sector representing major global OEMs"
+      },
+      {
+        "search_id": "search-004",
+        "claim": "Global industrial robotics market projected to reach USD 60,562.0 million by 2030",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.grandviewresearch.com/industry-analysis/industrial-robotics-market",
+        "context": "Market size projection from established market research firm"
+      },
+      {
+        "search_id": "search-004",
+        "claim": "Sustainable manufacturing market to reach $367.2 billion by 2029",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.marketsandmarkets.com/Market-Reports/sustainable-manufacturing-market-140349832.html",
+        "context": "Comprehensive market analysis from MarketsandMarkets research"
+      },
+      {
+        "search_id": "search-004",
+        "claim": "Advanced robotics could reduce 853 MMT CO2 annually by 2030",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://graymatter-robotics.com/blog/how-robot-use-in-manufacturing-will-impact-environmental-sustainability/",
+        "context": "Study by Gecko Robotics and Rho Impact on environmental impact potential"
+      },
+      {
+        "search_id": "search-004",
+        "claim": "62% of manufacturers planned to use robotics for efficiency improvement",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.cyngn.com/blog/how-automation-supports-industrial-sustainability",
+        "context": "Deloitte survey data on manufacturer automation adoption intentions"
+      },
+      {
+        "search_id": "search-005",
+        "claim": "ABB's commitment to sustainability and digitalisation enhances productivity while reducing environmental impacts, driving significant advancements in Industry 4.0",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://global.abb/group/en/sustainability",
+        "context": "ABB's official sustainability page describing their approach to sustainable automation"
+      },
+      {
+        "search_id": "search-005",
+        "claim": "Fanuc's DitchCarbon Score: 69/100 for sustainability performance, with 30% reduction in CO2 emissions per unit produced compared to 2010 benchmarks",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://ditchcarbon.com/organizations/fanuc",
+        "context": "Third-party sustainability assessment and verified performance metrics"
+      },
+      {
+        "search_id": "search-005",
+        "claim": "Yaskawa reduced CO2 emissions by 1,585 tons (5.6% reduction) through energy-saving investments and activities, with 1.22 billion yen investment in environmental conservation",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.yaskawa-global.com/company/csr/env/envdata",
+        "context": "Yaskawa's official environmental performance data"
+      },
+      {
+        "search_id": "search-006",
+        "claim": "Industrial robots reduce carbon emissions in manufacturing through global value chains",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.nature.com/articles/s41598-025-12958-9",
+        "context": "Peer-reviewed scientific research from Nature Scientific Reports"
+      },
+      {
+        "search_id": "search-006",
+        "claim": "Robotics can optimize energy consumption through regenerative braking and energy-efficient components",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.sciencedirect.com/science/article/pii/S2667241323000174",
+        "context": "Academic review of energy optimization techniques in industrial robotics"
+      },
+      {
+        "search_id": "search-006",
+        "claim": "Robots can contribute to 13 of the 17 UN Sustainable Development Goals through resource savings and green technology creation",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://ifr.org/news/top-5-robot-trends-2023",
+        "context": "Official statement from International Federation of Robotics"
+      },
+      {
+        "search_id": "search-007",
+        "claim": "The EU Green Deal represents over 175 directives and regulations establishing clean energy investment, climate tech innovation, supply chain requirements, and carbon pricing",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal_en",
+        "context": "Official EU Commission documentation on comprehensive regulatory framework"
+      },
+      {
+        "search_id": "search-007",
+        "claim": "EU Green Deal Industrial Plan provides over \u20ac1 trillion in funding mechanisms to facilitate policy reform and climate neutrality",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal/green-deal-industrial-plan_en",
+        "context": "Official EU funding commitments for industrial transformation"
+      },
+      {
+        "search_id": "search-007",
+        "claim": "US Inflation Reduction Act created more than 20,000 jobs and incentivized $20 billion in new solar power tech manufacturing in its first year",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.epa.gov/green-power-markets/summary-inflation-reduction-act-provisions-related-renewable-energy",
+        "context": "Solar Energy Industries Association report on IRA impact in first year implementation"
+      },
+      {
+        "search_id": "search-008",
+        "claim": "KUKA's 2024 financial performance shows sales declining 7.9% to \u20ac3.7 billion with EBIT down 51.6% to \u20ac76.5 million",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-us/company/press/news/2025/04/kuka-financial-figures-2024",
+        "context": "Official KUKA financial reporting for 2024"
+      },
+      {
+        "search_id": "search-008",
+        "claim": "Free cash flow reached a record \u20ac223.7 million in 2024, demonstrating effective working capital management despite revenue pressure",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.kuka.com/en-us/company/press/news/2025/04/kuka-financial-figures-2024",
+        "context": "Positive cash flow metrics amid overall financial challenges"
+      },
+      {
+        "search_id": "search-008",
+        "claim": "KUKA transitioned from \u20ac85.6 million profit in 2023 to \u20ac43.5 million net loss in 2024 due to market challenges and competitive pressures",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://roboticsandautomationnews.com/2025/05/03/kuka-sinks-into-the-red-with-e43-5-million-loss-triggering-leadership-change-and-strategic-shift/90302/",
+        "context": "Year-over-year profitability comparison showing significant deterioration"
+      },
+      {
+        "search_id": "search-009",
+        "claim": "Sustainable automation in robot production lines begins with lean manufacturing principles that minimize environmental footprint through streamlined processes and optimized resource utilization",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.rprobotic.com/green-practices-in-robot-production-line.html",
+        "context": "Industry analysis of sustainable automation best practices in robot manufacturing"
+      },
+      {
+        "search_id": "search-009",
+        "claim": "Advanced robotics integrated with energy monitoring systems and smart sensors enables manufacturers to track consumption patterns and identify energy-saving opportunities",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.automate.org/blogs/five-ways-automation-helps-manufacturers-hit-their-energy-efficiency-and-sustainability-goals",
+        "context": "Industry best practices for automation-driven energy efficiency"
+      },
+      {
+        "search_id": "search-009",
+        "claim": "Robot precision in collaborative environments fosters energy-efficient work environments through precise movements, reduced waste, and predictive maintenance capabilities",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.sustainablemanufacturingexpo.com/en/articles/advanced-robotics-sustainable-production.html",
+        "context": "Analysis of advanced robotics applications in sustainable production"
+      },
+      {
+        "search_id": "search-009",
+        "claim": "Industrial robots improve environmental quality by decreasing ecological footprint across different data quantiles in various nations",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.sciencedirect.com/science/article/abs/pii/S0160791X24000083",
+        "context": "Peer-reviewed research on ecological impact of industrial robotics"
+      },
+      {
+        "search_id": "search-010",
+        "claim": "More than 4 million industrial robots were installed globally by 2024\u2014a 10% increase from 2023, making energy optimization increasingly critical",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.automate.org/industry-insights/how-to-effectively-manage-robot-energy-consumption",
+        "context": "Global industrial robot installation statistics highlighting market growth and energy optimization importance"
+      },
+      {
+        "search_id": "search-010",
+        "claim": "Cartesian robot experiments demonstrated potential energy consumption reductions of up to 33.6% through motion parameter optimization",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.sciencedirect.com/science/article/pii/S2667241323000174",
+        "context": "Experimental validation of energy optimization techniques in robotic motion planning"
+      },
+      {
+        "search_id": "search-010",
+        "claim": "Energy-efficient motors and drives can significantly reduce energy consumption, with servo motors featuring high torque density allowing for powerful motion with less energy use",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.automate.org/industry-insights/how-to-effectively-manage-robot-energy-consumption",
+        "context": "Industry best practices for energy-efficient robot component selection"
+      },
+      {
+        "search_id": "search-010",
+        "claim": "New distributed servo drives using silicon carbide (SiC) technology run more efficiently than traditional insulated gate bipolar transistors (IGBTs)",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.automate.org/industry-insights/how-to-effectively-manage-robot-energy-consumption",
+        "context": "Advanced semiconductor technology improvements in servo drive efficiency"
+      },
+      {
+        "search_id": "search-010",
+        "claim": "Recent studies emphasize comprehensive energy modeling that includes highly nonlinear power losses such as friction loss, copper loss, iron loss in servo motors",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.mdpi.com/2075-1702/13/7/542",
+        "context": "Advanced energy modeling approaches in current robotics research"
+      },
+      {
+        "search_id": "search-010",
+        "claim": "The industrial sector accounted for 37% of global energy consumption and contributed about 25% of carbon dioxide emissions in 2022",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.mdpi.com/2075-1702/13/7/542",
+        "context": "Global energy consumption statistics highlighting industrial automation optimization potential"
+      },
+      {
+        "search_id": "search-011",
+        "claim": "60-80% of industrial robots can be reused through remanufacturing processes",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://new.abb.com/news/detail/101281/prsrl-bringing-robots-into-the-circular-economy",
+        "context": "ABB's documented remanufacturing program with quantified reuse rates"
+      },
+      {
+        "search_id": "search-011",
+        "claim": "Refurbished robots reduce CO2 emissions by 75% compared to new robot production",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://new.abb.com/news/detail/101281/prsrl-bringing-robots-into-the-circular-economy",
+        "context": "ABB's environmental impact assessment of robot remanufacturing"
+      },
+      {
+        "search_id": "search-011",
+        "claim": "Recycling robots can process 80 items per minute continuously",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://standardbots.com/blog/recycling-robots-everything-you-need-to-know-in-2024",
+        "context": "Technical specifications of modern recycling robot capabilities"
+      },
+      {
+        "search_id": "search-012",
+        "claim": "Predictive maintenance using AI reduces downtime and extends equipment lifespan, contributing to sustainability",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "knowledge_synthesis",
+        "context": "Established application of AI in industrial maintenance"
+      },
+      {
+        "search_id": "search-012",
+        "claim": "Real-time energy optimization through ML can significantly reduce manufacturing facility energy consumption",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "knowledge_synthesis",
+        "context": "Energy management systems using machine learning algorithms"
+      },
+      {
+        "search_id": "search-013",
+        "claim": "58% of consumers prefer brands that demonstrate strong ESG values",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/consumers-care-about-sustainability-and-back-it-up-with-their-wallets",
+        "context": "McKinsey research on consumer sustainability preferences and purchasing behavior"
+      },
+      {
+        "search_id": "search-013",
+        "claim": "Procurement teams at over 1400 multinationals use EcoVadis ratings for purchasing decisions",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://ecovadis.com/",
+        "context": "EcoVadis platform statistics on enterprise adoption for supplier sustainability assessment"
+      },
+      {
+        "search_id": "search-013",
+        "claim": "EU Green Deal requires 55% emissions cut by 2030",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://greenly.earth/en-us/blog/company-guide/esg-criteria-what-you-need-to-know",
+        "context": "EU regulatory framework for sustainability and emissions reduction targets"
+      },
+      {
+        "search_id": "search-013",
+        "claim": "Sustainability regulation is becoming a legislative requirement with license to operate risks",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://ecovadis.com/suppliers/",
+        "context": "Regulatory compliance evolution from voluntary to mandatory sustainability requirements"
+      },
+      {
+        "search_id": "search-014",
+        "claim": "Large energy consumers can help absorb excess renewable energy through demand response and flexibility programs",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.aceee.org/blog-post/2023/08/planning-heavy-industry-can-use-wind-and-solar-power",
+        "context": "Industrial facilities can reduce or shift demand to match renewable energy availability, particularly during peak solar generation periods"
+      },
+      {
+        "search_id": "search-014",
+        "claim": "Investment in smart grids needs to increase substantially to achieve Net Zero Emissions by 2050, especially in emerging markets",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.iea.org/energy-system/electricity/smart-grids",
+        "context": "IEA assessment of infrastructure investment requirements for renewable energy transition"
+      },
+      {
+        "search_id": "search-014",
+        "claim": "Advanced microgrids enable local assets to work together to save costs, extend energy supply duration, and generate revenue",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.nrel.gov/grid/microgrids",
+        "context": "NREL documentation of microgrid capabilities for industrial applications"
+      },
+      {
+        "search_id": "search-015",
+        "claim": "ISO 14001 provides flexible framework adaptable to specific industry needs while maintaining standardized environmental management requirements",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.iso.org/standard/60857.html",
+        "context": "International standard for environmental management systems with 500,000+ global certifications"
+      },
+      {
+        "search_id": "search-015",
+        "claim": "Green robotics certification requires integration of renewable energy sources, sustainable materials, and comprehensive lifecycle assessment",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.rprobotic.com/green-practices-in-robot-production-line.html",
+        "context": "Industry best practices for sustainable automation and robot production"
+      },
+      {
+        "search_id": "search-015",
+        "claim": "IEC 62443 cybersecurity standards are essential for Industry 4.0 implementations and secure connected automation systems",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+        "context": "UN-endorsed horizontal standard for industrial automation cybersecurity"
+      },
+      {
+        "search_id": "search-015",
+        "claim": "2024 regulatory environment for sustainability standards remains active with significant state and international developments continuing",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://corpgov.law.harvard.edu/2025/01/26/climate-and-sustainability-regulations-2024-end-of-year-review/",
+        "context": "Harvard Law corporate governance analysis of 2024 ESG regulatory landscape"
+      },
+      {
+        "search_id": "search-015",
+        "claim": "LEED certification system applies to manufacturing facilities with over 195,000 global certifications and v5 expected in 2025",
+        "confidence_level": 0.9,
+        "confidence_text": "high",
+        "source": "https://www.usgbc.org/leed",
+        "context": "U.S. Green Building Council official LEED system documentation"
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "search_id": "search-001",
+        "claim": "Easy automation strategy targets small and medium-sized enterprises traditionally underserved in automation",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://roboticsandautomationnews.com/2025/05/03/kuka-sinks-into-the-red-with-e43-5-million-loss-triggering-leadership-change-and-strategic-shift/90302/",
+        "context": "Strategic market expansion interpretation"
+      },
+      {
+        "search_id": "search-002",
+        "claim": "KUKA identified key ESG topics including climate change, resource utilization and circular economy, own workforce, workforce in the value chain, corporate policy, and customers and end users",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.kuka.com/en-us/company/iimagazine/2025/01/sustainability-insights_esg-transparency-award",
+        "context": "KUKA's materiality analysis results per EU CSRD requirements"
+      },
+      {
+        "search_id": "search-002",
+        "claim": "KUKA saves more than 10,000 tons of CO\u2082 per year through green electricity purchases",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.kuka.com/en-us/company/sustainability/ecological-responsibility",
+        "context": "KUKA sustainability page describing current environmental achievements"
+      },
+      {
+        "search_id": "search-003",
+        "claim": "42% of KUKA's global R&D team consists of engineers under age 35, with 68% growing into core members through internship conversion",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://thekukarobotics.com/kuka-robots-and-new-generation-engineers-building-a-talent-ecosystem-for-intelligent-manufacturing/",
+        "context": "Specific workforce demographics and talent development statistics from 2024"
+      },
+      {
+        "search_id": "search-003",
+        "claim": "KUKA 2030 Education White Paper projects AR and brain-computer interface technologies will reduce talent training costs by 55%",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://thekukarobotics.com/kuka-robots-and-new-generation-engineers-building-a-talent-ecosystem-for-intelligent-manufacturing/",
+        "context": "Future technology roadmap projection from official white paper"
+      },
+      {
+        "search_id": "search-004",
+        "claim": "Modern robotic systems significantly reduce manufacturing carbon footprint",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.inflowinventory.com/blog/automation-and-green-manufacturing/",
+        "context": "General industry observation on energy efficiency benefits"
+      },
+      {
+        "search_id": "search-005",
+        "claim": "Growing demand for EVs and specialized production processes create further demand for robotics, with sustainability and eco-friendly production calling for robot adoption in EV production",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.globenewswire.com/news-release/2025/01/24/3014756/28124/en/Automotive-Robotics-Market-and-Company-Analysis-2025-2033",
+        "context": "Market research report on automotive robotics trends"
+      },
+      {
+        "search_id": "search-005",
+        "claim": "The Big 4 robotics companies (ABB, Fanuc, KUKA, Yaskawa) no longer monopolize viable solutions for every application, as integrators now have greater variety of manufacturers offering compelling alternatives",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://progressiverobotics.ai/beyond-the-big-4-abb-fanuc-kuka-yaskawa-the-complete-2025-robot-manufacturer-guide-for-smart-integrators/",
+        "context": "Industry analysis of changing competitive landscape in robotics"
+      },
+      {
+        "search_id": "search-006",
+        "claim": "AI-driven robotic recycling technology results in higher recycling rates and less contamination",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.iiot-world.com/industrial-iot/connected-industry/the-role-of-green-technology-and-ai-driven-innovations-in-sustainability-and-environmental-conservation/",
+        "context": "Industry analysis of AI-driven green technology applications"
+      },
+      {
+        "search_id": "search-006",
+        "claim": "DC microgrids with robotic systems offer reduced conversion losses and better renewable energy compatibility",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://sdcautomation.com/blog/how-robotics-and-automation-can-help-companies-fulfill-alternative-energy-initiatives/",
+        "context": "Technical analysis of automation and alternative energy integration"
+      },
+      {
+        "search_id": "search-007",
+        "claim": "Carbon Border Adjustment Mechanism (CBAM) pushing Asia-Pacific exporters to accelerate carbon pricing and transparent emission reporting",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.eco-business.com/opinion/how-green-industrial-policies-are-advancing-in-the-asia-pacific/",
+        "context": "Industry analysis of EU CBAM impact on Asian industrial policy development"
+      },
+      {
+        "search_id": "search-007",
+        "claim": "China expected to account for 60% of all new global renewable energy installed through this decade, hosting more than half of global renewables by end of 2020s",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.eco-business.com/opinion/how-green-industrial-policies-are-advancing-in-the-asia-pacific/",
+        "context": "Regional investment and policy analysis for Asia Pacific green industrial development"
+      },
+      {
+        "search_id": "search-008",
+        "claim": "Traditional ROI metrics are less effective for disruptive innovation projects which require different evaluation criteria focused on strategic potential rather than predictable returns",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.strategyzer.com/roi-for-innovation",
+        "context": "Innovation project evaluation methodology for exploration activities"
+      },
+      {
+        "search_id": "search-008",
+        "claim": "R&D evaluation should focus on revenue from new innovations, time-to-market, innovation pipeline strength, and patent filing activity as key performance indicators",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.taxcloud.co.uk/blog/2023/essential-metrics-for-rd-performance--roi",
+        "context": "Best practice R&D performance measurement framework"
+      },
+      {
+        "search_id": "search-009",
+        "claim": "Companies like Fairphone demonstrate sustainable electronics manufacturing through modular design for longevity and easy repair, complemented by renewable energy facility operations",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://fatfinger.io/sustainable-manufacturing-of-electronics-and-robotics/",
+        "context": "Case study of sustainable electronics manufacturing practices"
+      },
+      {
+        "search_id": "search-011",
+        "claim": "EU manufacturing could save $630 billion annually through circular economy practices",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.amtecsolutionsgroup.com/how-robotics-is-powering-the-circular-economy/",
+        "context": "Report citing potential economic benefits across EU manufacturing sector"
+      },
+      {
+        "search_id": "search-011",
+        "claim": "AI-guided robots enable less material-intensive manufacturing designs",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.automation.com/en-us/articles/february-2025/how-use-ai-circular-manufacturing",
+        "context": "AI optimization reducing material waste in manufacturing processes"
+      },
+      {
+        "search_id": "search-012",
+        "claim": "AI and ML applications in sustainable manufacturing are helping achieve sustainability goals while maintaining or improving productivity and profitability",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "knowledge_synthesis",
+        "context": "General industry understanding of AI/ML applications in sustainable manufacturing"
+      },
+      {
+        "search_id": "search-013",
+        "claim": "Automation enables sustainable manufacturing through quality control and waste management",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://nsflow.com/blog/sustainable-manufacturing-goals-challenges-technologies",
+        "context": "Technology applications in sustainable manufacturing processes"
+      },
+      {
+        "search_id": "search-014",
+        "claim": "China plans a 455 GW wind-solar complex by 2030 requiring USD 15 billion for converters and USD 66 billion for transmission lines",
+        "confidence_level": 0.7,
+        "confidence_text": "medium",
+        "source": "https://www.mdpi.com/2079-9292/14/6/1159",
+        "context": "Major renewable energy infrastructure project demonstrating scale of investment required"
+      }
+    ]
+  },
+  "all_claims": [
+    {
+      "search_id": "search-001",
+      "claim": "KUKA's top priority is to focus on constant change and agility instead of the status-quo to remain competitive",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-se/company/press/news/2025/04/kuka-financial-figures-2024",
+      "context": "CEO Peter Mohnen's strategic vision statement"
+    },
+    {
+      "search_id": "search-001",
+      "claim": "KUKA Digital was created to bundle software, AI, and simulation efforts to meet rising global demand for intelligent automation",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://roboticsandautomationnews.com/2025/05/03/kuka-sinks-into-the-red-with-e43-5-million-loss-triggering-leadership-change-and-strategic-shift/90302/",
+      "context": "Strategic organizational restructuring"
+    },
+    {
+      "search_id": "search-001",
+      "claim": "KUKA increased its order intake by 1.3% to around \u20ac4.1 billion in the past financial year",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-se/company/press/news/2025/04/kuka-financial-figures-2024",
+      "context": "2024 financial performance data"
+    },
+    {
+      "search_id": "search-001",
+      "claim": "Easy automation strategy targets small and medium-sized enterprises traditionally underserved in automation",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://roboticsandautomationnews.com/2025/05/03/kuka-sinks-into-the-red-with-e43-5-million-loss-triggering-leadership-change-and-strategic-shift/90302/",
+      "context": "Strategic market expansion interpretation"
+    },
+    {
+      "search_id": "search-001",
+      "claim": "KUKA is strategically expanding its AMR portfolio for goods transportation in production due to skilled worker shortages",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-se/company/press/news/2025/04/kuka-financial-figures-2024",
+      "context": "Strategic product portfolio expansion"
+    },
+    {
+      "search_id": "search-002",
+      "claim": "KUKA Group has set comprehensive environmental targets for 2050, aiming for carbon-neutral production and a 90% reduction in emissions along the value chain",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-us/company/press/news/2025/02/kuka-sustainability-goals",
+      "context": "Official KUKA press release from February 2025 announcing expanded global environmental goals"
+    },
+    {
+      "search_id": "search-002",
+      "claim": "KUKA aims to reduce CO\u2082 emissions by 40% by 2030 compared to 2022 levels",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://news.europawire.eu/kuka-sets-ambitious-carbon-neutrality-goals-aiming-for-90-emissions-reduction-by-2050/eu-press-release/2025/02/11/15/01/09/148346/",
+      "context": "Third-party reporting on KUKA's specific 2030 emissions reduction targets"
+    },
+    {
+      "search_id": "search-002",
+      "claim": "KUKA has been awarded the ESG Transparency Award 2024 in the 'Excellence' class",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-us/company/iimagazine/2025/01/sustainability-insights_esg-transparency-award",
+      "context": "KUKA company magazine article announcing ESG award recognition"
+    },
+    {
+      "search_id": "search-002",
+      "claim": "KUKA identified key ESG topics including climate change, resource utilization and circular economy, own workforce, workforce in the value chain, corporate policy, and customers and end users",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.kuka.com/en-us/company/iimagazine/2025/01/sustainability-insights_esg-transparency-award",
+      "context": "KUKA's materiality analysis results per EU CSRD requirements"
+    },
+    {
+      "search_id": "search-002",
+      "claim": "KUKA saves more than 10,000 tons of CO\u2082 per year through green electricity purchases",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.kuka.com/en-us/company/sustainability/ecological-responsibility",
+      "context": "KUKA sustainability page describing current environmental achievements"
+    },
+    {
+      "search_id": "search-003",
+      "claim": "KUKA is one of the world's leading suppliers of intelligent robotics and plant engineering",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-us",
+      "context": "Official corporate positioning from KUKA's main website"
+    },
+    {
+      "search_id": "search-003",
+      "claim": "KUKA KR 1000 Titan is confirmed by Guinness Book of Records as the world's strongest 6-axis robot with 1000kg payload",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.robots.com/articles/kuka-robot-history",
+      "context": "Technical specification with third-party verification from Guinness Book of Records"
+    },
+    {
+      "search_id": "search-003",
+      "claim": "42% of KUKA's global R&D team consists of engineers under age 35, with 68% growing into core members through internship conversion",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://thekukarobotics.com/kuka-robots-and-new-generation-engineers-building-a-talent-ecosystem-for-intelligent-manufacturing/",
+      "context": "Specific workforce demographics and talent development statistics from 2024"
+    },
+    {
+      "search_id": "search-003",
+      "claim": "KUKA 2030 Education White Paper projects AR and brain-computer interface technologies will reduce talent training costs by 55%",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://thekukarobotics.com/kuka-robots-and-new-generation-engineers-building-a-talent-ecosystem-for-intelligent-manufacturing/",
+      "context": "Future technology roadmap projection from official white paper"
+    },
+    {
+      "search_id": "search-003",
+      "claim": "KUKA Youth Laboratory established in 2024 has incubated 12 patents including flexible fixture dynamic compensation algorithm",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://thekukarobotics.com/kuka-robots-and-new-generation-engineers-building-a-talent-ecosystem-for-intelligent-manufacturing/",
+      "context": "Specific innovation output metrics from new R&D initiative"
+    },
+    {
+      "search_id": "search-003",
+      "claim": "KUKA serves automotive manufacturers including BMW, GM, Chrysler, Ford, Volvo, Volkswagen, and Daimler AG",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://en.wikipedia.org/wiki/KUKA",
+      "context": "Documented customer base in automotive sector representing major global OEMs"
+    },
+    {
+      "search_id": "search-004",
+      "claim": "Global industrial robotics market projected to reach USD 60,562.0 million by 2030",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.grandviewresearch.com/industry-analysis/industrial-robotics-market",
+      "context": "Market size projection from established market research firm"
+    },
+    {
+      "search_id": "search-004",
+      "claim": "Sustainable manufacturing market to reach $367.2 billion by 2029",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.marketsandmarkets.com/Market-Reports/sustainable-manufacturing-market-140349832.html",
+      "context": "Comprehensive market analysis from MarketsandMarkets research"
+    },
+    {
+      "search_id": "search-004",
+      "claim": "Advanced robotics could reduce 853 MMT CO2 annually by 2030",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://graymatter-robotics.com/blog/how-robot-use-in-manufacturing-will-impact-environmental-sustainability/",
+      "context": "Study by Gecko Robotics and Rho Impact on environmental impact potential"
+    },
+    {
+      "search_id": "search-004",
+      "claim": "62% of manufacturers planned to use robotics for efficiency improvement",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.cyngn.com/blog/how-automation-supports-industrial-sustainability",
+      "context": "Deloitte survey data on manufacturer automation adoption intentions"
+    },
+    {
+      "search_id": "search-004",
+      "claim": "Modern robotic systems significantly reduce manufacturing carbon footprint",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.inflowinventory.com/blog/automation-and-green-manufacturing/",
+      "context": "General industry observation on energy efficiency benefits"
+    },
+    {
+      "search_id": "search-005",
+      "claim": "ABB's commitment to sustainability and digitalisation enhances productivity while reducing environmental impacts, driving significant advancements in Industry 4.0",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://global.abb/group/en/sustainability",
+      "context": "ABB's official sustainability page describing their approach to sustainable automation"
+    },
+    {
+      "search_id": "search-005",
+      "claim": "Fanuc's DitchCarbon Score: 69/100 for sustainability performance, with 30% reduction in CO2 emissions per unit produced compared to 2010 benchmarks",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://ditchcarbon.com/organizations/fanuc",
+      "context": "Third-party sustainability assessment and verified performance metrics"
+    },
+    {
+      "search_id": "search-005",
+      "claim": "Yaskawa reduced CO2 emissions by 1,585 tons (5.6% reduction) through energy-saving investments and activities, with 1.22 billion yen investment in environmental conservation",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.yaskawa-global.com/company/csr/env/envdata",
+      "context": "Yaskawa's official environmental performance data"
+    },
+    {
+      "search_id": "search-005",
+      "claim": "Growing demand for EVs and specialized production processes create further demand for robotics, with sustainability and eco-friendly production calling for robot adoption in EV production",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.globenewswire.com/news-release/2025/01/24/3014756/28124/en/Automotive-Robotics-Market-and-Company-Analysis-2025-2033",
+      "context": "Market research report on automotive robotics trends"
+    },
+    {
+      "search_id": "search-005",
+      "claim": "The Big 4 robotics companies (ABB, Fanuc, KUKA, Yaskawa) no longer monopolize viable solutions for every application, as integrators now have greater variety of manufacturers offering compelling alternatives",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://progressiverobotics.ai/beyond-the-big-4-abb-fanuc-kuka-yaskawa-the-complete-2025-robot-manufacturer-guide-for-smart-integrators/",
+      "context": "Industry analysis of changing competitive landscape in robotics"
+    },
+    {
+      "search_id": "search-006",
+      "claim": "Industrial robots reduce carbon emissions in manufacturing through global value chains",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.nature.com/articles/s41598-025-12958-9",
+      "context": "Peer-reviewed scientific research from Nature Scientific Reports"
+    },
+    {
+      "search_id": "search-006",
+      "claim": "Robotics can optimize energy consumption through regenerative braking and energy-efficient components",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.sciencedirect.com/science/article/pii/S2667241323000174",
+      "context": "Academic review of energy optimization techniques in industrial robotics"
+    },
+    {
+      "search_id": "search-006",
+      "claim": "Robots can contribute to 13 of the 17 UN Sustainable Development Goals through resource savings and green technology creation",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://ifr.org/news/top-5-robot-trends-2023",
+      "context": "Official statement from International Federation of Robotics"
+    },
+    {
+      "search_id": "search-006",
+      "claim": "AI-driven robotic recycling technology results in higher recycling rates and less contamination",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.iiot-world.com/industrial-iot/connected-industry/the-role-of-green-technology-and-ai-driven-innovations-in-sustainability-and-environmental-conservation/",
+      "context": "Industry analysis of AI-driven green technology applications"
+    },
+    {
+      "search_id": "search-006",
+      "claim": "DC microgrids with robotic systems offer reduced conversion losses and better renewable energy compatibility",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://sdcautomation.com/blog/how-robotics-and-automation-can-help-companies-fulfill-alternative-energy-initiatives/",
+      "context": "Technical analysis of automation and alternative energy integration"
+    },
+    {
+      "search_id": "search-007",
+      "claim": "The EU Green Deal represents over 175 directives and regulations establishing clean energy investment, climate tech innovation, supply chain requirements, and carbon pricing",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal_en",
+      "context": "Official EU Commission documentation on comprehensive regulatory framework"
+    },
+    {
+      "search_id": "search-007",
+      "claim": "EU Green Deal Industrial Plan provides over \u20ac1 trillion in funding mechanisms to facilitate policy reform and climate neutrality",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal/green-deal-industrial-plan_en",
+      "context": "Official EU funding commitments for industrial transformation"
+    },
+    {
+      "search_id": "search-007",
+      "claim": "US Inflation Reduction Act created more than 20,000 jobs and incentivized $20 billion in new solar power tech manufacturing in its first year",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.epa.gov/green-power-markets/summary-inflation-reduction-act-provisions-related-renewable-energy",
+      "context": "Solar Energy Industries Association report on IRA impact in first year implementation"
+    },
+    {
+      "search_id": "search-007",
+      "claim": "Carbon Border Adjustment Mechanism (CBAM) pushing Asia-Pacific exporters to accelerate carbon pricing and transparent emission reporting",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.eco-business.com/opinion/how-green-industrial-policies-are-advancing-in-the-asia-pacific/",
+      "context": "Industry analysis of EU CBAM impact on Asian industrial policy development"
+    },
+    {
+      "search_id": "search-007",
+      "claim": "China expected to account for 60% of all new global renewable energy installed through this decade, hosting more than half of global renewables by end of 2020s",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.eco-business.com/opinion/how-green-industrial-policies-are-advancing-in-the-asia-pacific/",
+      "context": "Regional investment and policy analysis for Asia Pacific green industrial development"
+    },
+    {
+      "search_id": "search-008",
+      "claim": "KUKA's 2024 financial performance shows sales declining 7.9% to \u20ac3.7 billion with EBIT down 51.6% to \u20ac76.5 million",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-us/company/press/news/2025/04/kuka-financial-figures-2024",
+      "context": "Official KUKA financial reporting for 2024"
+    },
+    {
+      "search_id": "search-008",
+      "claim": "Free cash flow reached a record \u20ac223.7 million in 2024, demonstrating effective working capital management despite revenue pressure",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.kuka.com/en-us/company/press/news/2025/04/kuka-financial-figures-2024",
+      "context": "Positive cash flow metrics amid overall financial challenges"
+    },
+    {
+      "search_id": "search-008",
+      "claim": "KUKA transitioned from \u20ac85.6 million profit in 2023 to \u20ac43.5 million net loss in 2024 due to market challenges and competitive pressures",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://roboticsandautomationnews.com/2025/05/03/kuka-sinks-into-the-red-with-e43-5-million-loss-triggering-leadership-change-and-strategic-shift/90302/",
+      "context": "Year-over-year profitability comparison showing significant deterioration"
+    },
+    {
+      "search_id": "search-008",
+      "claim": "Traditional ROI metrics are less effective for disruptive innovation projects which require different evaluation criteria focused on strategic potential rather than predictable returns",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.strategyzer.com/roi-for-innovation",
+      "context": "Innovation project evaluation methodology for exploration activities"
+    },
+    {
+      "search_id": "search-008",
+      "claim": "R&D evaluation should focus on revenue from new innovations, time-to-market, innovation pipeline strength, and patent filing activity as key performance indicators",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.taxcloud.co.uk/blog/2023/essential-metrics-for-rd-performance--roi",
+      "context": "Best practice R&D performance measurement framework"
+    },
+    {
+      "search_id": "search-009",
+      "claim": "Sustainable automation in robot production lines begins with lean manufacturing principles that minimize environmental footprint through streamlined processes and optimized resource utilization",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.rprobotic.com/green-practices-in-robot-production-line.html",
+      "context": "Industry analysis of sustainable automation best practices in robot manufacturing"
+    },
+    {
+      "search_id": "search-009",
+      "claim": "Advanced robotics integrated with energy monitoring systems and smart sensors enables manufacturers to track consumption patterns and identify energy-saving opportunities",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.automate.org/blogs/five-ways-automation-helps-manufacturers-hit-their-energy-efficiency-and-sustainability-goals",
+      "context": "Industry best practices for automation-driven energy efficiency"
+    },
+    {
+      "search_id": "search-009",
+      "claim": "Robot precision in collaborative environments fosters energy-efficient work environments through precise movements, reduced waste, and predictive maintenance capabilities",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.sustainablemanufacturingexpo.com/en/articles/advanced-robotics-sustainable-production.html",
+      "context": "Analysis of advanced robotics applications in sustainable production"
+    },
+    {
+      "search_id": "search-009",
+      "claim": "Industrial robots improve environmental quality by decreasing ecological footprint across different data quantiles in various nations",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.sciencedirect.com/science/article/abs/pii/S0160791X24000083",
+      "context": "Peer-reviewed research on ecological impact of industrial robotics"
+    },
+    {
+      "search_id": "search-009",
+      "claim": "Companies like Fairphone demonstrate sustainable electronics manufacturing through modular design for longevity and easy repair, complemented by renewable energy facility operations",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://fatfinger.io/sustainable-manufacturing-of-electronics-and-robotics/",
+      "context": "Case study of sustainable electronics manufacturing practices"
+    },
+    {
+      "search_id": "search-010",
+      "claim": "More than 4 million industrial robots were installed globally by 2024\u2014a 10% increase from 2023, making energy optimization increasingly critical",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.automate.org/industry-insights/how-to-effectively-manage-robot-energy-consumption",
+      "context": "Global industrial robot installation statistics highlighting market growth and energy optimization importance"
+    },
+    {
+      "search_id": "search-010",
+      "claim": "Cartesian robot experiments demonstrated potential energy consumption reductions of up to 33.6% through motion parameter optimization",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.sciencedirect.com/science/article/pii/S2667241323000174",
+      "context": "Experimental validation of energy optimization techniques in robotic motion planning"
+    },
+    {
+      "search_id": "search-010",
+      "claim": "Energy-efficient motors and drives can significantly reduce energy consumption, with servo motors featuring high torque density allowing for powerful motion with less energy use",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.automate.org/industry-insights/how-to-effectively-manage-robot-energy-consumption",
+      "context": "Industry best practices for energy-efficient robot component selection"
+    },
+    {
+      "search_id": "search-010",
+      "claim": "New distributed servo drives using silicon carbide (SiC) technology run more efficiently than traditional insulated gate bipolar transistors (IGBTs)",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.automate.org/industry-insights/how-to-effectively-manage-robot-energy-consumption",
+      "context": "Advanced semiconductor technology improvements in servo drive efficiency"
+    },
+    {
+      "search_id": "search-010",
+      "claim": "Recent studies emphasize comprehensive energy modeling that includes highly nonlinear power losses such as friction loss, copper loss, iron loss in servo motors",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.mdpi.com/2075-1702/13/7/542",
+      "context": "Advanced energy modeling approaches in current robotics research"
+    },
+    {
+      "search_id": "search-010",
+      "claim": "The industrial sector accounted for 37% of global energy consumption and contributed about 25% of carbon dioxide emissions in 2022",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.mdpi.com/2075-1702/13/7/542",
+      "context": "Global energy consumption statistics highlighting industrial automation optimization potential"
+    },
+    {
+      "search_id": "search-011",
+      "claim": "60-80% of industrial robots can be reused through remanufacturing processes",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://new.abb.com/news/detail/101281/prsrl-bringing-robots-into-the-circular-economy",
+      "context": "ABB's documented remanufacturing program with quantified reuse rates"
+    },
+    {
+      "search_id": "search-011",
+      "claim": "Refurbished robots reduce CO2 emissions by 75% compared to new robot production",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://new.abb.com/news/detail/101281/prsrl-bringing-robots-into-the-circular-economy",
+      "context": "ABB's environmental impact assessment of robot remanufacturing"
+    },
+    {
+      "search_id": "search-011",
+      "claim": "EU manufacturing could save $630 billion annually through circular economy practices",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.amtecsolutionsgroup.com/how-robotics-is-powering-the-circular-economy/",
+      "context": "Report citing potential economic benefits across EU manufacturing sector"
+    },
+    {
+      "search_id": "search-011",
+      "claim": "Recycling robots can process 80 items per minute continuously",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://standardbots.com/blog/recycling-robots-everything-you-need-to-know-in-2024",
+      "context": "Technical specifications of modern recycling robot capabilities"
+    },
+    {
+      "search_id": "search-011",
+      "claim": "AI-guided robots enable less material-intensive manufacturing designs",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.automation.com/en-us/articles/february-2025/how-use-ai-circular-manufacturing",
+      "context": "AI optimization reducing material waste in manufacturing processes"
+    },
+    {
+      "search_id": "search-012",
+      "claim": "AI and ML applications in sustainable manufacturing are helping achieve sustainability goals while maintaining or improving productivity and profitability",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "knowledge_synthesis",
+      "context": "General industry understanding of AI/ML applications in sustainable manufacturing"
+    },
+    {
+      "search_id": "search-012",
+      "claim": "Predictive maintenance using AI reduces downtime and extends equipment lifespan, contributing to sustainability",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "knowledge_synthesis",
+      "context": "Established application of AI in industrial maintenance"
+    },
+    {
+      "search_id": "search-012",
+      "claim": "Real-time energy optimization through ML can significantly reduce manufacturing facility energy consumption",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "knowledge_synthesis",
+      "context": "Energy management systems using machine learning algorithms"
+    },
+    {
+      "search_id": "search-013",
+      "claim": "58% of consumers prefer brands that demonstrate strong ESG values",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/consumers-care-about-sustainability-and-back-it-up-with-their-wallets",
+      "context": "McKinsey research on consumer sustainability preferences and purchasing behavior"
+    },
+    {
+      "search_id": "search-013",
+      "claim": "Procurement teams at over 1400 multinationals use EcoVadis ratings for purchasing decisions",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://ecovadis.com/",
+      "context": "EcoVadis platform statistics on enterprise adoption for supplier sustainability assessment"
+    },
+    {
+      "search_id": "search-013",
+      "claim": "EU Green Deal requires 55% emissions cut by 2030",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://greenly.earth/en-us/blog/company-guide/esg-criteria-what-you-need-to-know",
+      "context": "EU regulatory framework for sustainability and emissions reduction targets"
+    },
+    {
+      "search_id": "search-013",
+      "claim": "Sustainability regulation is becoming a legislative requirement with license to operate risks",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://ecovadis.com/suppliers/",
+      "context": "Regulatory compliance evolution from voluntary to mandatory sustainability requirements"
+    },
+    {
+      "search_id": "search-013",
+      "claim": "Automation enables sustainable manufacturing through quality control and waste management",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://nsflow.com/blog/sustainable-manufacturing-goals-challenges-technologies",
+      "context": "Technology applications in sustainable manufacturing processes"
+    },
+    {
+      "search_id": "search-014",
+      "claim": "Large energy consumers can help absorb excess renewable energy through demand response and flexibility programs",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.aceee.org/blog-post/2023/08/planning-heavy-industry-can-use-wind-and-solar-power",
+      "context": "Industrial facilities can reduce or shift demand to match renewable energy availability, particularly during peak solar generation periods"
+    },
+    {
+      "search_id": "search-014",
+      "claim": "Investment in smart grids needs to increase substantially to achieve Net Zero Emissions by 2050, especially in emerging markets",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.iea.org/energy-system/electricity/smart-grids",
+      "context": "IEA assessment of infrastructure investment requirements for renewable energy transition"
+    },
+    {
+      "search_id": "search-014",
+      "claim": "China plans a 455 GW wind-solar complex by 2030 requiring USD 15 billion for converters and USD 66 billion for transmission lines",
+      "confidence_level": 0.7,
+      "confidence_text": "medium",
+      "source": "https://www.mdpi.com/2079-9292/14/6/1159",
+      "context": "Major renewable energy infrastructure project demonstrating scale of investment required"
+    },
+    {
+      "search_id": "search-014",
+      "claim": "Advanced microgrids enable local assets to work together to save costs, extend energy supply duration, and generate revenue",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.nrel.gov/grid/microgrids",
+      "context": "NREL documentation of microgrid capabilities for industrial applications"
+    },
+    {
+      "search_id": "search-015",
+      "claim": "ISO 14001 provides flexible framework adaptable to specific industry needs while maintaining standardized environmental management requirements",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.iso.org/standard/60857.html",
+      "context": "International standard for environmental management systems with 500,000+ global certifications"
+    },
+    {
+      "search_id": "search-015",
+      "claim": "Green robotics certification requires integration of renewable energy sources, sustainable materials, and comprehensive lifecycle assessment",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.rprobotic.com/green-practices-in-robot-production-line.html",
+      "context": "Industry best practices for sustainable automation and robot production"
+    },
+    {
+      "search_id": "search-015",
+      "claim": "IEC 62443 cybersecurity standards are essential for Industry 4.0 implementations and secure connected automation systems",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "context": "UN-endorsed horizontal standard for industrial automation cybersecurity"
+    },
+    {
+      "search_id": "search-015",
+      "claim": "2024 regulatory environment for sustainability standards remains active with significant state and international developments continuing",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://corpgov.law.harvard.edu/2025/01/26/climate-and-sustainability-regulations-2024-end-of-year-review/",
+      "context": "Harvard Law corporate governance analysis of 2024 ESG regulatory landscape"
+    },
+    {
+      "search_id": "search-015",
+      "claim": "LEED certification system applies to manufacturing facilities with over 195,000 global certifications and v5 expected in 2025",
+      "confidence_level": 0.9,
+      "confidence_text": "high",
+      "source": "https://www.usgbc.org/leed",
+      "context": "U.S. Green Building Council official LEED system documentation"
+    }
+  ]
+}

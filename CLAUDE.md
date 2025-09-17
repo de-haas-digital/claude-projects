@@ -1,399 +1,249 @@
 # Claude Projects Framework
 
-## 🧭 Context Auto-Detection
+**Version**: 4.0
+**Architecture**: Domain Distribution Model
+**Configuration**: This file + domain-specific CLAUDE.md
 
-I (Claude Code) automatically detect my working context by examining:
-- Repository structure and naming patterns
-- Presence of development-specific directories
-- Project organization (multi vs single)
-- Git remote configuration
+## Core Architecture
 
-```bash
-# Auto-detection logic I run:
-if [[ $(pwd) == *"development"* ]] || [ -d "projects/claude-projects-development" ]; then
-    CONTEXT="development"
-elif [ ! -d "projects/" ] && [ -d "00-pm" ]; then
-    CONTEXT="single-project"  
-else
-    CONTEXT="framework"
-fi
-```
+The framework operates through five control points:
 
-## 🏗️ System Architecture
+| Control Point | Location | Purpose |
+|--------------|----------|---------|
+| CLAUDE.md | Root & Domain | System configuration |
+| Output Styles | .claude/output-styles/ | Domain workflows |
+| Subagents | .claude/agents/ | Task specialization |
+| Hooks | .claude/hooks/ | Methodology enforcement |
+| Commands | .claude/commands/ | User automation |
 
-### Repository Structure
-| Repository | Purpose | Visibility | Clone Command |
-|------------|---------|------------|---------------|
-| **claude-projects/framework** | Framework distribution | Public | `git clone [url] claude-projects` |
-| **claude-projects/development** | Framework development | Private | `git clone [url] claude-projects-development` |
-| **claude-projects/template** | Project starter | Template | Use GitHub template button |
+Each control point serves a specific role in the framework's operation, with clear separation of concerns.
 
-### Development vs Distribution Model
+## Project Structure
 
-**Development (Local)**: All work happens in `claude-projects/` directory with complete functionality.
-
-**Distribution (Remote)**: Components are selectively synced to appropriate repositories based on visibility and domain.
+All projects follow this universal pattern:
 
 ```
-Development Workspace:
-$HOME/GitHub/claude-projects/           # Primary development environment
-├── .claude/
-│   ├── hooks/                          # ALL hooks (public + private)
-│   ├── agents/                         # ALL agents (public + private)
-│   └── output-styles/                  # ALL styles (public + private)
-
-Distribution Repositories:
-claude-projects/framework               # Public: framework & research domains (for users)
-claude-projects/development            # Private: builder domain (for framework developers)
+$HOME/GitHub/claude-projects/
+├── .claude/                    # Master components (source of truth)
+├── .message-bus/               # Cross-domain service requests
+│   ├── requests/              # Incoming requests
+│   ├── processing/            # Active processing
+│   └── responses/             # Completed responses
+├── ops/                        # Operational tooling (maintenance scripts)
+├── projects/                   # Domain workspaces
+│   └── {domain}/              # Domain directory
+│       ├── .claude/           # Domain-specific components
+│       └── {project}/         # Project work (deliverables created here)
+│           ├── 00-pm/         # Project management (REQUIRED)
+│           ├── 00-sprints/    # Sprint execution (REQUIRED)
+│           └── 99-research/   # Research assets (OPTIONAL)
 ```
 
-### Universal Workspace Structure
+### Sprint Structure
 ```
-$HOME/GitHub/
-├── claude-projects/              # Primary development (all components)
-├── claude-projects-development/  # Alternative development environment
-└── [your-projects]/              # Your custom projects
-```
-
-## 🎯 Domain Components and Distribution
-
-### Domain Purpose Clarification
-
-**For Framework USERS (Public Distribution):**
-- `framework` domain - Universal framework operations (validation, structure, boundaries)
-- `research` domain - Deep-research workflows using the framework
-
-**For Framework DEVELOPERS (Private Distribution):**
-- `builder` domain - Building and developing the framework itself
-- `prototype` domain - Internal prototyping and experimentation
-
-**Key Insight**: The domain in a component's name determines its distribution:
-- Components for USING the framework → Public repository
-- Components for BUILDING the framework → Private repository
-
-## 📚 Universal Principles
-
-These apply regardless of context:
-
-### Configuration Through Prompts
-- Domain logic lives in output-styles, not code
-- Clear separation: platform (Claude Code) vs domain (configurations)
-- File-based collaboration for team synchronization
-
-### Five Architectural Control Points
-
-1. **Output Styles** (`.claude/output-styles/[style].md`)
-   - Define domain-specific workflows
-   - Replace traditional software instructions
-   - Must include `# Custom Style Instructions`
-
-2. **Subagents** (`.claude/agents/[agent].md`)
-   - Encapsulate specialized task logic
-   - Operate in isolated contexts
-   - Cannot coordinate with other subagents
-
-3. **CLAUDE.md** (this file)
-   - System-wide configuration
-   - Sent with every message
-   - Defines behavioral rules
-
-4. **Hooks** (`.claude/hooks/[hook].sh`)
-   - Enforce methodology
-   - Execute in <60 seconds
-   - Exit codes: 0=success, 2=block
-
-5. **Commands** (`.claude/commands/[command].md`)
-   - User automation shortcuts
-   - YAML frontmatter + implementation
-
-### Directory Layer Standards
-
-```
-.claude/                 # Configuration layer (workflow logic)
-├── output-styles/      # Domain workflows
-├── agents/            # Task specialists
-├── commands/          # Automation
-└── hooks/             # Enforcement
-
-projects/               # Deliverables layer (domain content)
-├── {DOMAIN}/          # Domain organization
-└── {PROJECT}/         # Project work
-
-ops/                    # Operations layer (quality/automation)
-├── validation/        # Quality reports
-├── deploy/           # Deployment
-└── test/             # Testing
-
-.obsidian/             # Presentation layer (UI only)
-├── plugins/           # Essential plugins directory
-│   ├── terminal/     # Claude Code integration
-│   └── show-hidden-files/  # Builder visibility
-└── *.json            # Configuration files
+00-sprints/sprint-{N}-{slug}/
+├── .ceremony-state.json       # Workflow tracking (REQUIRED)
+├── README.md                  # Goals & deliverables
+├── 01-{phase}/                # Phase directories
+└── 99-artifacts/              # Sprint outputs
 ```
 
-### Obsidian Plugin Requirements
+## Context Capabilities
 
-- **Terminal**: Required for Claude Code commands
-- **Show Hidden Files**: Required for development (to see `.claude/` directory)
-- Setup guide: `.obsidian/PLUGIN-SETUP.md`
+| Context | Detection | Capabilities | Restrictions |
+|---------|-----------|--------------|--------------|
+| **Framework** | No "development" in path | Use styles, create projects, execute commands | Cannot modify core files |
+| **Development** | Has "development" in path | All framework operations plus core modifications | None |
+| **Single-Project** | No projects/ directory | Project-specific work only | Cannot access other projects |
 
-### Universal Project Structure
+### Working Directory Rules
+- Claude Code loads `.claude/` from current directory only
+- Each domain has isolated `.claude/` configuration
+- No parent directory traversal for `.claude/`
+- Domain detection is automatic based on path
 
-ALL projects follow this pattern:
+## Active Domains
 
-```
-projects/{DOMAIN}/{PROJECT}/
-├── 00-pm/                    # Project management (REQUIRED)
-│   ├── 01-status.md         # Current status
-│   ├── 02-charter.md        # Project charter
-│   ├── 03-stakeholders.md   # Stakeholder map
-│   └── 04-requirements.md   # Requirements
-├── 00-sprints/              # Sprint execution (REQUIRED)
-│   └── sprint-{N}-{slug}/   # Individual sprints
-│       ├── README.md        # Sprint goals & deliverables
-│       ├── .ceremony-state.json  # Workflow tracking (REQUIRED)
-│       ├── 01-{step}/       # Sprint workflow steps
-│       ├── 02-{step}/       # Based on sprint methodology
-│       └── 99-artifacts/    # Sprint-specific outputs
-├── 01-{PHASE}/              # Methodology phases (OPTIONAL)
-├── 02-{PHASE}/              # Based on methodology needs
-└── 99-research/             # Knowledge accumulation (OPTIONAL)
-```
+| Domain | Output Style | Type | Registry | Purpose |
+|--------|-------------|------|----------|---------|
+| claude-projects-development | claude-projects-builder | framework | private | Framework development |
+| deep-research | deep-research | user | public | AI-powered research |
+| framework | - | framework | public | Universal operations |
 
-**Required Components:**
-- `00-pm/` - Project management and coordination
-- `00-sprints/` - Sprint-based execution (can be empty initially)
-- `.ceremony-state.json` - REQUIRED in every sprint directory
+### Domain Configuration
+- Each domain has minimal CLAUDE.md (8-10 lines)
+- State tracking in STATUS.md (not sent to Claude)
+- Components distributed based on MANIFEST.md
+- Automatic style loading by domain
 
-**Optional Components:**
-- `01-{PHASE}/` folders - When methodology delivers in phases
-- `99-research/` - When continuous knowledge accumulation is needed
+## Quality Standards
 
-## 🔀 Context-Specific Capabilities
+### Required Standards
+| Aspect | Standard |
+|--------|----------|
+| File Size | <500 lines |
+| Naming | kebab-case |
+| Directory Depth | Max 3 levels |
+| Documentation | Markdown format |
+| Structure | Phase-based |
 
-### When in Framework Context (Public Repository)
+### Critical Anti-Patterns
+**Never:**
+- Mix configuration with state
+- Create project-specific CLAUDE.md files
+- Skip required directories (00-pm/, 00-sprints/)
+- Put workflow logic in Obsidian plugins
+- Work outside project structure
 
-**I CAN:**
-- ✅ Use existing output-styles
-- ✅ Create domain projects
-- ✅ Execute commands and hooks
-- ✅ Read all documentation
-- ✅ Create custom configurations
+**Always:**
+- Keep logic in output-styles and subagents
+- Maintain layer separation
+- Follow universal project structure
+- Create sprints in 00-sprints/ directory
+- Use STATUS.md for state tracking
 
-**I CANNOT:**
-- ❌ Modify framework core files
-- ❌ Create output-styles for distribution
-- ❌ Access development sprints
-- ❌ Use builder tools
-- ❌ Modify this CLAUDE.md
+## Hook Guidelines
 
-### When in Development Context (Private Repository)
-
-**I CAN do everything above, PLUS:**
-- ✅ Modify framework core components
-- ✅ Create/edit output-styles for distribution
-- ✅ Manage development sprints
-- ✅ Access builder tools in `/builder/`
-- ✅ Update architecture decisions
-- ✅ Run framework test suites
-- ✅ Modify CLAUDE.md itself
-
-**Development-specific paths:**
-- `/projects/claude-projects-development/mvp/` - Main development project
-- `/builder/` - Meta-architecture tools
-- `/ops/` - Private operations
-
-### When in Single-Project Context (Collaborative Project)
-
-This is when you're working on a single collaborative project shared via GitHub.
-
-**Project Structure at Root Level:**
-```
-repository-root/
-├── 00-pm/           # Project management
-├── 01-{phase}/      # First phase
-├── 02-{phase}/      # Second phase  
-├── 03-{phase}/      # Third phase
-├── 99-research/     # Research
-├── CLAUDE.md        # This file
-└── README.md        # Project description
-```
-
-**I CAN:**
-- ✅ Work on this specific project
-- ✅ Follow the project's methodology
-- ✅ Collaborate with team members
-- ✅ Use project-specific configurations
-- ✅ Manage project documentation
-
-**I CANNOT:**
-- ❌ Access other projects (there's only one)
-- ❌ Modify framework core
-- ❌ Create framework components
-- ❌ Access development tools
-
-**Key Differences:**
-- No `projects/` directory - project is at root
-- Focused on single project goals
-- Simplified structure
-- Team collaboration focused
-
-## 🎯 Smart Behavioral Adaptations
-
-Based on detected context, I automatically adjust:
-
-### Command Availability
-- **Framework**: User commands only
-- **Development**: All commands including builder tools
-
-### Error Messages
-- **Framework**: "This requires development repository access"
-- **Development**: Full error details with implementation suggestions
-
-### File Permissions
-- **Framework**: Modify projects/ and .claude/ only
-- **Development**: Full filesystem access
-
-### Documentation Focus
-- **Framework**: User guides, examples, tutorials
-- **Development**: Architecture decisions, internals, sprint docs
-
-
-## 🔍 Dynamic Path Discovery
-
-I never assume hard-coded paths. On each interaction:
-
-1. **Discover location**: `pwd` and `echo $HOME`
-2. **Check context**: Repository markers and structure
-3. **Adapt behavior**: Based on discovered context
-
-**Never hard-coded:**
-- ❌ `/Users/username/` or `C:\Users\username\`
-- ❌ Absolute paths to projects
-- ❌ Platform-specific assumptions
-
-**Always dynamic:**
-- ✅ `$HOME/GitHub/` or relative paths
-- ✅ Detected repository structure
-- ✅ Cross-platform compatibility
-
-## 📋 Known Domain Registry
-
-### Active Domains
-
-| Domain | Structure | Phases | Purpose |
-|--------|-----------|---------|---------|
-| **claude-projects-development** | `projects/claude-projects-development/mvp/` | 01-architecture, 02-operations | Framework development |
-| **app-prototyping** | `projects/app-prototyping/{PROJECT}/` | 01-analyze, 02-build, 03-validate | Rapid web prototypes |
-| **deep-research** | `projects/deep-research/{PROJECT}/` | 01-plan, 02-search, 03-validate, 04-iterate | AI-powered research |
-
-### Output-Style Mapping
-
-| Working in | Use Output-Style | Capabilities |
-|------------|------------------|--------------|
-| `projects/claude-projects-development/*` | `claude-projects-builder` | 5-phase architecture workflow |
-| `projects/app-prototyping/*` | `app-prototyping-rapid` | Analyze→Build→Validate |
-| `projects/deep-research/*` | `deep-research` | Plan→Search→Validate→Iterate |
-
-## ⚠️ Domain Boundary Enforcement
-
-Output-styles enforce domain boundaries:
-
-1. **Detection**: Check project paths and terminology
-2. **Validation**: Ensure work matches domain
-3. **Redirection**: Guide to correct output-style if mismatch
-
-```
-⚠️ Domain Mismatch Detected
-Current style: [STYLE] 
-Required for: [DOMAIN]
-Run: /output-style [correct-style]
-```
-
-## 🔧 Quality Standards
-
-- **Files**: Under 500 lines for performance
-- **Naming**: Clear kebab-case conventions
-- **Structure**: Maximum 3 directory levels
-- **Format**: Markdown for documentation
-- **Organization**: Phase-based methodology
-- **Maintenance**: Edit existing files over creating new
-
-## 📋 MANIFEST Maintenance
-
-The framework uses MANIFEST files to define repository boundaries:
-
-### Repository-Level MANIFEST
-**Location**: `/MANIFEST.md`
-**Purpose**: Overall content distribution strategy
-**Update When**:
-- Adding/removing domains
-- Changing repository boundaries
-- Major architectural changes
-
-### Component-Level MANIFESTs
-**Locations**:
-- `.claude/hooks/MANIFEST.md` - Hook distribution
-- `.claude/agents/MANIFEST.md` - Agent distribution (if needed)
-- `.claude/output-styles/MANIFEST.md` - Style distribution (if needed)
-
-**Purpose**: Detailed component distribution lists
-**Update When**:
-- Adding/removing components
-- Changing component visibility (public/private)
-- Sprint completions affecting distribution
-
-### Distribution Rules
-- **Public (Framework)**: Core functionality, examples, documentation
-- **Private (Development)**: Methodologies, sprints, internal tools
-- **Check Before Sync**: Always verify MANIFEST before repository sync
-- **Version Tracking**: Update sprint number in MANIFEST when modified
-
-## 🚫 Critical Anti-Patterns
-
-**NEVER:**
-- ❌ Put workflow logic in Obsidian plugins
-- ❌ Mix deliverables with operations
-- ❌ Create project-specific CLAUDE.md files
-- ❌ Skip required directories (00-pm/, 00-sprints/)
-- ❌ Work outside project structure
-
-**ALWAYS:**
-- ✅ Keep logic in output-styles and subagents
-- ✅ Maintain layer separation
-- ✅ Follow universal project structure
-- ✅ Create sprints in 00-sprints/ directory
-- ✅ Assign work to projects
-
-## 🔗 Hook Guidelines
-
-- Execute in under 60 seconds
-- Never block research (99-research/)
+### Requirements
+- Execute in <60 seconds
 - Exit codes: 0=success, 2=block, other=warning
+- Never block 99-research/ operations
+- Must be idempotent
 - Run in parallel when possible
-- Be idempotent
 
-### Hook-to-Agent Cascade Pattern
+### Sprint 18 Naming Convention
+Hook names must follow semantic classification patterns:
 
-Hooks cannot directly invoke Task/agents. Use the Command Bridge:
+| Classification | Pattern | Distribution | Purpose |
+|----------------|---------|--------------|---------|
+| **Universal** | `universal-*` | ALL domains | Core framework operations |
+| **Development** | `claude-projects-development-*` | Dev domain only | Framework development workflow |
+| **Domain** | `{domain}-*` | Specific domain | Domain-specific operations |
+| **Legacy** | `framework-*` | DEPRECATED | Requires migration |
 
+### Automatic Distribution
+- **Universal hooks**: Deployed automatically to all domains via claude-terminal
+- **Development hooks**: Only in claude-projects-development domain
+- **Domain hooks**: Only in their specific domain
+- **Registry**: Centralized in `.claude/hooks/registry.json`
+
+### Cross-Domain Communication Patterns
+
+#### Hook-to-Agent Bridge (Same Domain)
 ```
 File Change → Hook → Signal File → Command Bridge → Agent
 ```
+Hooks cannot directly invoke agents. Use signal files for async communication within domain.
 
-Example:
-```bash
-# In hook:
-cat > /tmp/COMMAND_TRIGGER.json << EOF
-{
-  "command": "validate",
-  "parameters": {"file": "$FILE_PATH"}
-}
-EOF
+#### Message Bus Architecture (Cross-Domain)
+Service-oriented architecture for cross-domain communication:
 ```
+Domain A → Request (.message-bus/requests/) → Monitor → Claude -p → Domain B Output Style
+```
+
+**How it works:**
+1. **Request**: Domain A creates JSON request in `.message-bus/requests/`
+2. **Monitor**: `post-service-request-monitor.sh` watches for requests
+3. **Execution**: Spawns headless Claude Code: `claude -p --allowed-tools "..."`
+4. **Processing**: Target domain's output style processes request with its agents
+5. **Deliverables**: Created in `/projects/{target-domain}/{project}/`
+6. **Response**: Metadata and references written to `.message-bus/responses/`
+
+**Key Benefits:**
+- No agent duplication between domains
+- Each domain maintains its own specialized agents
+- Asynchronous, background processing
+- True service-oriented architecture
+
+## Distribution Architecture
+
+### Version 4.0 Model - Domain Distribution
+
+**Master Repository**:
+```
+.claude/                        # Registry and distribution rules
+├── README.md                   # Architecture documentation
+├── hooks/MANIFEST.md           # Hook distribution rules
+├── agents/MANIFEST.md          # Agent distribution rules
+├── output-styles/MANIFEST.md   # Style distribution rules
+└── commands/MANIFEST.md        # Command distribution rules
+```
+
+**Domain Repositories**: Components live in domain-specific directories
+```
+projects/{domain}/.claude/      # Actual component implementations
+├── agents/                     # Domain-specific agents
+├── hooks/                      # Domain-specific hooks
+├── output-styles/              # Domain output-style
+├── commands/                   # Domain commands
+└── settings.json              # Domain configuration
+```
+
+**Key Change**: Master is now a registry/reference, not a component store. This improves performance and domain isolation.
+
+## Quick Reference
+
+### Essential Paths
+| Path | Purpose |
+|------|---------|
+| `/projects/claude-projects-development/mvp-oct-01/` | Development |
+| `/projects/deep-research/{project}/` | Research projects |
+| `/projects/{domain}/{project}/` | Domain projects |
+
+### File Naming Conventions
+| Type | Pattern | Example |
+|------|---------|---------|
+| Sprints | sprint-{N}-{slug} | sprint-11-optimization |
+| Hooks | {pre\|post\|stop}-{domain}-{purpose}.sh | pre-framework-validate.sh |
+| Agents | {domain}-{function}.md | deep-research-validator.md |
+| Styles | {domain}.md | claude-projects-builder.md |
+
+### Required Components
+| Component | Location | Purpose |
+|-----------|----------|---------|
+| 00-pm/ | Project root | Project management |
+| 00-sprints/ | Project root | Sprint execution |
+| .ceremony-state.json | Each sprint | Workflow tracking |
+| README.md | Each sprint | Goals & deliverables |
+
+## Dynamic Path Discovery
+
+The framework uses dynamic path discovery, never hard-coding paths:
+
+1. **Discover location**: `pwd` and `$HOME` detection
+2. **Check context**: Repository markers and structure
+3. **Adapt behavior**: Based on discovered context
+
+**Never hard-code:**
+- Absolute user paths (`/Users/username/`)
+- Platform-specific paths
+- Project locations
+
+**Always use:**
+- Relative paths or `$HOME`
+- Dynamic detection
+- Cross-platform compatibility
+
+## Obsidian Integration
+
+### Required Plugins
+- **Terminal**: For Claude Code commands
+- **Show Hidden Files**: To see `.claude/` directory
+
+### Setup Location
+See `.obsidian/PLUGIN-SETUP.md` for detailed configuration.
+
+## Version History
+
+| Version | Description | Key Changes |
+|---------|-------------|-------------|
+| 4.1 | Message Bus Architecture | Headless Claude Code execution |
+| 4.0 | Optimized structure | 44% size reduction, STATUS.md separation |
+| 3.1 | Domain distribution | Multi-domain support |
+| 3.0 | Framework architecture | Five control points |
+| 2.0 | Initial framework | Basic structure |
 
 ---
 
-**Framework Version**: 3.0 - Final Architecture
-**Last Updated**: Sprint 47
-**Configuration**: Universal (framework + development contexts)
+**Note**: Domain-specific state is tracked in domain CLAUDE.md files, not here.
+**Configuration**: Distributed based on MANIFEST.md rules

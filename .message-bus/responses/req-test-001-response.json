@@ -1,0 +1,95 @@
+{
+  "request_id": "req-test-001",
+  "service": "market-research",
+  "status": "completed",
+  "timestamp": "2025-09-17T10:25:00Z",
+  "processing_time_seconds": 300,
+  "results": {
+    "project_location": "projects/deep-research/european-sustainable-packaging",
+    "sprint_id": "sprint-01-market-analysis",
+    "research_scope": "European sustainable packaging market",
+    "depth": "light",
+    "dimensions_analyzed": 3,
+    "key_findings": {
+      "market_size": {
+        "current_value": "€73.69-111.6 billion (2023-2024)",
+        "growth_rate": "CAGR 6.8-8.2%",
+        "forecast_2030": "€162-163 billion",
+        "global_share": "36%+"
+      },
+      "regulatory_environment": {
+        "key_regulation": "PPWR 2025/40",
+        "implementation_date": "August 2026",
+        "recycling_target_2025": "65%",
+        "universal_recyclability": "2035",
+        "epr_deadline": "End of 2024"
+      },
+      "innovation_landscape": {
+        "emerging_materials": ["PHA from food waste", "Mycelium packaging", "Advanced bioplastics"],
+        "key_focus": ["Starch", "PLA", "Cellulose"],
+        "funding_source": "Circular Bio-based Europe JU",
+        "smart_packaging": "IoT integration emerging"
+      }
+    },
+    "artifacts_created": {
+      "refined_questions": "01-plan/refined-questions.md",
+      "search_batch": "01-plan/search-batch.json",
+      "search_results": [
+        "02-search/results/search-001.json",
+        "02-search/results/search-002.json",
+        "02-search/results/search-003.json"
+      ],
+      "claims_analysis": "03-validate/claims/all-claims.json",
+      "executive_summary": "05-reports/executive-summary.md",
+      "research_synthesis": "05-reports/research-synthesis.md"
+    },
+    "statistics": {
+      "total_searches": 3,
+      "sources_analyzed": 15,
+      "claims_extracted": 15,
+      "unique_claims": 15,
+      "confidence_distribution": {
+        "high": 0,
+        "medium": 15,
+        "low": 0
+      }
+    }
+  },
+  "metadata": {
+    "framework_version": "4.0",
+    "domain": "deep-research",
+    "workflow": "4-phase research",
+    "phases_completed": ["plan", "search", "validate", "iterate"],
+    "context": "Testing cross-domain service architecture",
+    "service_capabilities_demonstrated": [
+      "Market sizing and forecasting",
+      "Regulatory landscape analysis",
+      "Innovation and technology assessment",
+      "Structured data extraction",
+      "Knowledge synthesis and reporting"
+    ]
+  },
+  "recommendations": {
+    "immediate_actions": [
+      "Ensure EPR compliance by Q4 2024",
+      "Audit current packaging portfolio",
+      "Begin PPWR compliance planning"
+    ],
+    "strategic_priorities": [
+      "Invest in recyclable design capabilities",
+      "Develop bio-based material expertise",
+      "Build digital tracking infrastructure"
+    ],
+    "market_opportunities": [
+      "Bio-based materials market entry",
+      "Circular economy business models",
+      "Smart packaging solutions"
+    ]
+  },
+  "next_steps": {
+    "deep_analysis": "Expand to 9-search comprehensive analysis for deeper insights",
+    "competitive_intelligence": "Detailed profiling of top 10 market leaders",
+    "regional_deep_dive": "Country-specific analysis for key EU markets",
+    "technology_roadmap": "Innovation timeline and investment requirements"
+  }
+}

@@ -8,7 +8,7 @@
   "hideStatusBar": "never",
   "interceptLogging": true,
   "language": "",
-  "newInstanceBehavior": "newHorizontalSplit",
+  "newInstanceBehavior": "newTab",
   "noticeTimeout": 5,
   "openChangelogOnUpdate": true,
   "pinNewInstance": true,

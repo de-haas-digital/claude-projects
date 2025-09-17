@@ -1,0 +1,18 @@
+{
+  "request_id": "demo-sprint12-002",
+  "timestamp": "2025-01-17T13:00:00Z",
+  "service": {
+    "provider": "claude-projects-development",
+    "name": "simple-test"
+  },
+  "requester": {
+    "domain": "test",
+    "user": "sprint12-demo"
+  },
+  "priority": "high",
+  "payload": {
+    "task": "Please just respond with: 'Hello from spawned Claude Code headless mode!'",
+    "test": true
+  },
+  "status": "submitted"
+}

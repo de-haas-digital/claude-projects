@@ -1,7 +1,28 @@
-# Repository Content Manifest
+# Repository Content Distribution Manifest
 
-## Overview
-This manifest tracks what content belongs in which repository to maintain clear separation and prevent confusion during synchronization.
+## Critical Purpose of This Document
+
+**THIS IS A DISTRIBUTION STRATEGY DOCUMENT**
+
+This MANIFEST answers the critical question: **"When we sync/distribute the Claude Projects Framework, what goes where?"**
+
+### What This Document IS:
+- A **distribution blueprint** for splitting our monorepo into multiple repositories
+- A **sync script guide** telling automation what to copy to each repository
+- A **boundary definition** between public framework and private development
+- A **decision record** for what we share publicly vs keep proprietary
+
+### What This Document IS NOT:
+- An inventory of everything that exists (things may exist locally that we don't distribute)
+- A development guide (that's in CLAUDE.md)
+- A usage manual (that's in documentation)
+
+## The Problem This Solves
+
+We develop everything in one place (`~/GitHub/claude-projects/`) for convenience, but we need to distribute selectively:
+- **Public users** get stable framework components without seeing our messy development
+- **Private development** keeps our proprietary methodologies and work-in-progress
+- **This MANIFEST** ensures consistent, intentional distribution
 
 ## Repository Purposes
 
@@ -41,34 +62,30 @@ projects/
 #### Agents
 ```
 .claude/agents/
-├── deep-research-*.md           # ✅ Public domain agents (6 files)
-├── general-purpose-*.md         # ✅ Public utility agents
-├── subagent-builder.md          # ⚠️ Builder agent (normally private)
-├── validation-specialist.md     # ⚠️ Builder agent (normally private)
-├── documentation-generator.md   # ⚠️ Builder agent (normally private)
-└── hook-manager.md              # ⚠️ Builder agent (normally private)
+├── deep-research-*.md                    # ✅ Public domain agents (9 files)
+├── deep-research-executor-schema.json    # ✅ Schema for executor agent
+├── claude-projects-*.md                  # ⚠️ Builder agents (5 files, normally private)
+│   ├── claude-projects-documentation-generator.md
+│   ├── claude-projects-hook-manager.md
+│   ├── claude-projects-subagent-builder.md
+│   ├── claude-projects-test-runner.md
+│   └── claude-projects-validation-specialist.md
 ```
 
-#### Hooks (17 total - Sprint 56 optimized)
+#### Hooks (19 total)
 ```
 .claude/hooks/
-├── *-framework-*.sh             # ✅ Core framework hooks (7)
-│   ├── pre-framework-structure-validate.sh
-│   ├── post-framework-validation-trigger.sh
-│   ├── post-framework-docs-sync.sh
-│   └── stop-framework-quality-gate.sh
-├── auto-switch-injector.sh      # ✅ Domain switching (framework)
-├── *-domain-boundary-*.sh       # ✅ Domain enforcement (framework)
-├── *-cpb-*.sh                   # 🔒 Claude-projects-builder hooks (4)
-├── *-builder-*.sh               # 🔒 Builder validation (private)
+├── *-framework-*.sh             # ✅ Core framework hooks (13)
+│   ├── pre-framework-*.sh      # Enforcement and validation (7)
+│   ├── post-framework-*.sh     # Triggers and ceremonies (4)
+│   ├── prompt-framework-*.sh   # Domain switching (1)
+│   └── stop-framework-*.sh     # Quality gates (1)
 ├── *-research-*.sh              # 🔒 Deep-research hooks (6)
-├── *-plan-*.sh                  # 🔒 Deep-research planning (private)
-├── *-search-*.sh                # 🔒 Deep-research search (private)
-├── *-knowledge-*.sh             # 🔒 Deep-research knowledge (private)
+│   ├── pre-research-*.sh       # Planning and citations (2)
+│   └── post-research-*.sh      # Quality and iteration (4)
 └── MANIFEST.md                  # ✅ Distribution manifest
 ```
 
-**Note**: App-prototyping domain removed in Sprint 56
 
 #### Commands
 ```
@@ -159,13 +176,17 @@ builder/                        # 🔒 Meta-architecture tools
 - Has working copies of everything needed
 - Can modify locally without affecting development
 
-## Current Status (Sprint 56)
+## Distribution Summary
 
-✅ **OPTIMIZED**: Hooks system refactored with clear distribution:
-- Framework hooks (7): Core functionality for all users
-- Private hooks (10): CPB (4) + Deep-research (6)
-- App-prototyping domain: Removed (obsolete)
-- Total hooks: Reduced from 28 to 17 (39% reduction)
+**Hook Distribution**:
+- Framework hooks (13): Core functionality for all users
+- Deep-research hooks (6): Research domain (private)
+- Total: 19 hooks
+
+**Agent Distribution**:
+- Deep-research agents (9): Research domain
+- Claude-projects agents (5): Builder/development domain
+- Total: 14 agent files (+ 1 schema)
 
 **Separation Status**:
 - Framework: Public components clearly identified
@@ -194,5 +215,13 @@ diff -r claude-projects/.claude claude-projects-development/.claude
 5. **Builder stays private** - The claude-projects-builder is internal tool
 
 ---
-Last Updated: Sprint 56
-Status: Hooks optimization complete - clear repository boundaries established
+Distribution Version: 2.0 (Sprint 10)
+Purpose: Define repository content distribution strategy for sync operations
+Last Updated: 2025-09-16
+
+## Key Insight
+
+**Distribution != Development**
+- We DEVELOP in one place (monorepo convenience)
+- We DISTRIBUTE to multiple places (security & clarity)
+- This MANIFEST is the bridge between development and distribution

@@ -50,4 +50,4 @@ node_modules/
 .env.local
 
 # Obsidian workspace (user-specific)
-.obsidian/workspace.json
+.obsidian/workspace.json.mcp.json

@@ -1,0 +1,47 @@
+version: "1.0"
+service:
+  name: market-research
+  domain: deep-research
+  description: Comprehensive market research and analysis
+
+capabilities:
+  - market-analysis
+  - competitor-research
+  - customer-validation
+  - trend-analysis
+  - statistical-validation
+
+request_schema:
+  type: object
+  required: ["scope"]
+  properties:
+    scope:
+      type: string
+      description: Research scope and requirements
+    depth:
+      type: string
+      enum: [light, standard, comprehensive]
+      default: standard
+    context:
+      type: string
+      description: Additional context from requester
+    focus_areas:
+      type: array
+      items:
+        type: string
+      description: Specific areas to investigate
+
+response_format:
+  location: "projects/deep-research/services/{request-id}/"
+  structure:
+    - RESULTS.md          # Executive summary
+    - market-analysis.md  # Detailed findings
+    - data/              # Supporting data
+    - sources.md         # References
+
+sla:
+  light: "4-8 hours"
+  standard: "1-2 days"
+  comprehensive: "3-5 days"
+
+handler: service-handler

@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": {
+          "tools": ["Write", "TodoWrite"],
+          "patterns": ["*.md", "*.json", "*.txt"]
+        },
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/post-canvas-trigger-validation.sh",
+            "timeout": 20,
+            "name": "canvas-validation-trigger",
+            "description": "Auto-triggers validation workflow after canvas modifications. Domain tier, 10-20s performance limit."
+          }
+        ]
+      }
+    ],
+    "stop": [
+      {
+        "type": "command",
+        "command": ".claude/hooks/stop-canvas-quality-check.sh",
+        "timeout": 60,
+        "name": "canvas-quality-validation",
+        "description": "Final canvas quality validation with comprehensive quality gates for 9-segment completeness, hypothesis clarity, validation status, iteration tracking, research integration, and documentation compliance. Domain-tier hook with 30-second performance target."
+      }
+    ]
+  }
+}

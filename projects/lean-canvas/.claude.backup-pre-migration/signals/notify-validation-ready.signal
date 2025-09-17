@@ -1,0 +1,13 @@
+{
+    "notification_type": "validation_ready",
+    "message": "Canvas validation workflow has been triggered",
+    "timestamp": "2025-09-16T13:34:38+02:00",
+    "actions_required": [
+        "Review validation checklist at: /Users/stephan/GitHub/claude-projects/projects/lean-canvas/.validation-checklist.md",
+        "Check iteration tracking at: /Users/stephan/GitHub/claude-projects/projects/lean-canvas/.canvas-iterations.json",
+        "Validate canvas segments against business model requirements",
+        "Update validation status when complete"
+    ],
+    "estimated_time": "15-30 minutes",
+    "priority": "medium"
+}

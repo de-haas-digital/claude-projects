@@ -1,0 +1,11 @@
+{
+    "id": "presentation-1758125725-62137",
+    "type": "presentation-generation",
+    "source": "deep-research",
+    "target": "framework-slide-consultant",
+    "timestamp": "2025-09-17T16:15:25Z",
+    "sprint_dir": ".",
+    "request_file": "./05-reports/.presentation-request.json",
+    "status": "pending",
+    "message": "Generate presentation from completed research sprint"
+}

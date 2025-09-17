@@ -1,0 +1,52 @@
+{
+  "request_id": "miele-research-003",
+  "timestamp": "2025-01-17T14:00:00Z",
+  "service": {
+    "provider": "deep-research",
+    "name": "innovation-research"
+  },
+  "routing": {
+    "provider": "deep-research",
+    "requester": "claude-projects-development"
+  },
+  "requester": {
+    "domain": "claude-projects-development",
+    "user": "sprint12-test"
+  },
+  "priority": "high",
+  "project": "Miele-sustainable-innovations",
+  "payload": {
+    "research_questions": [
+      "What is the strategy and the priorities of MIELE?",
+      "What are the three commercially viable, technically feasible innovations aligned with its strategy and priorities?",
+      "What innovations can MIELE implement within the next 3-5 years to simultaneously advance sustainability goals and strengthen business performance in their core industrial automation markets?",
+      "What are the measurable environmental impacts and clear ROI pathways for these innovations?"
+    ],
+    "context": {
+      "company": "MIELE",
+      "sector": "Industrial Automation",
+      "timeframe": "3-5 years",
+      "focus": "Sustainability and Business Performance",
+      "requirements": [
+        "Commercially viable",
+        "Technically feasible",
+        "Aligned with company strategy",
+        "Measurable environmental impact",
+        "Clear ROI pathways"
+      ]
+    },
+    "deliverables": {
+      "strategy_analysis": true,
+      "innovation_recommendations": 3,
+      "feasibility_assessment": true,
+      "roi_analysis": true,
+      "environmental_impact_metrics": true
+    }
+  },
+  "execution": {
+    "type": "agent",
+    "target": "deep-research-fact-checker",
+    "output_style": "deep-research"
+  },
+  "status": "submitted"
+}

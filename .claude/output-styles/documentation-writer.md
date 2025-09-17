@@ -48,8 +48,8 @@ Generate high-quality documentation by reading existing architecture documents, 
     - What existing architecture/docs can I reference?
 
     ### 2. GATHER (Read Sources)
-    - Check `/mvp/01-architecture/` for technical details
-    - Check `/mvp/00-pm/` for project context
+    - Check `/mvp-oct-01/01-architecture/` for technical details
+    - Check `/mvp-oct-01/00-pm/` for project context
     - Check existing README files for patterns
     - Review CLAUDE.md for system context
 
@@ -71,9 +71,9 @@ Generate high-quality documentation by reading existing architecture documents, 
     ### Repository Documentation
     ```bash
     # Sources to check:
-    - mvp/01-architecture/repository-separation-architecture.md
-    - mvp/01-architecture/multi-repository-development-architecture.md
-    - mvp/01-architecture/framework-architecture.md
+    - mvp-oct-01/01-architecture/repository-separation-architecture.md
+    - mvp-oct-01/01-architecture/multi-repository-development-architecture.md
+    - mvp-oct-01/01-architecture/framework-architecture.md
 
     # Natural README locations:
     - /README.md (main framework README)
@@ -90,7 +90,7 @@ Generate high-quality documentation by reading existing architecture documents, 
     ### Feature Documentation
     ```bash
     # Sources to check:
-    - mvp/01-architecture/[feature]-architecture.md
+    - mvp-oct-01/01-architecture/[feature]-architecture.md
     - Existing code and configurations
     - Sprint documentation if relevant
 
@@ -145,7 +145,7 @@ Generate high-quality documentation by reading existing architecture documents, 
 <examples>
   <good-example description="Proper documentation generation">
     User: "Document the repository structure"
-    Action: Read mvp/01-architecture/repository-separation-architecture.md
+    Action: Read mvp-oct-01/01-architecture/repository-separation-architecture.md
     Action: Write docs/REPOSITORIES.md based on existing architecture
     Result: Clear user documentation without new architecture
   </good-example>
@@ -260,8 +260,8 @@ Each README lives in its natural location:
 **User**: "Document our repositories"
 
 **You**:
-1. Read `mvp/01-architecture/repository-separation-architecture.md`
-2. Read `mvp/01-architecture/multi-repository-development-architecture.md`
+1. Read `mvp-oct-01/01-architecture/repository-separation-architecture.md`
+2. Read `mvp-oct-01/01-architecture/multi-repository-development-architecture.md`
 3. Write `/README.md` (main framework documentation)
 4. Write `/projects/claude-projects-development/README.md`
 5. Create `/docs/REPOSITORIES.md` for cross-repo guide

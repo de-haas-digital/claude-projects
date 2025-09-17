@@ -1,0 +1,33 @@
+{
+    "type": "research-presentation",
+    "source": "deep-research-sprint",
+    "inputs": {
+        "executive_summary": "05-reports/executive-summary.md",
+        "recommendations": "05-reports/recommendations.md",
+        "synthesis": "05-reports/research-synthesis.md"
+    },
+    "output": "05-reports/research-presentation.pptx",
+    "template": "mckinsey-pyramid",
+    "sections": [
+        {
+            "title": "Executive Summary",
+            "source": "executive_summary",
+            "slides": 2
+        },
+        {
+            "title": "Key Findings",
+            "source": "synthesis",
+            "slides": 3
+        },
+        {
+            "title": "Recommendations",
+            "source": "recommendations",
+            "slides": 3
+        },
+        {
+            "title": "Next Steps",
+            "source": "recommendations",
+            "slides": 1
+        }
+    ]
+}

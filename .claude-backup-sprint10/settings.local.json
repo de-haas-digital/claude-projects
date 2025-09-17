@@ -1,0 +1,126 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(do basename \"$hook\")",
+      "Bash(do if echo \"$hook\")",
+      "Bash(sort:*)",
+      "Bash(chmod:*)",
+      "Bash(bash:*)",
+      "Bash(/Users/stephan/GitHub/claude-projects/.claude/hooks/pre-write-sprint-naming.sh:*)",
+      "Bash(brew list:*)",
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(echo:*)",
+      "Bash(time:*)",
+      "Bash(for pattern in \"sprint-1/test.md\" \"sprint-999/test.md\" \"sprint-56-hooks-optimization/test.md\" \"sprint-57-a-b-c-d/test.md\")",
+      "Bash(do echo \"Testing: $pattern\")",
+      "Bash(/dev/null)",
+      "Bash(done)",
+      "Bash(for:*)",
+      "Bash(.claude/hooks/pre-write-sprint-naming.sh:*)",
+      "WebSearch",
+      "mcp__sequential-thinking__sequentialthinking",
+      "Bash(./projects/claude-projects-development/mvp/00-pm/05-sprints/sprint-57-hook-naming-improvements/migration-script.sh:*)",
+      "Bash(grep:*)",
+      "Bash(.claude/hooks/pre-framework-enforce-sprint-naming.sh:*)",
+      "Bash(python3:*)",
+      "Bash(.claude/hooks/prompt-framework-trigger-switch.sh:*)",
+      "Bash(./projects/claude-projects-development/mvp/00-pm/05-sprints/sprint-57-hook-naming-improvements/cleanup-script.sh:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(do cp \"$hook\" ~/GitHub/claude-projects-development/.claude/hooks/)",
+      "Bash(xargs:*)",
+      "Bash(git restore:*)",
+      "Bash(while read file)",
+      "Bash(do mv \"$file\" ../)",
+      "Read(//private/tmp/**)",
+      "Bash(/Users/stephan/GitHub/claude-projects/.claude/hooks/pre-framework-enforce-initialization.sh:*)",
+      "Bash(gtimeout:*)",
+      "Bash(.claude/hooks/pre-framework-approval-enforcement.sh:*)",
+      "Bash(/Users/stephan/GitHub/claude-projects/.claude/hooks/post-framework-sprint-closedown.sh:*)",
+      "Bash(FILE_PATH=\"/some/project/01-architecture/design-doc.md\" TOOL_NAME=\"Write\" timeout 10 /Users/stephan/GitHub/claude-projects/.claude/hooks/post-framework-design-approval-gate.sh)",
+      "Bash(FILE_PATH=\"/some/project/01-architecture/design-doc.md\" TOOL_NAME=\"Write\" /Users/stephan/GitHub/claude-projects/.claude/hooks/post-framework-design-approval-gate.sh)",
+      "Bash(test:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(awk:*)",
+      "Bash(git fetch:*)",
+      "Bash(git pull:*)",
+      "Bash(git ls-tree:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:github.com)",
+      "mcp__obsidian__search_notes",
+      "Bash(FILE_PATH=\"/Users/stephan/GitHub/claude-projects/projects/claude-projects-development/mvp/00-pm/05-sprints/sprint-60-universal-project-structure/README.md\")",
+      "Bash(FILE_PATH=\"projects/claude-projects-development/mvp/00-pm/05-sprints/sprint-60-universal-project-structure/test.md\" TOOL_NAME=\"Write\" bash .claude/hooks/pre-framework-enforce-initialization.sh \"$FILE_PATH\")",
+      "Bash(FILE_PATH=\"/tmp/test-sprint/00-sprints/sprint-99-test/test.md\" TOOL_NAME=\"Write\" bash .claude/hooks/pre-framework-enforce-sprint-structure.sh \"$FILE_PATH\")",
+      "Bash(FILE_PATH=\"projects/test-domain/test-project/00-sprints/sprint-99-test/test.md\" TOOL_NAME=\"Write\" bash .claude/hooks/pre-framework-enforce-sprint-structure.sh \"$FILE_PATH\")",
+      "Bash(FILE_PATH=\"projects/test-domain/test-project/00-sprints/sprint-99-test/test.md\" bash .claude/hooks/pre-framework-enforce-sprint-structure.sh \"$FILE_PATH\")",
+      "Bash(FILE_PATH=\"projects/test-domain/test-project/00-sprints/sprint-99-test/test.md\" bash -e .claude/hooks/pre-framework-enforce-sprint-structure.sh \"$FILE_PATH\")",
+      "Bash(shellcheck:*)",
+      "Bash(FILE_PATH=\"/Users/stephan/GitHub/claude-projects/projects/claude-projects-development/mvp-oct-01/00-sprints/sprint-01-deep-research-universal-structure/01-architecture/03-implementation-plan.md\" TOOL_NAME=\"Write\" bash /Users/stephan/GitHub/claude-projects/.claude/hooks/post-framework-design-approval-gate.sh)",
+      "Bash(do echo \"=== $file ===\")",
+      "Bash(do [ -f \"$file\" ])",
+      "Bash(do cp \"$file\" \"$file.backup-sprint04\")",
+      "Bash(find:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(FILE_PATH=\"/tmp/test-deep-research/test-project/00-sprints/sprint-01-test/test-file.md\" TOOL_NAME=\"Write\" bash .claude/hooks/pre-framework-enforce-sprint-structure.sh \"$FILE_PATH\")",
+      "Bash(FILE_PATH=\"projects/deep-research/test-project/00-sprints/sprint-01-test/01-plan/test.md\" TOOL_NAME=\"Write\" bash .claude/hooks/pre-framework-enforce-initialization.sh \"$FILE_PATH\")",
+      "Bash(SPRINT_DIR=\"projects/deep-research/kuka-sustainable-innovations/00-sprints/sprint-01-strategy-and-sustainable-innovations\")",
+      "Bash(ln:*)",
+      "Bash([ ! -e .claude ])",
+      "Bash(while read dir)",
+      "Bash(do basename \"$dir\")",
+      "Bash(ls:*)",
+      "Bash(do echo \"=== $dir ===\")",
+      "Bash(do echo \"=== Testing $domain ===\")",
+      "Bash(readlink:*)",
+      "Bash(/Users/stephan/GitHub/claude-projects/projects/claude-projects-development/mvp-oct-01/00-sprints/sprint-08-projects-based-architecture/02-operations/distribute-claude-assets.sh deep-research:*)",
+      "Bash(/Users/stephan/GitHub/claude-projects/projects/claude-projects-development/mvp-oct-01/00-sprints/sprint-08-projects-based-architecture/02-operations/distribute-claude-assets.sh claude-projects-development --force --validate)"
+    ],
+    "deny": [],
+    "ask": [],
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": [
+      "/Users/stephan/.claude",
+      "/bin",
+      "/Users/stephan/.config",
+      "/Users/stephan/.local/share/claude/versions",
+      "/usr/bin",
+      "/Users/stephan"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/auto-switch-injector.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "outputStyle": "claude-projects-builder",
+  "mode": "development",
+  "tools": {
+    "enabled": [
+      "Read",
+      "Write",
+      "Edit",
+      "Bash",
+      "Grep",
+      "Task",
+      "WebSearch",
+      "WebFetch",
+      "TodoWrite"
+    ],
+    "restricted": []
+  },
+  "features": {
+    "hotReload": true,
+    "verboseErrors": true,
+    "agentDebugging": true
+  }
+}

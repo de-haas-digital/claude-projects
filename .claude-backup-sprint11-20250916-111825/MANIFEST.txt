@@ -1,0 +1,17 @@
+CLAUDE.md Backup Manifest
+========================
+Date: Tue Sep 16 11:18:25 CEST 2025
+Sprint: 11 - CLAUDE.md Optimization
+Backup ID: sprint11-20250916-111825
+
+Files Backed Up:
+  - projects/deep-research/.claude/CLAUDE.md
+  - projects/claude-projects-development/CLAUDE.md
+  - CLAUDE.md
+
+Statistics:
+  Total files:        3
+  Total size:  28K
+
+To restore from this backup, run:
+  ./rollback-claude-configs.sh /Users/stephan/GitHub/claude-projects/.claude-backup-sprint11-20250916-111825

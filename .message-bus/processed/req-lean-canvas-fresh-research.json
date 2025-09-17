@@ -1,0 +1,20 @@
+{
+  "id": "req-lean-canvas-fresh-research",
+  "timestamp": "2025-09-16T16:45:00Z",
+  "requester": {
+    "domain": "lean-canvas",
+    "working_dir": "/Users/stephan/GitHub/claude-projects/projects/lean-canvas/sustainable-packaging",
+    "terminal_pid": 12345
+  },
+  "service": {
+    "provider": "deep-research",
+    "name": "market-research"
+  },
+  "payload": {
+    "scope": "Comprehensive sustainable packaging market analysis for European market 2025",
+    "depth": "comprehensive",
+    "context": "Lean canvas validation for sustainable packaging startup",
+    "focus_areas": ["market_size", "competitors", "regulations", "customer_segments", "pricing_models"]
+  },
+  "status": "pending"
+}
