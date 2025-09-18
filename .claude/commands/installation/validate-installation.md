@@ -33,6 +33,10 @@ Execute quick post-installation validation and comprehensive health checking for
 # Recovery and improvement modes
 /validate-installation --repair        # Attempt automatic repair of detected issues
 /validate-installation --improve       # Generate improvement recommendations
+
+# Issue reporting (NEW)
+/validate-installation --create-issues # Automatically create GitHub issues for problems
+/validate-installation --dry-run       # Preview issues without creating them
 ```
 
 ## Validation Process
@@ -158,6 +162,40 @@ Execute quick post-installation validation and comprehensive health checking for
    - **Benefit**: Improved framework response times
 
 **Repair Mode**: Run `/validate-installation --repair` for automatic fixes
+```
+
+## Automated Issue Creation (NEW)
+
+### Issue Detection and Reporting
+```markdown
+**Automated GitHub Issue Creation**:
+- **Detection**: Automatically identifies installation problems during validation
+- **Severity Classification**: BLOCKING, CRITICAL, IMPORTANT, MINOR, INFO
+- **Context Collection**: Gathers diagnostic data while protecting privacy
+- **User Consent**: Always requests permission before creating issues
+- **Duplicate Prevention**: Checks for existing issues before creation
+```
+
+### Usage Examples
+```bash
+# Create issues for any detected problems
+/validate-installation --create-issues
+
+# Preview what issues would be created
+/validate-installation --dry-run
+
+# Quick validation with issue creation
+/validate-installation --quick --create-issues
+```
+
+### Privacy Protection
+```markdown
+**Data Sanitization**:
+✅ API keys and tokens automatically redacted
+✅ Home directory paths replaced with ~
+✅ Sensitive environment variables removed
+✅ User can review issues before submission
+✅ Opt-out available at any time
 ```
 
 ## Integration with Installation System

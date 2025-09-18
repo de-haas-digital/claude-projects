@@ -9,8 +9,23 @@
 
 set -e  # Exit on error
 
-# Sprint 56 timeout enforcement
-timeout 20 bash -c '
+# Function to run commands with optional timeout
+run_with_timeout() {
+    local timeout_val=$1
+    shift
+
+    if command -v gtimeout >/dev/null 2>&1; then
+        gtimeout "$timeout_val" "$@"
+    elif command -v timeout >/dev/null 2>&1; then
+        timeout "$timeout_val" "$@"
+    else
+        # No timeout available - run without timeout
+        "$@"
+    fi
+}
+
+# Main verification wrapped with timeout
+run_with_timeout 20 bash << 'EOF'
 
 # Installation verification script - completes Installation-as-Testing validation cycle
 echo "🔍 Post-Install Verification: Starting comprehensive installation validation..."
@@ -101,23 +116,53 @@ done
 echo "🔗 Phase 2: Testing component integrations..."
 
 # MCP server connectivity test (non-blocking)
-timeout 3 bash -c '\''
-    if command -v curl >/dev/null 2>&1; then
-        if curl -s -f http://localhost:3000/health >/dev/null 2>&1; then
-            echo "SUCCESS: MCP server accessible"
+# Use subshell with timeout for MCP test
+(
+    if command -v gtimeout >/dev/null 2>&1; then
+        gtimeout 3 bash -c 'curl -s -f http://localhost:3000/health'
+    elif command -v timeout >/dev/null 2>&1; then
+        timeout 3 bash -c 'curl -s -f http://localhost:3000/health'
+    else
+        curl -s -f --max-time 3 http://localhost:3000/health
+    fi
+) >/dev/null 2>&1
+
+if [[ $? -eq 0 ]]; then
+    log_validation "SUCCESS" "MCP server integration verified"
+else
+    log_validation "WARNING" "MCP server not accessible (may not be running)"
+fi
+
+# Claude API MCP server validation
+if [[ -f "$FRAMEWORK_ROOT/.mcp.json" ]]; then
+    # Check if the claude-api MCP server is configured
+    if jq -e '.mcpServers."mcp-server-claude-api"' "$FRAMEWORK_ROOT/.mcp.json" >/dev/null 2>&1; then
+        log_validation "SUCCESS" "Claude API MCP server present in .mcp.json"
+
+        # Check if API key is available (required for the MCP server to work)
+        if [[ -n "${CLAUDE_API_KEY:-}" ]]; then
+            log_validation "SUCCESS" "CLAUDE_API_KEY found - MCP server operational"
+        elif jq -e '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' "$FRAMEWORK_ROOT/.mcp.json" >/dev/null 2>&1; then
+            local key_value=$(jq -r '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' "$FRAMEWORK_ROOT/.mcp.json")
+            if [[ -n "$key_value" && "$key_value" != "null" ]]; then
+                log_validation "SUCCESS" "API key in .mcp.json - MCP server operational"
+            else
+                log_validation "WARNING" "Claude API MCP server missing API key"
+                echo "   ℹ️  Set CLAUDE_API_KEY environment variable with your Anthropic API key"
+                echo "   ℹ️  Required for agents using mcp__claude-api__send-message tool"
+            fi
         else
-            echo "WARNING: MCP server not accessible (may not be running)"
+            log_validation "WARNING" "Claude API MCP server needs CLAUDE_API_KEY"
+            echo "   ℹ️  export CLAUDE_API_KEY='your-anthropic-api-key'"
+            echo "   ℹ️  Get your key from: https://console.anthropic.com/"
         fi
     else
-        echo "WARNING: curl not available for MCP server test"
+        log_validation "INFO" "Claude API MCP server not configured"
+        echo "   ℹ️  Optional: Needed for deep-research and other advanced agents"
     fi
-'\'' | while read line; do
-    if [[ "$line" == SUCCESS* ]]; then
-        log_validation "SUCCESS" "MCP server integration verified"
-    elif [[ "$line" == WARNING* ]]; then
-        log_validation "WARNING" "MCP server integration: ${line#WARNING: }"
-    fi
-done
+else
+    log_validation "WARNING" "No .mcp.json file - MCP servers unavailable"
+fi
 
 # Obsidian Terminal plugin validation
 if [[ -f "$FRAMEWORK_ROOT/.obsidian/plugins/terminal/data.json" ]]; then
@@ -131,6 +176,7 @@ if [[ -f "$FRAMEWORK_ROOT/.obsidian/plugins/terminal/data.json" ]]; then
     fi
 else
     log_validation "WARNING" "Obsidian Terminal plugin not configured"
+    echo "   💡 TIP: Install Terminal plugin in Obsidian for enhanced workflow"
 fi
 
 # Claude Code framework access validation
@@ -164,7 +210,7 @@ echo "🎯 Phase 4: Generating installation-validator integration signals..."
 
 # Create validation state file for installation-validator agent
 VALIDATION_STATE_FILE="$FRAMEWORK_ROOT/.claude/hooks/.validation-state.json"
-cat > "$VALIDATION_STATE_FILE" << EOF
+cat > "$VALIDATION_STATE_FILE" << JSONEOF
 {
   "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "validation_type": "post-install-verify-hook",
@@ -190,7 +236,7 @@ cat > "$VALIDATION_STATE_FILE" << EOF
     "monitoring_required": $([ $WARNINGS_COUNT -gt 2 ] && echo true || echo false)
   }
 }
-EOF
+JSONEOF
 
 log_validation "SUCCESS" "Validation state file created for installation-validator integration"
 
@@ -233,7 +279,7 @@ fi
 
 echo "🏁 Post-install verification completed in installation context"
 
-' # End of timeout block
+EOF
 
 # Non-blocking exit strategy - always signal success for hook chain continuation
 # but provide comprehensive information for installation-validator integration

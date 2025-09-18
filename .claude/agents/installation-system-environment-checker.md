@@ -1,7 +1,7 @@
 ---
 name: installation-system-environment-checker
-description: Validate system prerequisites and environment readiness. Use FIRST before any installation testing.
-tools: Read, Bash, Grep, Glob
+description: Validate system prerequisites and environment readiness. Use FIRST before any installation testing. Now includes interactive Claude API configuration.
+tools: Read, Bash, Grep, Glob, Write, WebFetch
 domain: installation-system
 registry: framework
 ---
@@ -89,7 +89,45 @@ rg --version 2>/dev/null
 which rg 2>/dev/null
 ```
 
-### Phase 3: Environment Assessment
+### Phase 3: MCP Server Configuration Check
+
+**Claude API MCP Server Status:**
+```bash
+# Check MCP server configuration for claude-api tool availability
+if [[ -f ".mcp.json" ]]; then
+  # Check if claude-api MCP server is configured
+  if jq -e '.mcpServers."mcp-server-claude-api"' .mcp.json >/dev/null 2>&1; then
+    echo "Claude API MCP Server: Present in .mcp.json ✓"
+
+    # Check for API key (required for MCP server to function)
+    if [[ -n "$CLAUDE_API_KEY" ]]; then
+      echo "API Key Status: Found in environment - MCP server should work ✓"
+    elif jq -e '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' .mcp.json >/dev/null 2>&1; then
+      key_value=$(jq -r '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' .mcp.json)
+      if [[ -n "$key_value" && "$key_value" != "null" ]]; then
+        echo "API Key Status: Configured in .mcp.json - MCP server should work ✓"
+      else
+        echo "API Key Status: MISSING - MCP server won't function ✗"
+        echo "Impact: Agents using mcp__claude-api__send-message tool will fail"
+        echo "Affected: deep-research agents, framework-slide-consultant, etc."
+        echo "Fix: Set CLAUDE_API_KEY environment variable with your Anthropic API key"
+      fi
+    else
+      echo "API Key Status: NOT CONFIGURED - MCP server won't function ✗"
+      echo "Impact: Cannot use mcp__claude-api__send-message tool"
+      echo "Fix: export CLAUDE_API_KEY='your-anthropic-api-key'"
+    fi
+  else
+    echo "Claude API MCP Server: Not configured in .mcp.json"
+    echo "Note: Some agents require this MCP server for Claude API access"
+  fi
+else
+  echo "MCP Configuration: .mcp.json not found"
+  echo "Impact: No MCP servers available (web-search, claude-api, etc.)"
+fi
+```
+
+### Phase 4: Environment Assessment
 
 **PATH and Environment:**
 ```bash
@@ -128,7 +166,7 @@ ls -la /usr/bin/python* 2>/dev/null
 ls -la /usr/local/bin/python* 2>/dev/null
 ```
 
-### Phase 4: Integration Readiness
+### Phase 5: Integration Readiness
 
 **Claude Projects Framework:**
 ```bash
@@ -156,7 +194,7 @@ ls -la $(npm config get prefix)/lib/node_modules 2>/dev/null
 touch ~/.test_write_access 2>/dev/null && rm ~/.test_write_access && echo "Home write: OK" || echo "Home write: FAIL"
 ```
 
-### Phase 5: Comprehensive Report & Recommendations
+### Phase 6: Comprehensive Report & Recommendations
 
 **Assessment Categories:**
 1. **PASS** - All requirements met, ready for installation
@@ -182,6 +220,13 @@ DEPENDENCY VERIFICATION:
 ✓/✗ Python: [version or missing - 3.10+ required]
 ✓/✗ Git: [configured or missing]
 ℹ Obsidian: [detected or not found]
+
+MCP SERVERS STATUS:
+✓/✗ Configuration File: [.mcp.json present/missing]
+✓/✗ Claude API Server: [configured/not configured]
+✓/✗ API Key (CLAUDE_API_KEY): [available/missing]
+✓/✗ Server Operational: [yes/no/untested]
+ℹ Affected Tools: [mcp__claude-api__send-message availability]
 
 ENVIRONMENT ASSESSMENT:
 ✓/✗ PATH Configuration: [status]
@@ -227,8 +272,15 @@ Include specific commands and links for resolution.
 **Framework Integration:**
 - Validates claude-projects framework prerequisites
 - Checks MCP server installation readiness
+- Verifies Claude API MCP server configuration
 - Assesses Obsidian integration capabilities
 - Confirms directory structure requirements
+
+**MCP Server Validation:**
+- Detects if claude-api MCP server is configured in .mcp.json
+- Checks if CLAUDE_API_KEY is available for the server to function
+- Identifies which agents will be affected if MCP server isn't working
+- Provides clear guidance on setting up API key for MCP server operation
 
 **Quality Assurance:**
 - New user perspective validation

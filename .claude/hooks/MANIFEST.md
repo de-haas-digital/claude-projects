@@ -48,7 +48,7 @@ These hooks provide functionality for framework users (domains: `framework`, `re
 universal-auto-distribute.sh                 # Automatic distribution of framework-level assets
 ```
 
-#### Framework Domain Hooks (11)
+#### Framework Domain Hooks (13)
 ```
 prompt-framework-trigger-switch.sh          # Auto-switches output styles based on context
 post-framework-sync-docs.sh                 # Syncs documentation after changes
@@ -61,6 +61,8 @@ pre-framework-install-validate.sh           # Validates installation environment
 stop-framework-check-quality.sh             # Quality checks at session end
 pre-framework-check-boundary.sh             # Checks domain boundaries before operations
 post-framework-trigger-docs.sh              # Triggers documentation updates after writes
+pre-framework-communication-template-selector.sh  # Smart template selection for communication tasks
+post-framework-communication-quality-gate.sh   # Quality gate for communication content validation
 ```
 
 #### Installation-System Domain Hooks (1)
@@ -83,7 +85,7 @@ post-research-validate-iteration.sh         # Validates research iterations
 post-canvas-check-iteration.sh              # Monitors canvas updates for iteration opportunities
 ```
 
-**Total Count**: 20 hooks (1 universal + 11 framework + 1 installation-system + 6 research + 1 canvas)
+**Total Count**: 22 hooks (1 universal + 13 framework + 1 installation-system + 6 research + 1 canvas)
 **Purpose**: Framework usage (universal operations, research workflows, canvas methodologies, and installation validation)
 **Access**: Public
 
@@ -96,7 +98,7 @@ These hooks contain proprietary methodologies and internal tools:
 post-claude-projects-development-auto-distribute.sh  # Domain-specific distribution hook for private assets
 ```
 
-**Count**: 1 hook
+**Count**: 2 hooks
 **Domain**: claude-projects-development
 **Purpose**: Domain-specific distribution management for private assets
 **Access**: Private (development domain only)
@@ -124,6 +126,28 @@ post-installation-system-gap-detector.sh    # Real-time installation gap analysi
   - Integration gap detection (Obsidian Terminal, MCP servers)
   - Critical gap blocking with exit code 2 for installation failures
   - Warning system with exit code 1 for improvement opportunities
+
+#### Communication Domain (domain: `communication`)
+```
+pre-communication-segment-check.sh          # Validates segment targeting in communication content
+post-communication-message-bus-relay.sh     # Cross-domain event publishing via message bus
+```
+
+**Count**: 2 hooks
+**Domain**: communication
+**Purpose**: Communication content validation for effective segment targeting
+**Access**: Private (development domain only)
+**Classification**: Domain tier, specialized for communication effectiveness and competitive advantage
+**Performance**: <2s (high-performance communication validation)
+**Features**:
+  - Segment targeting validation (SMB, consultant, partner, developer, enterprise)
+  - Pain point coverage detection (87% failure rates, talent shortages)
+  - Value quantification enforcement (percentages, metrics, time savings)
+  - Call-to-action presence validation
+  - Communication pattern detection for marketing, outreach, proposals
+  - Blocking validation for missing segments or value propositions
+  - Warning system for optimization opportunities
+  - Sprint 56 performance compliance with sub-2-second validation
 
 #### Claude-Projects-Builder Domain (domain: `builder`)
 ```
@@ -161,7 +185,7 @@ post-research-validate-iteration.sh         # Validates research iterations
    - Community contributions accepted
    - **Location**: `claude-projects/framework`
 
-2. **Private Hooks** (domain: `builder`, `research`, `prototype`, `claude-projects-development`, `installation-system-private`):
+2. **Private Hooks** (domain: `builder`, `research`, `prototype`, `claude-projects-development`, `installation-system-private`, `communication`):
    - Remain in development repository
    - Proprietary, not distributed
    - Internal maintenance only
@@ -184,11 +208,44 @@ This pattern allows monorepo convenience during development with multi-repo dist
 
 ## Validation
 
-Total hooks: 26
-- Public: 20 (77%) - 1 universal + 11 framework + 1 installation-system + 6 research + 1 canvas
-- Private: 6 (23%) - 1 claude-projects-development + 2 installation-system-private + 4 builder + 4 deep-research (minus duplicates)
+Total hooks: 28
+- Public: 22 (79%) - 1 universal + 13 framework + 1 installation-system + 6 research + 1 canvas
+- Private: 8 (29%) - 1 claude-projects-development + 2 installation-system-private + 2 communication + 4 builder + 4 deep-research (minus duplicates)
 
 ## Migration Status
+
+### Sprint 61 Update - Framework Communication Quality Gate Hook
+- **Status**: ✅ Framework Communication Quality Gate Hook Added
+- **Added**: post-framework-communication-quality-gate.sh
+- **Classification**: Framework tier (public)
+- **Purpose**: Quality gate for communication content validation after Write/Edit operations
+- **Features**:
+  - Editorial standards validation (active voice preference, clarity checks)
+  - Anti-pattern detection (vague superlatives like "revolutionary", "groundbreaking")
+  - Consistency validation (terminology, formatting standards)
+  - Accessibility review (global English, sentence complexity analysis)
+  - Quality metrics: readability score, jargon density, active voice percentage, sentence complexity
+  - Sprint 56 performance compliance (<5 seconds, Framework tier)
+  - Exit codes: 0=quality standards met, 1=minor issues (warnings), 2=major issues (revision required)
+  - Targets PostToolUse events for Write and Edit tools specifically
+  - Skips validation for technical file types (code, config, logs)
+
+### Sprint 61 Update - Communication Domain Hook
+- **Status**: ✅ Communication Domain Hook Added
+- **Added**: pre-communication-segment-check.sh
+post-communication-message-bus-relay.sh     # Cross-domain event publishing via message bus
+- **Classification**: Domain tier (private)
+- **Purpose**: Communication content validation for effective segment targeting
+- **Features**:
+  - Segment targeting validation (SMB, consultant, partner, developer, enterprise)
+  - Pain point coverage detection (87% failure rates, talent shortages)
+  - Value quantification enforcement (percentages, metrics, time savings)
+  - Call-to-action presence validation
+  - Communication pattern detection for marketing, outreach, proposals
+  - Blocking validation for missing segments or value propositions
+  - Warning system for optimization opportunities
+  - High-performance validation under 2-second limit
+  - Integration with Write and MultiEdit tools for real-time validation
 
 ### Sprint 60 Update - Installation-System Gap Detection Domain
 - **Status**: ✅ Installation-System Gap Detection Hooks Added
@@ -262,11 +319,13 @@ Total hooks: 26
 
 ## Last Updated
 
-Sprint 60 - Installation-System Gap Detection Domain
+Sprint 61 - Framework Communication Quality Gate Hook
 Date: 2025-09-18
-Version: 2.6.0
+Version: 2.8.0
 
 ### Change Log
+- v2.8.0 (Sprint 61): Added post-framework-communication-quality-gate.sh hook for editorial quality validation after content creation (Framework tier, public)
+- v2.7.0 (Sprint 61): Added communication domain hook for segment targeting validation with sub-2-second performance
 - v2.6.0 (Sprint 60): Added installation-system gap detection hooks (private tier) for real-time installation improvement
 - v2.5.0 (Sprint 56): Added post-installation-system-verify.sh hook for post-installation verification with installation-validator agent integration
 - v2.4.0 (Sprint 56): Added pre-framework-install-validate.sh hook for installation environment validation
