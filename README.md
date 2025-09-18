@@ -159,6 +159,7 @@ When a user asks to install this framework, follow these steps:
    - If Obsidian exists, offer to configure as vault
    - Create initial .claude/settings.json if needed
    - Set up .gitignore
+   - Configure Obsidian Terminal plugin if requested (see OBSIDIAN TERMINAL section below)
 
 4. VERIFICATION PHASE:
    - Verify directory structure
@@ -176,4 +177,34 @@ IMPORTANT:
 - This creates ONE unified environment, not multiple
 - Other repos (builder, projects) extend this same environment
 - Never create parallel installations
+
+OBSIDIAN TERMINAL PLUGIN SETUP:
+
+If the user wants to use Obsidian Terminal plugin with Claude Projects:
+
+1. Check if .obsidian/plugins/terminal directory exists
+2. Create launcher script at .obsidian/plugins/terminal/claude-terminal-launcher.sh:
+   ```bash
+   #!/bin/bash
+   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+   CLAUDE_TERMINAL="$SCRIPT_DIR/claude-terminal"
+   if [ ! -x "$CLAUDE_TERMINAL" ]; then
+       chmod +x "$CLAUDE_TERMINAL"
+   fi
+   export CLAUDE_ROOT="$HOME/GitHub/claude-projects"
+   export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+   exec "$CLAUDE_TERMINAL" "$@"
+   ```
+3. Make launcher executable: chmod +x .obsidian/plugins/terminal/claude-terminal-launcher.sh
+4. Update .obsidian/plugins/terminal/data.json to use launcher:
+   - Set "executable" to launcher path
+   - Set "type" to "custom" (not "invalid")
+   - Set "cwd" to claude-projects root
+5. Ensure main claude-terminal script exists and is executable
+6. Tell user to restart Obsidian after configuration
+
+Common Terminal plugin issues:
+- FileNotFoundError: Usually means launcher script is missing or not executable
+- Python errors: Ensure PATH includes Python installation
+- "No such file": Check that all referenced scripts exist and have execute permissions
 -->
