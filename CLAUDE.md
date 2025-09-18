@@ -78,4 +78,4 @@ If you have access to builder repositories:
 
 ## Installation Architecture
 
-The framework follows a script-free installation philosophy. Claude Code reads instructions embedded in README files and creates all necessary configurations locally. No external installation scripts are used or maintained - everything is generated on-demand based on the current environment and documentation.
+When users request installation or report setup issues: Read instructions from README.md and create all necessary configurations locally. Never create or use external installation scripts. Generate everything on-demand based on the user's environment. For specific issues like Terminal plugin errors, create launcher scripts and configurations as needed.
