@@ -27,11 +27,10 @@ projects/{DOMAIN}/{PROJECT}/
 └── 99-research/             # Continuous research (if needed)
 
 
-create a communication output-style or command (maybe even better) in the claude-projects-development domain with top copy-editor capabilities:
-
-- users: SMBs, boutique consulting companies, knowledge workers, 
-- customers: above users that upgrade to customers and developers from customers 
-
+create a communication output-style considering:
+- creating messages according to our current lean canvas /Users/stephan/GitHub/claude-projects/projects/lean-canvas/claude-projects/02-canvas/current-canvas.md
+	- users: SMBs, boutique consulting companies, knowledge workers, 
+	- customers: above users that upgrade to customers and developers from customers 
 that:
 
 - documents the framework repo components considering:
@@ -42,15 +41,19 @@ that:
     - deployment options
     - Why they want to upgrade to customers and what partnership options exist
     
-- documents the builder repo components for users considering:
+- documents the builder repo components considering:
     - what use cases they can use it for (developing claude-projects)
     - what services the partners are providing
     - how they use it for these use cases
     - how they install it to test it
-    - how to contribute to claude-projects
+    - how to contribute to claude-projects 
+- takes care of our special installation architecture and the role of README's therein (sprints 24-28)
   
-
 using copy-editor and editorial capabilities to create targeted and polished communication.
+
+
+
+As part of this sprint also remove the /Users/stephan/GitHub/claude-projects/projects/claude-projects-development/.claude/agents/claude-projects-documentation-generator.md from the /Users/stephan/GitHub/claude-projects/projects/claude-projects-development/.claude/output-styles/claude-projects-builder.md and our repo. 
 
 --- 
 
