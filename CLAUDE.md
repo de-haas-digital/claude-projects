@@ -81,23 +81,51 @@ If you have access to builder repositories:
 If you encounter any setup issues, simply ask Claude Code for help. The framework is designed to self-configure based on your environment.
 
 <!--
-INSTALLATION ARCHITECTURE FOR CLAUDE CODE:
+INSTALLATION INSTRUCTIONS FOR CLAUDE CODE:
 
-When users report installation or setup issues:
-1. Check for existing solutions in documentation files
-2. Create necessary scripts and configurations locally
-3. Adapt to the user's platform automatically
-4. Never rely on external scripts - create what's needed
+When a user asks to install claude-projects or fix installation issues:
 
-For Obsidian Terminal plugin issues:
-- Create launcher script at .obsidian/plugins/terminal/claude-terminal-launcher.sh
-- Update data.json to use the launcher with type: "custom"
-- Ensure scripts are executable
-- Set proper environment variables (CLAUDE_ROOT, PATH)
+1. FRAMEWORK INSTALLATION:
+   - Create directory: ~/GitHub/claude-projects/
+   - Copy .claude/ directory with all components
+   - Copy CLAUDE.md, README.md, .mcp.json files
+   - Initialize git and add remotes
+   - Tell user to restart Claude Code for MCP servers
 
-For any component installation:
-- Read instructions from README.md hidden comments
-- Generate setup logic on-the-fly
-- Handle platform differences (macOS, Linux, Windows)
-- Create all necessary files locally
+2. OBSIDIAN TERMINAL PLUGIN SETUP:
+   If user wants Terminal plugin or reports FileNotFoundError:
+
+   Create .obsidian/plugins/terminal/claude-terminal-launcher.sh:
+   ```bash
+   #!/bin/bash
+   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+   CLAUDE_TERMINAL="$SCRIPT_DIR/claude-terminal"
+   if [ ! -x "$CLAUDE_TERMINAL" ]; then
+       chmod +x "$CLAUDE_TERMINAL"
+   fi
+   export CLAUDE_ROOT="$HOME/GitHub/claude-projects"
+   export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+   exec "$CLAUDE_TERMINAL" "$@"
+   ```
+
+   Update .obsidian/plugins/terminal/data.json:
+   - Set "executable" to full path of launcher
+   - Set "type" to "custom"
+   - Set "cwd" to CLAUDE_ROOT
+
+   Make scripts executable:
+   - chmod +x the launcher
+   - chmod +x claude-terminal if exists
+
+3. PLATFORM ADAPTATIONS:
+   - macOS: Check /opt/homebrew/bin (Apple Silicon) and /usr/local/bin (Intel)
+   - Linux: Check ~/.local/bin and /usr/local/bin
+   - Windows: Use appropriate path separators and script extensions
+
+4. ERROR RECOVERY:
+   - If FileNotFoundError: Create missing launcher script
+   - If permission denied: Make scripts executable
+   - If path issues: Add common binary paths to PATH
+
+Never tell users to run external scripts. Always create what's needed locally.
 -->
