@@ -1,7 +1,18 @@
 #!/bin/bash
 
-# Terminal Plugin Setup Script
-# Generates user-specific data.json from template
+# Terminal Plugin Manual Setup Script (OPTIONAL)
+#
+# NOTE: This script is NO LONGER REQUIRED!
+# The Terminal plugin now auto-configures itself on first run.
+# This script is kept for manual configuration or troubleshooting only.
+#
+# The plugin follows the Installation Architecture principle:
+# "Generate everything on-demand based on the user's environment"
+#
+# To use the Terminal plugin, just:
+# 1. Clone the repository
+# 2. Open in Obsidian
+# 3. The plugin auto-configures itself!
 
 set -e
 

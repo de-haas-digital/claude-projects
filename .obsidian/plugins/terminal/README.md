@@ -1,7 +1,7 @@
 # Terminal Plugin - Claude Projects Integration
 
-## Dynamic Path Configuration
-**IMPORTANT**: This plugin now uses dynamic path detection that works for ALL users regardless of username or installation location. No manual path editing required!
+## Self-Configuring Installation
+**ZERO SETUP REQUIRED**: This plugin automatically configures itself on first use! Simply clone the repository and open in Obsidian - the Terminal plugin will auto-generate its configuration with the correct paths for your system.
 
 ## Features
 - **Integrated Terminal**: Full terminal access within Obsidian
@@ -17,29 +17,29 @@
 - Claude Projects framework cloned/installed
 
 ### Quick Setup for New Users
-1. **After cloning the Claude Projects repository**:
-   ```bash
-   cd /path/to/claude-projects/.obsidian/plugins/terminal
-   ./setup-terminal-plugin.sh
-   ```
+1. **Clone the Claude Projects repository**
+2. **Open the vault in Obsidian**
+3. **That's it!** The Terminal plugin auto-configures on first run
 
-2. **Restart Obsidian**
+No manual setup required - the system detects missing configuration and generates it automatically.
 
-3. **Done!** The Terminal plugin is now configured for your system
+### Installation Architecture
+The Terminal plugin follows the Claude Projects **Installation Architecture** principle:
 
-### Manual Installation Steps
-1. **Enable Community Plugins**
+> "Generate everything on-demand based on the user's environment"
+
+1. **Enable Community Plugins** (if needed)
    - Settings → Community Plugins → Turn on
 
-2. **Install Terminal Plugin**
+2. **Install Terminal Plugin** (if needed)
    - Settings → Community Plugins → Browse
    - Search: "Terminal"
    - Install & Enable
 
-3. **Run Setup Script**
-   - Navigate to `.obsidian/plugins/terminal/`
-   - Run: `./setup-terminal-plugin.sh`
-   - This generates your user-specific configuration
+3. **Auto-Configuration**
+   - The plugin detects missing `data.json` and creates it from template
+   - Paths are calculated dynamically based on actual installation location
+   - No manual intervention required
 
 ## Configuration Files
 
@@ -53,7 +53,7 @@
 ├── data.json.template         # Template for configuration
 ├── claude-terminal            # Main launcher with dynamic paths
 ├── claude-terminal-launcher.sh # Wrapper for Obsidian
-├── setup-terminal-plugin.sh   # Setup script for new users
+├── setup-terminal-plugin.sh   # Legacy setup script (optional, for manual config)
 └── README.md                  # This documentation
 ```
 
@@ -98,14 +98,15 @@ For better readability in light mode, modify `.obsidian/plugins/terminal/styles.
 
 See Sprint 56 documentation for complete light mode color improvements.
 
-## How Dynamic Paths Work
+## How Self-Configuration Works
 
-The plugin uses several techniques for dynamic configuration:
+The plugin implements a self-healing architecture:
 
-1. **Script-based path detection**: Scripts detect their own location and calculate paths relative to that
-2. **Template system**: `data.json.template` contains placeholders that get filled with actual paths
-3. **User-specific PATH**: Uses `$HOME` and common installation directories instead of hardcoded paths
+1. **Auto-detection**: Scripts check if `data.json` exists on every run
+2. **Auto-generation**: Missing configuration is created from template automatically
+3. **Dynamic path calculation**: Scripts detect their location and calculate all paths
 4. **Claude binary discovery**: Searches multiple common locations for the Claude executable
+5. **Self-healing**: System repairs itself if configuration is deleted or corrupted
 
 This solution works for all users regardless of:
 - Username (stephan, stephandehaas, alice, bob, etc.)
@@ -116,12 +117,9 @@ This solution works for all users regardless of:
 ## Troubleshooting
 
 ### Terminal Not Working After Clone
-1. **Run the setup script**:
-   ```bash
-   cd .obsidian/plugins/terminal
-   ./setup-terminal-plugin.sh
-   ```
-2. Restart Obsidian
+1. **Just restart Obsidian** - the plugin auto-configures on first run
+2. If still not working, try running the Terminal once to trigger auto-configuration
+3. Check that the Terminal plugin is enabled in Community Plugins
 
 ### Terminal Not Loading
 1. Check `.obsidian/community-plugins.json` includes `"terminal"`
@@ -130,8 +128,8 @@ This solution works for all users regardless of:
 
 ### Command Not Found
 - Ensure Claude is installed and in your PATH
-- Check that setup script was run
-- Verify scripts are executable: `chmod +x *.sh claude-terminal`
+- The system auto-configures, but you can manually run: `./setup-terminal-plugin.sh`
+- Scripts auto-fix permissions, but you can ensure: `chmod +x *.sh claude-terminal`
 
 ### Display Issues
 - Clear terminal: `Cmd/Ctrl+K`

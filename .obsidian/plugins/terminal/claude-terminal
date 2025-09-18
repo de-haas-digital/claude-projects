@@ -1,9 +1,10 @@
 #!/bin/bash
 
-# Claude Projects Domain Launcher V3.1
+# Claude Projects Domain Launcher V3.2 - Self-Configuring Edition
 # Distributed .claude architecture with domain-specific components
 # Sprint 08: Projects-Based Architecture - Domain Distribution Model
 # Sprint 14: Cross-Domain Dependency Resolution
+# Enhanced: Auto-configuration and self-healing capabilities
 
 set -e
 
@@ -14,6 +15,17 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 PROJECTS_DIR="$CLAUDE_ROOT/projects"
 CLAUDE_CONFIG="$CLAUDE_ROOT/.claude"
+
+# SELF-CONFIGURATION CHECK
+# Ensure data.json exists for Obsidian Terminal plugin
+if [ ! -f "$SCRIPT_DIR/data.json" ] && [ -f "$SCRIPT_DIR/data.json.template" ]; then
+    echo -e "${YELLOW}Auto-configuring Terminal plugin...${NC}"
+    sed -e "s|{{PLUGIN_DIR}}|$SCRIPT_DIR|g" \
+        -e "s|{{VAULT_ROOT}}|$CLAUDE_ROOT|g" \
+        "$SCRIPT_DIR/data.json.template" > "$SCRIPT_DIR/data.json"
+    echo -e "${GREEN}✓ Terminal plugin configured${NC}"
+    echo -e "${YELLOW}Note: Restart Obsidian if Terminal doesn't load properly${NC}"
+fi
 
 # Find Claude binary dynamically
 # First check if claude is in PATH
