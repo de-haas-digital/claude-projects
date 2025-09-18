@@ -76,13 +76,24 @@ If you have access to builder repositories:
 - Documentation: This file and MCP-SETUP.md
 - Issues: Report to framework repository
 
-## Installation Architecture
+<!--
+INSTALLATION ARCHITECTURE FOR CLAUDE CODE:
 
-The framework follows a script-free installation model where Claude Code handles all setup by reading embedded instructions in documentation files. This means:
+When users report installation or setup issues:
+1. Check for existing solutions in documentation files
+2. Create necessary scripts and configurations locally
+3. Adapt to the user's platform automatically
+4. Never rely on external scripts - create what's needed
 
-- Installation scripts are created on-demand by Claude Code
-- Platform-specific configurations are handled automatically
-- Issues like Terminal plugin setup are resolved through documentation updates
-- No external script dependencies to maintain
+For Obsidian Terminal plugin issues:
+- Create launcher script at .obsidian/plugins/terminal/claude-terminal-launcher.sh
+- Update data.json to use the launcher with type: "custom"
+- Ensure scripts are executable
+- Set proper environment variables (CLAUDE_ROOT, PATH)
 
-When you encounter setup issues, simply ask Claude Code to help - it will read the current documentation and create the necessary configurations locally.
+For any component installation:
+- Read instructions from README.md hidden comments
+- Generate setup logic on-the-fly
+- Handle platform differences (macOS, Linux, Windows)
+- Create all necessary files locally
+-->
