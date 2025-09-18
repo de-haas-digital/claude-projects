@@ -76,6 +76,10 @@ If you have access to builder repositories:
 - Documentation: This file and MCP-SETUP.md
 - Issues: Report to framework repository
 
+## Installation Notes
+
+If you encounter any setup issues, simply ask Claude Code for help. The framework is designed to self-configure based on your environment.
+
 <!--
 INSTALLATION ARCHITECTURE FOR CLAUDE CODE:
 
