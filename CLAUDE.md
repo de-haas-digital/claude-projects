@@ -78,4 +78,26 @@ If you have access to builder repositories:
 
 ## Installation Architecture
 
-When users request installation or report setup issues: Read instructions from README.md and create all necessary configurations locally. Never create or use external installation scripts. Generate everything on-demand based on the user's environment. For specific issues like Terminal plugin errors, create launcher scripts and configurations as needed.
+**Core Principle**: Claude Code IS the installer. Components are designed to be configured BY Claude Code.
+
+### The Two-Layer Strategy
+
+**Layer 1 - Self-Configuration (Preventive)**:
+Components auto-configure themselves using templates and dynamic path detection to prevent most issues.
+
+**Layer 2 - Claude Code Installation (Reactive)**:
+When users report issues, Claude Code:
+1. Reads the user's actual environment
+2. Generates correct configurations on-the-fly
+3. Creates missing components as needed
+4. Tests and validates the solution
+
+### Key Pattern
+- Ship templates with `{{PLACEHOLDERS}}`
+- Components self-configure when possible
+- Claude Code fixes any remaining issues
+- No manual installation steps required
+
+Example: Terminal plugin auto-generates `data.json` from template, or Claude Code creates it when users report issues.
+
+See `.obsidian/plugins/terminal/INSTALLATION-ARCHITECTURE.md` for the complete pattern.

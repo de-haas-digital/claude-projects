@@ -2,9 +2,15 @@
 
 ## Core Principle
 
-> "Generate everything on-demand based on the user's environment. Never require manual setup steps."
+> "Claude Code IS the installer. When users report issues, Claude Code reads the environment and creates the correct configuration on-the-fly."
 
-This document describes the self-configuring installation pattern implemented by the Terminal plugin, which serves as a reference for other Claude Projects components.
+## The Key Insight
+
+**Traditional approach**: Ship installation scripts → Users run them → Things break → Users report issues → Support burden
+
+**Claude Code approach**: Users report issues → Claude Code reads environment → Claude Code generates correct config → Problem solved
+
+This document describes how components should be designed to work with Claude Code as the intelligent installer.
 
 ## The Problem
 
@@ -20,36 +26,50 @@ This creates friction and support burden, especially when:
 - Operating systems differ (macOS vs Linux)
 - Software is installed in different locations
 
-## The Solution: Self-Configuration
+## The Solution: Claude Code as Installer
 
-### 1. Detection Phase
-Scripts detect their runtime environment dynamically:
+### The Two-Layer Strategy
+
+**Layer 1: Self-Configuration (Preventive)**
+Components auto-configure themselves to prevent issues:
 ```bash
-# Detect script location
+# Detect environment and auto-configure
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-# Calculate relative paths
-VAULT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
-```
-
-### 2. Auto-Generation Phase
-Missing configuration is generated automatically:
-```bash
-# Check if configuration exists
-if [ ! -f "$SCRIPT_DIR/data.json" ] && [ -f "$SCRIPT_DIR/data.json.template" ]; then
-    # Generate from template
-    sed -e "s|{{PLUGIN_DIR}}|$SCRIPT_DIR|g" \
-        -e "s|{{VAULT_ROOT}}|$VAULT_ROOT|g" \
-        "$SCRIPT_DIR/data.json.template" > "$SCRIPT_DIR/data.json"
+if [ ! -f "config.json" ]; then
+    generate_config_from_template
 fi
 ```
 
-### 3. Self-Healing Phase
-System repairs itself when configuration is missing or corrupt:
-- Scripts check configuration on every run
-- Missing files are regenerated
-- Permissions are auto-fixed
-- Paths are recalculated dynamically
+**Layer 2: Claude Code Installation (Reactive)**
+When issues arise, Claude Code acts as the intelligent installer:
+
+```markdown
+User: "The Terminal plugin isn't working"
+
+Claude Code:
+1. Reads the actual file structure
+2. Detects the user's environment (username, paths, OS)
+3. Generates the correct configuration files
+4. Creates any missing components
+5. Fixes permissions
+6. Tests the installation
+```
+
+### Why This Works
+
+1. **Claude Code has full system access** - Can read files, check paths, run commands
+2. **Claude Code understands context** - Knows what the user is trying to achieve
+3. **Claude Code can iterate** - Tests solutions and adjusts if they don't work
+4. **Claude Code generates fresh** - Creates configs specific to THIS user's environment
+
+### Real Example: Terminal Plugin Issue #7
+
+**Before**: Users with different usernames had to manually edit hardcoded paths
+
+**After**:
+- Components self-configure when possible
+- If issues arise, Claude Code reads the environment and generates correct configs
+- No manual editing required
 
 ## Implementation Pattern
 
@@ -210,12 +230,35 @@ Potential improvements to the pattern:
 - Environment-specific optimizations
 - Configuration backup/restore
 
+## The Paradigm Shift
+
+### Old Mental Model
+"We ship installers → Users run them → Hope they work"
+
+### New Mental Model
+"We ship templates → Components self-configure → Claude Code fixes any issues"
+
+### The Claude Code Advantage
+
+When a user says "X isn't working", Claude Code can:
+1. **Read** their actual file structure (`Read`, `Glob`)
+2. **Understand** their environment (`Bash`, `pwd`, `which`)
+3. **Generate** correct configurations (`Write`, `Edit`)
+4. **Test** the solution (`Bash`, verification commands)
+5. **Iterate** until it works
+
+This means:
+- **Less documentation needed** - Claude Code IS the documentation
+- **Fewer support tickets** - Claude Code IS the support
+- **No installation scripts** - Claude Code IS the installer
+- **Works everywhere** - Claude Code adapts to each environment
+
 ## Summary
 
-The Installation Architecture pattern ensures that Claude Projects components:
-1. **Work immediately** after cloning
-2. **Adapt automatically** to any environment
-3. **Repair themselves** when broken
-4. **Require zero configuration** from users
+The Installation Architecture pattern leverages Claude Code as an intelligent installer:
+1. **Components self-configure** when possible (Layer 1: Prevention)
+2. **Claude Code fixes issues** when they arise (Layer 2: Intervention)
+3. **Templates enable generation** of user-specific configs
+4. **No manual steps required** - everything is automated
 
-This creates a friction-free experience that "just works" for everyone.
+The key insight: Since Claude Code will be involved when issues arise anyway, design components to be easily configurable BY Claude Code. This turns installation problems into simple "Claude Code, please fix this" requests.
