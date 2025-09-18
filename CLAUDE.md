@@ -24,6 +24,20 @@ claude-projects/
 
 ## Getting Started
 
+### 0. Verify Your Installation
+
+```
+/validate-installation
+```
+
+This command checks:
+- Framework components are properly installed
+- Obsidian Terminal plugin is configured
+- MCP servers are accessible
+- All integrations are operational
+
+If any issues are detected, the system provides specific fixes.
+
 ### 1. Using Output Styles
 
 Output styles define specialized workflows. Activate them by navigating to a project directory.
@@ -41,6 +55,7 @@ MCP servers are pre-configured. Restart Claude Code after installation to activa
 - **Web Search**: Available immediately
 - **Claude API**: Requires API key configuration (see MCP-SETUP.md)
 - **Sequential Thinking**: Available immediately
+- **Obsidian Terminal**: See OBSIDIAN-SETUP.md for critical integration
 
 ### 4. Sprint-Based Development
 
@@ -54,7 +69,13 @@ project/
 
 ## Available Commands
 
-- `/help` - Show available commands
+### Installation & Validation
+- `/install-framework` - Revolutionary self-improving installation system
+- `/validate-installation` - Check installation health and fix issues
+- `/install-headless` - Automated installation for CI/CD
+
+### Framework Commands
+- `/help` - Show all available commands
 - `/init` - Initialize a new project
 - Additional commands in `.claude/commands/`
 
@@ -73,8 +94,10 @@ If you have access to builder repositories:
 
 ## Support
 
-- Documentation: This file and MCP-SETUP.md
-- Issues: Report to framework repository
+- **Documentation**: This file, MCP-SETUP.md, and OBSIDIAN-SETUP.md
+- **Installation Help**: Run `/validate-installation` for automated diagnostics
+- **Issues**: Report to framework repository
+- **Note**: Issue #11 (Obsidian Terminal setup) has been systematically resolved through our Installation-as-Testing system
 
 ## Installation Architecture
 

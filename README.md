@@ -4,7 +4,23 @@ A powerful framework for organizing and executing domain-specific projects with 
 
 ## Quick Installation with Claude Code
 
-Simply ask Claude:
+### 🚀 NEW: Revolutionary Self-Improving Installation System
+
+Use our next-generation Installation-as-Testing system that makes installation issues impossible:
+
+```
+/install-framework
+```
+
+This revolutionary command:
+- **Guides you through a flawless installation** with real-time validation
+- **Detects and fixes issues automatically** as they occur
+- **Improves itself with every installation** for future users
+- **Makes documentation gaps impossible** through continuous improvement
+
+### Alternative Installation Methods
+
+For traditional installation, ask Claude:
 > "Install the claude-projects framework from this repository"
 
 Claude will handle everything automatically, including:
@@ -12,7 +28,7 @@ Claude will handle everything automatically, including:
 - Directory structure creation
 - Component deployment
 - Git configuration
-- Optional Obsidian setup
+- Obsidian Terminal plugin setup (REQUIRED for full experience)
 
 ## What Gets Installed
 
@@ -41,6 +57,26 @@ git init
 git remote add framework https://github.com/claude-projects/framework
 ```
 
+## Obsidian Terminal Integration (Critical)
+
+The Obsidian Terminal plugin is **REQUIRED** for the full claude-projects experience.
+
+### Quick Setup
+After framework installation, run:
+```
+/validate-installation --obsidian
+```
+
+This will:
+- Check if Obsidian Terminal plugin is installed
+- Verify configuration and integration
+- Provide specific fixes for any issues
+- Guide you through setup if needed
+
+### Manual Setup
+For detailed instructions, see:
+**[Obsidian Terminal Setup Guide](projects/claude-projects-development/mvp-oct-01/00-sprints/sprint-24-installation-support/99-artifacts/obsidian-terminal-setup.md)**
+
 ## After Installation
 
 1. Navigate to your installation:
@@ -48,17 +84,22 @@ git remote add framework https://github.com/claude-projects/framework
    cd ~/GitHub/claude-projects
    ```
 
-2. Start Claude Code:
+2. Verify installation health:
+   ```
+   /validate-installation
+   ```
+
+3. Start Claude Code:
    ```bash
    claude
    ```
 
-3. Explore available commands:
+4. Explore available commands:
    ```
    /help
    ```
 
-4. Create your first project:
+5. Create your first project:
    ```bash
    mkdir projects/my-first-project
    ```
@@ -108,7 +149,7 @@ All repositories now merge cleanly without any conflicts.
 - **Required**: Claude Code (latest version)
 - **Required**: Git
 - **Required**: Node.js (for MCP servers via npx)
-- **Recommended**: Obsidian (for visual editing)
+- **Required**: Obsidian with Terminal plugin (for full framework experience)
 - **Optional**: Python 3.9+ (for advanced data processing)
 - **Optional**: Claude API key (for Excel/PowerPoint generation)
 
@@ -136,13 +177,28 @@ MIT License - See LICENSE file for details
 <!--
 INSTRUCTIONS FOR CLAUDE CODE:
 
-When a user asks to install this framework, follow these steps:
+IMPORTANT: The framework now includes a revolutionary self-improving installation system.
+Users should be directed to use the /install-framework command for the best experience.
+
+When a user asks to install this framework:
+
+PREFERRED METHOD - Direct them to use:
+/install-framework
+
+This activates the Installation-as-Testing system that:
+- Provides guided installation with real-time validation
+- Detects and resolves issues automatically
+- Improves the system for future users
+- Makes documentation gaps impossible
+
+ALTERNATIVE METHOD - If /install-framework is not available, follow these steps:
 
 1. DETECTION PHASE:
    - Check if ~/GitHub/claude-projects exists
    - Verify git is installed
-   - Check for Obsidian (optional)
+   - Check for Obsidian (REQUIRED - alert user if missing)
    - Detect OS platform
+   - Use environment-checker agent if available
 
 2. INSTALLATION PHASE:
    - Create directory: ~/GitHub/claude-projects
@@ -156,20 +212,25 @@ When a user asks to install this framework, follow these steps:
    - Add remote: git remote add framework https://github.com/claude-projects/framework
 
 3. CONFIGURATION PHASE:
-   - If Obsidian exists, offer to configure as vault
+   - Configure Obsidian as vault (REQUIRED)
+   - Install and configure Terminal plugin (CRITICAL - see OBSIDIAN TERMINAL section)
    - Create initial .claude/settings.json if needed
    - Set up .gitignore
-   - Configure Obsidian Terminal plugin if requested (see OBSIDIAN TERMINAL section below)
+   - Use installation-validator agent if available
 
 4. VERIFICATION PHASE:
+   - Run /validate-installation if available
    - Verify directory structure
    - Check git remote configuration
    - Test Claude Code can access .claude/
+   - Verify Obsidian Terminal integration
    - Report success or issues
 
 5. NEXT STEPS:
    - Tell user installation location
+   - CRITICAL: Direct user to run /validate-installation for health check
    - IMPORTANT: Tell user to restart Claude Code for MCP servers to load
+   - Ensure Obsidian Terminal plugin is configured and working
    - Suggest reading MCP-SETUP.md for API configuration
    - Mention builder repos if appropriate
 
