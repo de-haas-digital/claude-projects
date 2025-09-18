@@ -41,14 +41,14 @@ All hooks follow these semantic patterns:
 
 ### Public Repository: `claude-projects/framework`
 
-These hooks provide functionality for framework users (domains: `framework`, `research`, and `canvas`):
+These hooks provide functionality for framework users (domains: `framework`, `research`, `canvas`, and `installation-system`):
 
 #### Universal Domain Hooks (1)
 ```
 universal-auto-distribute.sh                 # Automatic distribution of framework-level assets
 ```
 
-#### Framework Domain Hooks (10)
+#### Framework Domain Hooks (11)
 ```
 prompt-framework-trigger-switch.sh          # Auto-switches output styles based on context
 post-framework-sync-docs.sh                 # Syncs documentation after changes
@@ -57,9 +57,15 @@ post-framework-sprint-closedown.sh          # Triggers automatic closedown after
 post-framework-design-approval-gate.sh      # Triggers design approval gate when 3+ docs in 01-architecture/
 pre-framework-validate-structure.sh         # Validates project structure before operations
 pre-framework-validate-sprint-naming.sh     # Validates sprint naming conventions
+pre-framework-install-validate.sh           # Validates installation environment prerequisites before testing
 stop-framework-check-quality.sh             # Quality checks at session end
 pre-framework-check-boundary.sh             # Checks domain boundaries before operations
 post-framework-trigger-docs.sh              # Triggers documentation updates after writes
+```
+
+#### Installation-System Domain Hooks (1)
+```
+post-installation-system-verify.sh          # Installation success validation and end-to-end functionality verification
 ```
 
 #### Research Domain Hooks (6)
@@ -77,8 +83,8 @@ post-research-validate-iteration.sh         # Validates research iterations
 post-canvas-check-iteration.sh              # Monitors canvas updates for iteration opportunities
 ```
 
-**Total Count**: 18 hooks (1 universal + 10 framework + 6 research + 1 canvas)
-**Purpose**: Framework usage (universal operations, research workflows, and canvas methodologies)
+**Total Count**: 20 hooks (1 universal + 11 framework + 1 installation-system + 6 research + 1 canvas)
+**Purpose**: Framework usage (universal operations, research workflows, canvas methodologies, and installation validation)
 **Access**: Public
 
 ### Private Repository: `claude-projects/development`
@@ -95,6 +101,29 @@ post-claude-projects-development-auto-distribute.sh  # Domain-specific distribut
 **Purpose**: Domain-specific distribution management for private assets
 **Access**: Private (development domain only)
 **Classification**: Development tier, specialized for handling proprietary methodology distribution
+
+#### Installation-System Domain (domain: `installation-system`, private tier)
+```
+pre-installation-system-gap-detector.sh     # Real-time installation gap detection during tool preparation
+post-installation-system-gap-detector.sh    # Real-time installation gap analysis after tool execution
+```
+
+**Count**: 2 hooks
+**Domain**: installation-system (private tier)
+**Purpose**: Real-time installation documentation gap detection and continuous improvement
+**Access**: Private (development domain only)
+**Classification**: Domain tier, specialized for Installation-as-Testing methodology and competitive advantage workflows
+**Performance**: 10-20s (domain tier compliance)
+**Features**:
+  - Dual-mode PreToolUse/PostToolUse gap detection with 20s timeout compliance
+  - Integration with installation-system-gap-detector agent for systematic analysis
+  - Real-time gap identification during installation workflows
+  - Continuous improvement feedback loop for Installation-as-Testing paradigm
+  - Documentation enhancement automation with actionable recommendations
+  - User experience gap detection (confusion points, missing steps)
+  - Integration gap detection (Obsidian Terminal, MCP servers)
+  - Critical gap blocking with exit code 2 for installation failures
+  - Warning system with exit code 1 for improvement opportunities
 
 #### Claude-Projects-Builder Domain (domain: `builder`)
 ```
@@ -120,19 +149,19 @@ post-research-validate-iteration.sh         # Validates research iterations
 ```
 
 **Count**: 4 hooks
-**Domain**: builder
-**Purpose**: Framework development and building
+**Domain**: research
+**Purpose**: Advanced research methodologies and competitive advantage workflows
 **Access**: Private (internal development only)
 
 ## Distribution Rules
 
-1. **Public Hooks** (domain: `universal`, `framework`, `canvas`):
+1. **Public Hooks** (domain: `universal`, `framework`, `canvas`, `installation-system`):
    - Ship with framework distribution
    - Open source, MIT licensed
    - Community contributions accepted
    - **Location**: `claude-projects/framework`
 
-2. **Private Hooks** (domain: `builder`, `research`, `prototype`, `claude-projects-development`):
+2. **Private Hooks** (domain: `builder`, `research`, `prototype`, `claude-projects-development`, `installation-system-private`):
    - Remain in development repository
    - Proprietary, not distributed
    - Internal maintenance only
@@ -155,11 +184,57 @@ This pattern allows monorepo convenience during development with multi-repo dist
 
 ## Validation
 
-Total hooks: 22
-- Public: 18 (82%) - 1 universal + 10 framework + 6 research + 1 canvas
-- Private: 4 (18%) - 1 claude-projects-development + 4 builder + 4 deep-research (minus duplicates)
+Total hooks: 26
+- Public: 20 (77%) - 1 universal + 11 framework + 1 installation-system + 6 research + 1 canvas
+- Private: 6 (23%) - 1 claude-projects-development + 2 installation-system-private + 4 builder + 4 deep-research (minus duplicates)
 
 ## Migration Status
+
+### Sprint 60 Update - Installation-System Gap Detection Domain
+- **Status**: ✅ Installation-System Gap Detection Hooks Added
+- **Added**:
+  - `pre-installation-system-gap-detector.sh`
+  - `post-installation-system-gap-detector.sh`
+- **Classification**: Domain tier (private)
+- **Purpose**: Real-time installation documentation gap detection and continuous improvement
+- **Features**:
+  - Dual-mode PreToolUse/PostToolUse gap detection with 20s timeout compliance
+  - Integration with installation-system-gap-detector agent for systematic analysis
+  - Real-time gap identification during installation workflows
+  - Continuous improvement feedback loop for Installation-as-Testing paradigm
+  - Documentation enhancement automation with actionable recommendations
+  - User experience gap detection (confusion points, missing steps)
+  - Integration gap detection (Obsidian Terminal, MCP servers)
+  - Critical gap blocking with exit code 2 for installation failures
+  - Warning system with exit code 1 for improvement opportunities
+  - Performance compliance with Sprint 56 domain tier requirements (10-20s)
+
+### Sprint 56 Update - Installation System Validation Hook
+- **Status**: ✅ Installation-System Domain Hook Added
+- **Added**: post-installation-system-verify.sh
+- **Classification**: Framework tier (public)
+- **Purpose**: Installation success validation and end-to-end functionality verification
+- **Features**:
+  - Integration with installation-validator agent for comprehensive verification
+  - Installation completeness validation (directory structure, components, configuration)
+  - Integration testing (MCP servers, Obsidian Terminal, Claude Code framework access)
+  - Performance baseline establishment and metrics collection
+  - Success/failure signal generation compatible with existing validation infrastructure
+  - Non-blocking operation with comprehensive reporting
+  - Sprint 56 performance compliance (15-20s timeout)
+
+### Sprint 56 Update - Installation Validation Hook
+- **Status**: ✅ Framework Installation Hook Added
+- **Added**: pre-framework-install-validate.sh
+- **Classification**: Framework tier (public)
+- **Purpose**: Environment prerequisite validation for installation testing
+- **Features**:
+  - Integration with installation-system environment-checker agent
+  - Performance-optimized validation with 45-second timeout compliance
+  - Early exit for non-installation operations
+  - System prerequisites validation (Claude Code, Git, Node.js, Python)
+  - Environment readiness checking with actionable remediation guidance
+  - Block installation if critical issues detected
 
 ### Sprint 59 Update
 - **Status**: ✅ Domain-Specific Distribution Hook Added
@@ -187,11 +262,14 @@ Total hooks: 22
 
 ## Last Updated
 
-Sprint 59 - Domain-Specific Distribution Hook
-Date: 2025-09-17
-Version: 2.3.0
+Sprint 60 - Installation-System Gap Detection Domain
+Date: 2025-09-18
+Version: 2.6.0
 
 ### Change Log
+- v2.6.0 (Sprint 60): Added installation-system gap detection hooks (private tier) for real-time installation improvement
+- v2.5.0 (Sprint 56): Added post-installation-system-verify.sh hook for post-installation verification with installation-validator agent integration
+- v2.4.0 (Sprint 56): Added pre-framework-install-validate.sh hook for installation environment validation
 - v2.3.0 (Sprint 59): Added claude-projects-development domain-specific distribution hook with private asset handling
 - v2.2.0 (Sprint 18): Added universal-auto-distribute.sh hook for framework asset distribution
 - v2.1.0 (Sprint 58): Added canvas domain with post-canvas-check-iteration hook
