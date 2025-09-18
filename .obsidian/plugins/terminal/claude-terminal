@@ -178,6 +178,9 @@ get_domain_description() {
         "claude-projects-development")
             echo "Framework development and architecture"
             ;;
+        "communication")
+            echo "Editorial messaging and content optimization"
+            ;;
         *)
             echo "Domain workspace"
             ;;
@@ -194,6 +197,9 @@ detect_output_style() {
             ;;
         "app-prototyping")
             echo "app-prototyping-rapid"
+            ;;
+        "communication")
+            echo "communication"
             ;;
         *)
             if [ -f "$CLAUDE_CONFIG/output-styles/${domain}.md" ]; then

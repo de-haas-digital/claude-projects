@@ -2,10 +2,21 @@
   "theme": "dark",
   "telemetry": false,
   "allowedTools": [
-    "Read", "Write", "Edit", "MultiEdit",
-    "Bash", "Task", "WebSearch", "WebFetch",
-    "Glob", "Grep", "NotebookEdit", "ExitPlanMode",
-    "BashOutput", "KillShell", "TodoWrite"
+    "Read",
+    "Write",
+    "Edit",
+    "MultiEdit",
+    "Bash",
+    "Task",
+    "WebSearch",
+    "WebFetch",
+    "Glob",
+    "Grep",
+    "NotebookEdit",
+    "ExitPlanMode",
+    "BashOutput",
+    "KillShell",
+    "TodoWrite"
   ],
   "hooks": {
     "PreToolUse": [
@@ -15,6 +26,31 @@
         "timeout": 20,
         "name": "installation-system-gap-detector-pre",
         "description": "Real-time installation gap detection during tool preparation (Domain tier, 10-20s)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-communication-segment-check.sh",
+        "timeout": 2,
+        "name": "communication-segment-validator",
+        "description": "Validates segment targeting in communication content (Communication domain, <2s)",
+        "matcher": {
+          "tools": [
+            "Write",
+            "MultiEdit"
+          ]
+        }
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-communication-template-selector.sh",
+        "timeout": 5,
+        "name": "communication-template-selector",
+        "description": "Smart template selection for communication tasks (Framework tier, <1s)",
+        "matcher": {
+          "tools": [
+            "Task"
+          ]
+        }
       }
     ],
     "PostToolUse": [
@@ -24,6 +60,31 @@
         "timeout": 20,
         "name": "installation-system-gap-detector-post",
         "description": "Real-time installation gap analysis after tool execution (Domain tier, 10-20s)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-communication-message-bus-relay.sh",
+        "timeout": 3,
+        "name": "communication-message-bus-relay",
+        "description": "Cross-domain event publishing via message bus (Communication domain, <3s)",
+        "matcher": {
+          "tools": [
+            "Write"
+          ]
+        }
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-communication-quality-gate.sh",
+        "timeout": 10,
+        "name": "framework-communication-quality-gate",
+        "description": "Quality gate for communication content validation (Framework tier, <5s)",
+        "matcher": {
+          "tools": [
+            "Write",
+            "Edit"
+          ]
+        }
       }
     ]
   }
