@@ -1,0 +1,10 @@
+{
+  "theme": "dark",
+  "telemetry": false,
+  "allowedTools": [
+    "Read", "Write", "Edit", "MultiEdit",
+    "Bash", "Task", "WebSearch", "WebFetch",
+    "Glob", "Grep", "NotebookEdit", "ExitPlanMode",
+    "BashOutput", "KillShell", "TodoWrite"
+  ]
+}

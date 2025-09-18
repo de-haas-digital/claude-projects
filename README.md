@@ -1,199 +1,163 @@
 # Claude Projects Framework
 
-<div align="center">
+A powerful framework for organizing and executing domain-specific projects with Claude Code.
 
-[![Version](https://img.shields.io/badge/version-3.0-blue.svg)](https://github.com/claude-projects/framework/releases)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude-Code-purple.svg)](https://claude.ai/code)
-[![Documentation](https://img.shields.io/badge/docs-comprehensive-brightgreen.svg)](docs/)
+## Quick Installation with Claude Code
 
-**A domain-driven architecture framework for Claude Code that transforms how you build with AI**
+Simply ask Claude:
+> "Install the claude-projects framework from this repository"
 
-[Quick Start](#quick-start) • [Features](#key-features) • [Documentation](#documentation) • [Examples](#examples) • [Community](#community)
+Claude will handle everything automatically, including:
+- Environment detection
+- Directory structure creation
+- Component deployment
+- Git configuration
+- Optional Obsidian setup
 
-</div>
+## What Gets Installed
 
----
+The framework creates a unified workspace at `~/GitHub/claude-projects/` containing:
 
-## What is Claude Projects?
+- **`.claude/`** - Framework components (output-styles, agents, hooks, commands)
+- **`projects/`** - Your domain-specific projects
+- **`ops/`** - Operational and maintenance tools
+- **`CLAUDE.md`** - Framework documentation and configuration
 
-Claude Projects is a comprehensive framework that brings structure, consistency, and scalability to AI-assisted development. It provides domain-specific workflows, intelligent automation, and team collaboration capabilities through a carefully designed architecture.
+## Manual Installation
 
-## Key Features
-
-✨ **Domain-Specific Workflows** - Pre-built output-styles for different domains (app prototyping, deep research, etc.)
-
-🤖 **Intelligent Subagents** - Specialized AI agents for focused tasks (validation, testing, documentation)
-
-🔧 **Automation Hooks** - Event-driven scripts that enforce quality and methodology
-
-📁 **Structured Projects** - Consistent project organization with phase-based methodologies
-
-🚀 **Team Collaboration** - Shared configurations and synchronized workflows
-
-## Quick Start
-
-### Prerequisites
-
-- Claude Code CLI installed
-- Git for version control
-- Basic familiarity with markdown
-
-### Installation
+If you prefer manual setup:
 
 ```bash
-# Clone the framework
-git clone https://github.com/claude-projects/framework.git claude-projects
-cd claude-projects
+# Create directory structure
+mkdir -p ~/GitHub/claude-projects/{projects,ops,.claude}
 
-# Verify installation
-ls -la .claude/
+# Copy framework components
+cp -r .claude/* ~/GitHub/claude-projects/.claude/
+cp CLAUDE.md ~/GitHub/claude-projects/
+
+# Initialize git repository
+cd ~/GitHub/claude-projects
+git init
+git remote add framework https://github.com/claude-projects/framework
 ```
 
-### Your First Project
+## After Installation
 
-1. **Choose a domain** for your project:
+1. Navigate to your installation:
    ```bash
-   # View available output-styles
-   ls .claude/output-styles/
+   cd ~/GitHub/claude-projects
    ```
 
-2. **Create your project structure**:
+2. Start Claude Code:
    ```bash
-   # Example: Create an app prototype project
-   mkdir -p projects/app-prototyping/my-first-app/{00-pm,01-analyze,02-build,03-validate,99-research}
+   claude
    ```
 
-3. **Start working** with Claude Code:
+3. Explore available commands:
    ```
-   /output-style app-prototyping-rapid
-   Help me build a task management web app
+   /help
    ```
 
-## Project Structure
+4. Create your first project:
+   ```bash
+   mkdir projects/my-first-project
+   ```
 
-```
-claude-projects/
-├── .claude/                    # Framework configuration
-│   ├── output-styles/         # Domain workflows
-│   ├── agents/               # Specialist subagents
-│   ├── hooks/                # Automation scripts
-│   └── commands/             # User shortcuts
-├── projects/                   # Your work goes here
-│   └── {domain}/             # Domain organization
-│       └── {project}/        # Individual projects
-├── ops/                       # Operations & quality
-├── docs/                      # Documentation
-└── CLAUDE.md                  # System configuration
-```
+## Extended Components
 
-## Available Domains
+### Builder Tools (Optional)
+Advanced development tools for framework builders.
+- **Documentation**: [Builder Guide](./docs/BUILDER.md) *(available after builder installation)*
+- **Installation**:
+  ```bash
+  git clone https://github.com/claude-projects/builder
+  cd builder
+  # Ask Claude: "Install builder tools"
+  ```
 
-| Domain | Output-Style | Use Case |
-|--------|-------------|----------|
-| **app-prototyping** | `app-prototyping-rapid` | Rapid web application prototypes |
-| **deep-research** | `deep-research` | AI-powered research projects |
-| **[Your Domain]** | Create custom output-styles | Your specific workflows |
+### Example Projects (Optional)
+Curated examples demonstrating framework capabilities.
+- **Documentation**: [Projects Catalog](./docs/PROJECTS.md) *(available after projects installation)*
+- **Installation**:
+  ```bash
+  git clone https://github.com/claude-projects/projects
+  cd projects
+  # Ask Claude: "Install example projects"
+  ```
 
-## Documentation
+*Note: These links will work after the respective components are installed.*
 
-### Core Concepts
-- [Repository Guide](docs/REPOSITORIES.md) - Understanding the multi-repository architecture
-- [Getting Started](docs/GETTING_STARTED.md) - Detailed setup and first steps
-- [Output Styles](docs/OUTPUT_STYLES.md) - Domain-specific workflows
-- [Commands Reference](docs/COMMANDS.md) - Available commands and usage
+## System Requirements
 
-### Working with Projects
-- [Project Structure](docs/PROJECT_STRUCTURE.md) - Organization patterns
-- [Available Domains](docs/DOMAINS.md) - Domain-specific capabilities
-- [Team Collaboration](docs/COLLABORATION.md) - Working with teams
+- **Required**: Claude Code (latest version)
+- **Required**: Git
+- **Required**: Node.js (for MCP servers via npx)
+- **Recommended**: Obsidian (for visual editing)
+- **Optional**: Python 3.9+ (for advanced data processing)
+- **Optional**: Claude API key (for Excel/PowerPoint generation)
 
-### Advanced Topics
-- [Hooks System](docs/HOOKS.md) - Automation and quality enforcement
-- [Creating Subagents](docs/SUBAGENTS.md) - Building specialized agents
-- [Custom Domains](docs/CUSTOM_DOMAINS.md) - Creating your own workflows
+## Framework Features
 
-## Framework Development
+- **Output Styles**: Domain-specific workflows and methodologies
+- **Subagents**: Specialized AI assistants for specific tasks
+- **Hooks**: Automation scripts for methodology enforcement
+- **Commands**: Custom slash commands for common operations
+- **MCP Servers**: Pre-configured integrations (web search, Claude API, filesystem)
+- **Project Structure**: Organized sprint-based development
 
-For those interested in extending or contributing to the Claude Projects framework itself, there is a separate development project with its own [development documentation](projects/claude-projects-development/README.md). This includes:
+## Support & Documentation
 
-- The builder output-style for creating new domain architectures
-- Sprint management for framework development
-- Meta-architecture tools and testing suites
-- Development processes and contribution guidelines
-
-If you have the development project available, you can use the `claude-projects-builder` output-style to create new domain architectures and extend the framework's capabilities.
-
-## Examples
-
-### Basic Usage
-```bash
-# Switch to a domain workflow
-/output-style app-prototyping-rapid
-
-# Use a specialized agent
-/task validation-specialist "Review my code quality"
-
-# Run a command
-/command validate-structure
-```
-
-### Starting a New Project
-```bash
-# Use the template for team projects
-gh repo create my-team/new-project --template claude-projects/template
-
-# Or create locally
-mkdir -p projects/app-prototyping/todo-app
-cd projects/app-prototyping/todo-app
-```
-
-## Community
-
-### Getting Help
-- 📖 [Documentation](docs/) - Comprehensive guides
-- 💬 [Discussions](https://github.com/claude-projects/framework/discussions) - Community forum
-- 🐛 [Issues](https://github.com/claude-projects/framework/issues) - Bug reports
-- 📧 [Contact](mailto:support@claude-projects.org) - Direct support
-
-### Contributing
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for:
-- Code of conduct
-- Development setup
-- Submission process
-- Coding standards
-
-### Template Repository
-Start new projects quickly with our template repository (when available):
-- Pre-configured structure at `https://github.com/claude-projects/template`
-- Essential framework files included
-- Team collaboration ready
-- Use GitHub's template feature to create your project
-
-## Version Compatibility
-
-| Framework Version | Claude Code Version | Status |
-|------------------|-------------------|---------|
-| 3.0.x | Latest | ✅ Current |
-| 2.x.x | Legacy | ⚠️ Limited support |
-| 1.x.x | Legacy | ❌ Deprecated |
+- **Documentation**: See `CLAUDE.md` after installation
+- **Issues**: [GitHub Issues](https://github.com/claude-projects/framework/issues)
+- **Contributing**: See CONTRIBUTING.md
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-Built with ❤️ by the Claude Projects community and powered by Anthropic's Claude.
+MIT License - See LICENSE file for details
 
 ---
 
-<div align="center">
+<!--
+INSTRUCTIONS FOR CLAUDE CODE:
 
-**Ready to transform your AI development workflow?**
+When a user asks to install this framework, follow these steps:
 
-[Get Started](docs/GETTING_STARTED.md) • [View Examples](examples/) • [Join Community](https://github.com/claude-projects/framework/discussions)
+1. DETECTION PHASE:
+   - Check if ~/GitHub/claude-projects exists
+   - Verify git is installed
+   - Check for Obsidian (optional)
+   - Detect OS platform
 
-*Claude Projects Framework v3.0 - Transforming knowledge work with AI*
+2. INSTALLATION PHASE:
+   - Create directory: ~/GitHub/claude-projects
+   - Create subdirectories: projects/, ops/, .claude/, docs/
+   - Copy all contents of .claude/ from this repo
+   - Copy CLAUDE.md to root
+   - Copy README.md to root (this becomes the main README)
+   - Copy .mcp.json to root (IMPORTANT: MCP configuration)
+   - Copy MCP-SETUP.md to root (MCP documentation)
+   - Initialize git repository
+   - Add remote: git remote add framework https://github.com/claude-projects/framework
 
-</div>
+3. CONFIGURATION PHASE:
+   - If Obsidian exists, offer to configure as vault
+   - Create initial .claude/settings.json if needed
+   - Set up .gitignore
+
+4. VERIFICATION PHASE:
+   - Verify directory structure
+   - Check git remote configuration
+   - Test Claude Code can access .claude/
+   - Report success or issues
+
+5. NEXT STEPS:
+   - Tell user installation location
+   - IMPORTANT: Tell user to restart Claude Code for MCP servers to load
+   - Suggest reading MCP-SETUP.md for API configuration
+   - Mention builder repos if appropriate
+
+IMPORTANT:
+- This creates ONE unified environment, not multiple
+- Other repos (builder, projects) extend this same environment
+- Never create parallel installations
+-->

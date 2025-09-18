@@ -1,102 +1,94 @@
-# Claude API MCP Server Setup for Claude Code
+# MCP Server Configuration
 
-## Overview
-This MCP server enables Claude Code to invoke Claude's API, allowing the Slide Consultant agent to generate PowerPoint presentations.
+This framework includes pre-configured MCP (Model Context Protocol) servers to enhance Claude Code capabilities.
 
-## Installation Complete ✅
+## Included MCP Servers
 
-The Claude API MCP server has been:
-1. **Cloned** to `/Users/stephan/GitHub/Claude_Desktop_API_USE_VIA_MCP`
-2. **Built** with TypeScript compilation
-3. **Configured** for Claude Code (not Claude Desktop)
+1. **filesystem** - Enhanced file operations
+2. **claude-api** - Integration with Claude Web for Office documents
+3. **sequential-thinking** - Advanced reasoning capabilities
+4. **web-search** - Internet search functionality
 
-## Setup Your API Key
+## Setup Instructions
 
-### Option 1: Use the Setup Script (Recommended)
-```bash
-cd /Users/stephan/GitHub/claude-projects
-./setup-claude-api-mcp.sh YOUR_ANTHROPIC_API_KEY
-```
+### Step 1: API Key Configuration (Optional)
 
-### Option 2: Manual Configuration
-Edit `.mcp.json` and replace `YOUR_API_KEY_HERE` with your actual Anthropic API key:
-```json
-{
-  "mcpServers": {
-    "claude-api": {
-      "command": "node",
-      "args": ["/Users/stephan/GitHub/Claude_Desktop_API_USE_VIA_MCP/build/index.js"],
-      "env": {
-        "ANTHROPIC_API_KEY": "sk-ant-api03-..."
-      }
-    }
-  }
-}
-```
+If you want to use Excel/PowerPoint consultants, add your Claude API key:
 
-## Getting an Anthropic API Key
+1. Open `.mcp.json` in your installation directory
+2. Find the `claude-api` section
+3. Add your API key:
+   ```json
+   "env": {
+     "CLAUDE_API_KEY": "sk-ant-your-key-here"
+   }
+   ```
 
-1. Go to [Anthropic Console](https://console.anthropic.com/)
-2. Sign in or create an account
-3. Navigate to API Keys section
-4. Create a new API key
-5. Copy the key (starts with `sk-ant-api03-`)
+### Step 2: Restart Claude Code
 
-## Testing the MCP Server
+After installation or configuration changes:
 
-1. **Restart Claude Code** (if running)
-2. **Navigate to this directory**: `/Users/stephan/GitHub/claude-projects`
-3. **Check MCP tools are available**:
-   - Look for the hammer icon in Claude Code
-   - The `send-message` tool should be available
+1. Exit Claude Code (Ctrl+D or type `exit`)
+2. Navigate to your installation:
+   ```bash
+   cd ~/GitHub/claude-projects
+   ```
+3. Start Claude Code again:
+   ```bash
+   claude
+   ```
 
-## Using with Slide Consultant
+The MCP servers will now be available!
 
-Once configured, the Slide Consultant agent can use the MCP server:
+## Verification
 
-```python
-# The agent will use the MCP tool automatically
-Task(subagent_type="framework-slide-consultant",
-     prompt="Create a presentation about Q3 results")
-```
+To verify MCP servers are working, ask Claude:
 
-## MCP Server Details
-
-- **Tool Name**: `send-message`
-- **Purpose**: Send messages to Claude API
-- **Model**: Claude 3 Opus
-- **Location**: `/Users/stephan/GitHub/Claude_Desktop_API_USE_VIA_MCP`
-
-## Security Notes
-
-- ⚠️ **API Key Protection**: Your key is stored in `.mcp.json`
-- ✅ **Already Protected**: `.mcp.json` added to `.gitignore`
-- 💰 **Usage Costs**: API calls will use your Anthropic credits
+- "Can you search the web for...?" (tests web-search)
+- "Use sequential thinking to..." (tests sequential-thinking)
+- "Create an Excel file..." (tests claude-api, if configured)
 
 ## Troubleshooting
 
-### MCP Tools Not Showing
-- Ensure you're in `/Users/stephan/GitHub/claude-projects` directory
-- Check that `.mcp.json` exists and has valid JSON
-- Restart Claude Code
+### MCP servers not loading?
 
-### API Errors
-- Verify your API key is valid
-- Check you have available credits
-- Ensure internet connection
+1. Ensure Node.js is installed: `node --version`
+2. Check the .mcp.json file exists in your installation directory
+3. Restart Claude Code after any changes
 
-### Server Not Starting
-- Check Node.js is installed: `node --version`
-- Rebuild if needed: `cd /Users/stephan/GitHub/Claude_Desktop_API_USE_VIA_MCP && npm run build`
+### Excel/PowerPoint not working?
 
-## Next Steps
+1. Verify Claude API key is set in .mcp.json
+2. Ensure the key is valid and has appropriate permissions
+3. Restart Claude Code after adding the key
 
-1. **Add your API key** using the setup script
-2. **Test the connection**
-3. **Use the Slide Consultant agent** to create presentations
+### npx command not found?
 
-The MCP server enables the framework-slide-consultant agent to invoke Claude API for PowerPoint generation, completing the architecture:
+Install Node.js from https://nodejs.org/ or via your package manager:
+- macOS: `brew install node`
+- Ubuntu: `sudo apt install nodejs npm`
+- Windows: Download from nodejs.org
 
-```
-Claude Code → MCP Server → Claude API → PowerPoint
-```
+## Optional: Environment Variables
+
+Instead of hardcoding your API key, you can use environment variables:
+
+1. Set in your shell profile:
+   ```bash
+   export CLAUDE_API_KEY="sk-ant-your-key-here"
+   ```
+
+2. Reference in .mcp.json:
+   ```json
+   "env": {
+     "CLAUDE_API_KEY": "${CLAUDE_API_KEY}"
+   }
+   ```
+
+## MCP Server Documentation
+
+For more details on each server:
+- [MCP Filesystem](https://github.com/modelcontextprotocol/servers)
+- [MCP Claude API](https://github.com/modelcontextprotocol/servers)
+- [Sequential Thinking](https://github.com/modelcontextprotocol/servers)
+- [Web Search](https://github.com/modelcontextprotocol/servers)
