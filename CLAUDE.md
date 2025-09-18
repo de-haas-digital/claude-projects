@@ -76,13 +76,6 @@ If you have access to builder repositories:
 - Documentation: This file and MCP-SETUP.md
 - Issues: Report to framework repository
 
-## Installation Notes
+## Installation Architecture
 
-The framework uses a script-free installation model. Setup instructions are embedded in README files for Claude Code to execute locally.
-
-<!--
-ARCHITECTURAL NOTE FOR CLAUDE CODE:
-This framework follows a script-free installation philosophy.
-Never create or rely on external installation scripts.
-Instead, read instructions from README.md and create needed configurations locally.
--->
+The framework follows a script-free installation philosophy. Claude Code reads instructions embedded in README files and creates all necessary configurations locally. No external installation scripts are used or maintained - everything is generated on-demand based on the current environment and documentation.
