@@ -65,27 +65,37 @@ git remote add framework https://github.com/claude-projects/framework
 
 ## Extended Components
 
-### Builder Tools (Optional)
+The framework can be extended with additional repositories that merge into the same unified environment:
+
+### Builder Tools (Private Repository)
 Advanced development tools for framework builders.
-- **Documentation**: [Builder Guide](./docs/BUILDER.md) *(available after builder installation)*
+- **Documentation**: See `BUILDER.md` after installation
 - **Installation**:
   ```bash
   git clone https://github.com/claude-projects/builder
   cd builder
-  # Ask Claude: "Install builder tools"
+  # Ask Claude: "Install builder tools from this repository"
   ```
+- **What's Added**: Specialized agents, builder output-style, development hooks
 
-### Example Projects (Optional)
+### Example Projects (Public Repository)
 Curated examples demonstrating framework capabilities.
-- **Documentation**: [Projects Catalog](./docs/PROJECTS.md) *(available after projects installation)*
+- **Documentation**: See `PROJECTS.md` after installation
 - **Installation**:
   ```bash
   git clone https://github.com/claude-projects/projects
   cd projects
-  # Ask Claude: "Install example projects"
+  # Ask Claude: "Install example projects from this repository"
   ```
+- **What's Added**: Domain-specific project templates and examples
 
-*Note: These links will work after the respective components are installed.*
+### Important: No README Conflicts
+Each repository uses unique documentation files to avoid merge conflicts:
+- **Framework**: `README.md` (this file)
+- **Builder**: `BUILDER.md` (no README.md)
+- **Projects**: `PROJECTS.md` (no README.md)
+
+All documentation merges cleanly into your unified environment.
 
 ## System Requirements
 
