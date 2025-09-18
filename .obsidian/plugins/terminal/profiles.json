@@ -1,0 +1,23 @@
+{
+  "claude-bash": {
+    "name": "Claude (Bash)",
+    "executable": "/bin/bash",
+    "args": ["--login", "-c", "cd /Users/stephan/GitHub/claude-projects && exec /Users/stephan/GitHub/claude-projects/.obsidian/plugins/terminal/claude-terminal"],
+    "type": "shell",
+    "cwd": "/Users/stephan/GitHub/claude-projects"
+  },
+  "claude-zsh": {
+    "name": "Claude (Zsh)",
+    "executable": "/bin/zsh",
+    "args": ["--login", "-c", "cd /Users/stephan/GitHub/claude-projects && exec /Users/stephan/GitHub/claude-projects/.obsidian/plugins/terminal/claude-terminal"],
+    "type": "shell",
+    "cwd": "/Users/stephan/GitHub/claude-projects"
+  },
+  "claude-custom": {
+    "name": "Claude (Custom)",
+    "executable": "/Users/stephan/GitHub/claude-projects/.obsidian/plugins/terminal/claude-terminal-launcher.sh",
+    "args": [],
+    "type": "custom",
+    "cwd": "/Users/stephan/GitHub/claude-projects"
+  }
+}

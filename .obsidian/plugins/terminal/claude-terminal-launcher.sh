@@ -26,17 +26,51 @@ fi
 
 # SELF-HEALING: Fix common configuration issues
 if [ -f "$SCRIPT_DIR/data.json" ]; then
-    # Fix 1: Ensure type is "custom" not "invalid"
-    if grep -q '"type": "invalid"' "$SCRIPT_DIR/data.json" 2>/dev/null; then
-        if [[ "$OSTYPE" == "darwin"* ]]; then
-            # macOS sed requires backup extension
-            sed -i.bak 's/"type": "invalid"/"type": "custom"/g' "$SCRIPT_DIR/data.json"
-            rm "$SCRIPT_DIR/data.json.bak"
-        else
-            # Linux sed
-            sed -i 's/"type": "invalid"/"type": "custom"/g' "$SCRIPT_DIR/data.json"
-        fi
-        echo "[Terminal Plugin] Fixed: Changed type from 'invalid' to 'custom'" >&2
+    # Critical Fix: Terminal plugin doesn't accept "custom" type with our script
+    # It keeps reverting to "invalid". Use "shell" type with /bin/bash instead.
+    if grep -q '"type": "invalid"' "$SCRIPT_DIR/data.json" 2>/dev/null || \
+       grep -q '"type": "custom"' "$SCRIPT_DIR/data.json" 2>/dev/null; then
+
+        echo "[Terminal Plugin] Fixing configuration to use shell type..." >&2
+
+        # Regenerate with shell type that Terminal plugin accepts
+        ACTUAL_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+
+        cat > "$SCRIPT_DIR/data.json" <<EOF
+{
+  "addToCommand": true,
+  "addToContextMenu": true,
+  "createInstanceNearExistingOnes": true,
+  "errorNoticeTimeout": 0,
+  "exposeInternalModules": true,
+  "focusOnNewInstance": true,
+  "hideStatusBar": "never",
+  "interceptLogging": true,
+  "language": "",
+  "newInstanceBehavior": "newTab",
+  "noticeTimeout": 5,
+  "openChangelogOnUpdate": true,
+  "pinNewInstance": true,
+  "preferredRenderer": "dom",
+  "profiles": {
+    "claude": {
+      "name": "Claude Terminal",
+      "executable": "/bin/bash",
+      "args": ["-c", "cd $ACTUAL_ROOT && exec $SCRIPT_DIR/claude-terminal"],
+      "env": {
+        "TERM": "xterm-256color",
+        "CLAUDE_ROOT": "$ACTUAL_ROOT"
+      },
+      "cwd": "$ACTUAL_ROOT",
+      "fontFamily": "SF Mono, Monaco, Consolas, monospace",
+      "fontSize": 16,
+      "lineHeight": 1.4,
+      "type": "shell"
+    }
+  }
+}
+EOF
+        echo "[Terminal Plugin] Regenerated config with shell type (Terminal plugin compatible)" >&2
     fi
 
     # Fix 2: Verify paths match current user and location

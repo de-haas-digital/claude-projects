@@ -16,16 +16,17 @@
   "profiles": {
     "claude": {
       "name": "Claude Terminal",
-      "executable": "{{PLUGIN_DIR}}/claude-terminal-launcher.sh",
-      "args": [],
+      "executable": "/bin/bash",
+      "args": ["-c", "cd {{VAULT_ROOT}} && exec {{PLUGIN_DIR}}/claude-terminal"],
       "env": {
-        "TERM": "xterm-256color"
+        "TERM": "xterm-256color",
+        "CLAUDE_ROOT": "{{VAULT_ROOT}}"
       },
       "cwd": "{{VAULT_ROOT}}",
       "fontFamily": "SF Mono, Monaco, Consolas, monospace",
       "fontSize": 16,
       "lineHeight": 1.4,
-      "type": "custom"
+      "type": "shell"
     }
   }
 }
