@@ -75,3 +75,7 @@ If you have access to builder repositories:
 
 - Documentation: This file and MCP-SETUP.md
 - Issues: Report to framework repository
+
+---
+
+*Note: This framework follows a script-free installation model. Claude Code handles all setup by reading embedded instructions in documentation files and creating necessary configurations locally.*
