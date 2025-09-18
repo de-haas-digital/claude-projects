@@ -69,6 +69,7 @@ If you have access to builder repositories:
 - **Settings**: `.claude/settings.json`
 - **MCP Servers**: `.mcp.json`
 - **Git Remotes**: Use `git remote -v` to see configured repositories
+- **Obsidian Terminal**: See `projects/claude-projects-development/mvp-oct-01/00-sprints/sprint-24-installation-support/99-artifacts/obsidian-terminal-setup.md`
 
 ## Support
 
