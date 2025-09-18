@@ -76,6 +76,13 @@ If you have access to builder repositories:
 - Documentation: This file and MCP-SETUP.md
 - Issues: Report to framework repository
 
----
+## Installation Architecture
 
-*Note: This framework follows a script-free installation model. Claude Code handles all setup by reading embedded instructions in documentation files and creating necessary configurations locally.*
+The framework follows a script-free installation model where Claude Code handles all setup by reading embedded instructions in documentation files. This means:
+
+- Installation scripts are created on-demand by Claude Code
+- Platform-specific configurations are handled automatically
+- Issues like Terminal plugin setup are resolved through documentation updates
+- No external script dependencies to maintain
+
+When you encounter setup issues, simply ask Claude Code to help - it will read the current documentation and create the necessary configurations locally.
