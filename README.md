@@ -89,13 +89,19 @@ Curated examples demonstrating framework capabilities.
   ```
 - **What's Added**: Domain-specific project templates and examples
 
-### Important: No README Conflicts
-Each repository uses unique documentation files to avoid merge conflicts:
-- **Framework**: `README.md` (this file)
-- **Builder**: `BUILDER.md` (no README.md)
-- **Projects**: `PROJECTS.md` (no README.md)
+## Extended Documentation
 
-All documentation merges cleanly into your unified environment.
+After merging additional repositories, these documentation files become available:
+- **[README_BUILDER.md](./README_BUILDER.md)** - Builder tools documentation (after installing builder)
+- **[README_PROJECTS.md](./README_PROJECTS.md)** - Example projects documentation (after installing projects)
+
+### No More README Conflicts!
+Each repository uses uniquely named README files:
+- **Framework**: `README.md` (this file)
+- **Builder**: `README_BUILDER.md`
+- **Projects**: `README_PROJECTS.md`
+
+All repositories now merge cleanly without any conflicts.
 
 ## System Requirements
 
