@@ -1,0 +1,26 @@
+# Obsidian workspace and cache files
+workspace
+workspace.json
+workspace-mobile.json
+cache
+types.json
+app.json
+appearance.json
+core-plugins.json
+core-plugins-migration.json
+graph.json
+hotkeys.json
+page-preview.json
+
+# Terminal plugin user-specific configuration
+plugins/terminal/data.json
+
+# Community plugins
+community-plugins.json
+plugins/*/data.json
+plugins/*/main.js
+plugins/*/styles.css
+plugins/*/manifest.json
+
+# Keep template files
+!plugins/terminal/data.json.template

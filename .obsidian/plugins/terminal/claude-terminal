@@ -7,14 +7,32 @@
 
 set -e
 
-# Configuration
-CLAUDE_ROOT="/Users/stephan/GitHub/claude-projects"
+# Dynamic Configuration - works for all users
+# Detect where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Go up 3 levels from .obsidian/plugins/terminal to find claude-projects root
+CLAUDE_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 PROJECTS_DIR="$CLAUDE_ROOT/projects"
 CLAUDE_CONFIG="$CLAUDE_ROOT/.claude"
-CLAUDE_BIN="/Users/stephan/.local/share/claude/versions/1.0.86"
 
-# Add local bin to PATH
-export PATH="/Users/stephan/.local/bin:/usr/local/bin:$PATH"
+# Find Claude binary dynamically
+# First check if claude is in PATH
+if command -v claude &> /dev/null; then
+    CLAUDE_BIN="$(which claude)"
+else
+    # Check common installation paths
+    for path in "$HOME/.local/share/claude/versions/"*/claude "$HOME/.local/bin/claude" "/usr/local/bin/claude" "/opt/homebrew/bin/claude"; do
+        if [ -f "$path" ] && [ -x "$path" ]; then
+            CLAUDE_BIN="$path"
+            break
+        fi
+    done
+    # If still not found, use empty string
+    CLAUDE_BIN="${CLAUDE_BIN:-}"
+fi
+
+# Add user-specific and common paths to PATH
+export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
 
 # Colors for better UX
 RED='\033[0;31m'
@@ -317,7 +335,7 @@ launch_claude() {
         sleep 0.5
     fi
 
-    if [ -f "$CLAUDE_BIN" ]; then
+    if [ -n "$CLAUDE_BIN" ] && [ -f "$CLAUDE_BIN" ]; then
         exec "$CLAUDE_BIN" --allowed-tools "$allowed_tools"
     else
         # Fallback: try to find claude in PATH
@@ -325,7 +343,12 @@ launch_claude() {
             exec claude --allowed-tools "$allowed_tools"
         else
             echo "Error: Claude CLI not found"
-            echo "Expected at: $CLAUDE_BIN"
+            echo ""
+            echo "Please ensure Claude Code is installed. Common locations:"
+            echo "  - $HOME/.local/share/claude/versions/"
+            echo "  - $HOME/.local/bin/claude"
+            echo "  - /usr/local/bin/claude"
+            echo "  - /opt/homebrew/bin/claude"
             echo ""
             echo "Starting bash shell instead..."
             exec /bin/bash
