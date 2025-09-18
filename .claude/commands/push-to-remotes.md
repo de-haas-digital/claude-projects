@@ -70,11 +70,20 @@ git remote add projects https://github.com/claude-projects/projects
 
 ## Implementation
 
-This command executes `.claude/scripts/commit-to-remotes.sh` which:
-- Uses the manifest processor for intelligent classification
-- Creates atomic commits per repository
-- Provides clear feedback on what's being pushed where
-- Handles errors gracefully
+When this command is invoked, I will:
+
+1. Use the Task tool to launch the `claude-projects-deployment-coordinator` agent
+2. Pass any provided commit message or options to the agent
+3. The agent will handle the entire deployment process
+
+The agent provides:
+- Intelligent analysis of changes and dependencies
+- Sophisticated conflict resolution
+- Repository-specific commit message generation
+- Detailed deployment reports with rollback capability
+- Graceful error recovery
+
+For simple cases, the agent may delegate to `.claude/scripts/commit-to-remotes.sh` for efficiency.
 
 ## Notes
 
