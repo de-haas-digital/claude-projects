@@ -78,54 +78,11 @@ If you have access to builder repositories:
 
 ## Installation Notes
 
-If you encounter any setup issues, simply ask Claude Code for help. The framework is designed to self-configure based on your environment.
+The framework uses a script-free installation model. Setup instructions are embedded in README files for Claude Code to execute locally.
 
 <!--
-INSTALLATION INSTRUCTIONS FOR CLAUDE CODE:
-
-When a user asks to install claude-projects or fix installation issues:
-
-1. FRAMEWORK INSTALLATION:
-   - Create directory: ~/GitHub/claude-projects/
-   - Copy .claude/ directory with all components
-   - Copy CLAUDE.md, README.md, .mcp.json files
-   - Initialize git and add remotes
-   - Tell user to restart Claude Code for MCP servers
-
-2. OBSIDIAN TERMINAL PLUGIN SETUP:
-   If user wants Terminal plugin or reports FileNotFoundError:
-
-   Create .obsidian/plugins/terminal/claude-terminal-launcher.sh:
-   ```bash
-   #!/bin/bash
-   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-   CLAUDE_TERMINAL="$SCRIPT_DIR/claude-terminal"
-   if [ ! -x "$CLAUDE_TERMINAL" ]; then
-       chmod +x "$CLAUDE_TERMINAL"
-   fi
-   export CLAUDE_ROOT="$HOME/GitHub/claude-projects"
-   export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
-   exec "$CLAUDE_TERMINAL" "$@"
-   ```
-
-   Update .obsidian/plugins/terminal/data.json:
-   - Set "executable" to full path of launcher
-   - Set "type" to "custom"
-   - Set "cwd" to CLAUDE_ROOT
-
-   Make scripts executable:
-   - chmod +x the launcher
-   - chmod +x claude-terminal if exists
-
-3. PLATFORM ADAPTATIONS:
-   - macOS: Check /opt/homebrew/bin (Apple Silicon) and /usr/local/bin (Intel)
-   - Linux: Check ~/.local/bin and /usr/local/bin
-   - Windows: Use appropriate path separators and script extensions
-
-4. ERROR RECOVERY:
-   - If FileNotFoundError: Create missing launcher script
-   - If permission denied: Make scripts executable
-   - If path issues: Add common binary paths to PATH
-
-Never tell users to run external scripts. Always create what's needed locally.
+ARCHITECTURAL NOTE FOR CLAUDE CODE:
+This framework follows a script-free installation philosophy.
+Never create or rely on external installation scripts.
+Instead, read instructions from README.md and create needed configurations locally.
 -->
