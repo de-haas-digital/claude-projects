@@ -1,0 +1,96 @@
+{
+  "version": "2.0.0",
+  "description": "Installation System domain configuration with Claude Code hooks",
+  "domain": "installation-system",
+  "PostToolUse": [
+    {
+      "matcher": {
+        "tools": ["Write", "Edit", "MultiEdit"]
+      },
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/post-framework-design-approval-gate.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/post-framework-sprint-closedown.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/post-framework-sync-docs.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/post-framework-trigger-docs.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/post-framework-trigger-validation.sh"
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": {
+        "tools": ["Write", "Edit", "MultiEdit", "Bash"]
+      },
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-approval-enforcement.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-check-boundary.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-enforce-initialization.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-enforce-sprint-structure.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-install-validate.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-validate-sprint-naming.sh"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-validate-structure.sh"
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": {},
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/prompt-framework-trigger-switch.sh"
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": {},
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/stop-framework-check-quality.sh"
+        }
+      ]
+    }
+  ],
+  "commands": {
+    "searchPaths": ["commands"]
+  }
+}
