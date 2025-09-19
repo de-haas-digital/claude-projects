@@ -62,7 +62,7 @@ installation-system/
 
 ## Usage
 
-### For End Users
+### For End Users (Interactive Mode)
 
 1. **Run the installation command**:
    ```
@@ -79,6 +79,30 @@ installation-system/
    ```
    /validate-installation
    ```
+
+### For Automated Installation (Print Mode)
+
+The installation system can be invoked programmatically using Claude's print mode:
+
+```bash
+cd ~/GitHub/claude-projects/projects/installation-system
+echo "Validate the Claude Projects Framework installation" | \
+  claude -p \
+  --allowed-tools "Read Bash Grep Glob Write Task TodoWrite WebFetch WebSearch" \
+  --output-format text
+```
+
+This enables:
+- Single-session installation validation
+- No need to restart Claude
+- Programmatic integration
+- CI/CD automation
+
+Required tools for print mode:
+- `Read, Bash, Grep, Glob` - Core validation
+- `Write` - Configuration fixes
+- `Task, TodoWrite` - Agent coordination
+- `WebFetch, WebSearch` - Online resources
 
 ### For Framework Developers
 

@@ -198,24 +198,40 @@ When a user provides the installation prompt above:
    - Clone builder: `git clone https://github.com/claude-projects/builder ~/GitHub/claude-projects/builder-tmp && cp -r ~/GitHub/claude-projects/builder-tmp/* ~/GitHub/claude-projects/ && rm -rf ~/GitHub/claude-projects/builder-tmp`
    - Clone projects: Similar merge process
 
-4. VALIDATE AND GUIDE:
-   - After cloning, validate the installation:
+4. VALIDATE WITH PRINT MODE:
+   - After cloning, validate using Claude's print mode:
    ```python
-   # Quick validation using bash
-   if [[ -d ~/GitHub/claude-projects/.claude ]] && \
-      [[ -d ~/GitHub/claude-projects/projects ]] && \
-      [[ -f ~/GitHub/claude-projects/CLAUDE.md ]]; then
-       print("✅ Framework structure validated successfully!")
-   else
-       print("⚠️ Some components missing, will guide you through setup")
-   fi
+   import subprocess
+   import os
+
+   print("🔍 Validating your installation...")
+
+   # Change to installation-system directory
+   os.chdir(os.path.expanduser("~/GitHub/claude-projects/projects/installation-system"))
+
+   # Run validation with all required tools
+   cmd = [
+       'claude', '-p',
+       '--allowed-tools', 'Read Bash Grep Glob Write Task TodoWrite WebFetch WebSearch',
+       '--output-format', 'text'
+   ]
+
+   prompt = "Validate the Claude Projects Framework installation at ~/GitHub/claude-projects"
+
+   try:
+       result = subprocess.run(cmd, input=prompt, capture_output=True,
+                             text=True, timeout=300)
+       print(result.stdout)
+
+       if "✅" in result.stdout and "ready" in result.stdout.lower():
+           print("✅ Installation validated successfully!")
+       else:
+           print("⚠️ Some components need configuration.")
+           print("Please run: cd ~/GitHub/claude-projects/projects/installation-system && claude")
+   except subprocess.TimeoutExpired:
+       print("Validation taking longer than expected.")
+       print("Please complete manually: cd ~/GitHub/claude-projects/projects/installation-system && claude")
    ```
-   - Then guide user:
-   "Perfect! The repositories are cloned and validated.
-   For final configuration and setup:
-   cd ~/GitHub/claude-projects/projects/installation-system
-   claude
-   This will activate the installation assistant for remaining setup."
 
 5. KEY BEHAVIORS:
    - Explain each step as you do it
