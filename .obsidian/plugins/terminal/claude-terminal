@@ -211,11 +211,107 @@ detect_output_style() {
     esac
 }
 
+# Function to detect terminal width and choose appropriate banner size
+get_banner_size() {
+    local term_width=$(tput cols 2>/dev/null || echo 80)
+
+    # Check configuration file first
+    local config_size=""
+    if [ -f "$SCRIPT_DIR/terminal-config.json" ]; then
+        config_size=$(grep '"banner_size"' "$SCRIPT_DIR/terminal-config.json" 2>/dev/null | sed 's/.*"banner_size"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/')
+    fi
+
+    # Check environment variable (overrides config)
+    if [ -n "$CLAUDE_BANNER_SIZE" ]; then
+        echo "$CLAUDE_BANNER_SIZE"
+    elif [ -n "$config_size" ] && [ "$config_size" != "auto" ]; then
+        echo "$config_size"
+    # Auto-detect based on terminal width
+    elif [ $term_width -lt 60 ]; then
+        echo "tiny"
+    elif [ $term_width -lt 80 ]; then
+        echo "small"
+    elif [ $term_width -lt 100 ]; then
+        echo "medium"
+    else
+        echo "large"
+    fi
+}
+
 # Function to show welcome banner
 show_banner() {
     clear
+    local banner_size=$(get_banner_size)
+
+    case "$banner_size" in
+        "tiny")
+            show_banner_tiny
+            ;;
+        "small")
+            show_banner_small
+            ;;
+        "medium")
+            show_banner_medium
+            ;;
+        "large")
+            show_banner_large
+            ;;
+        *)
+            show_banner_medium
+            ;;
+    esac
+}
+
+# Tiny banner for very narrow terminals
+show_banner_tiny() {
     echo ""
-    echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
+    echo -e "${ORANGE}╔════════════╗${NC}"
+    echo -e "${ORANGE}║ ${WHITE}PROJECTS${ORANGE} ║${NC}"
+    echo -e "${ORANGE}╚════════════╝${NC}"
+    echo -e "${WHITE}with claude code${NC}"
+    echo ""
+}
+
+# Small banner for narrow terminals
+show_banner_small() {
+    clear
+    echo ""
+    echo -e "${BLUE}═════════════════════════════════════════${NC}"
+    echo ""
+    echo -e "${CYAN}      ╔═╗╦═╗╔═╗ ╦╔═╗╔═╗╔╦╗╔═╗${NC}"
+    echo -e "${CYAN}      ╠═╝╠╦╝║ ║ ║║╣ ║   ║ ╚═╗${NC}"
+    echo -e "${BLUE}      ╩  ╩╚═╚═╝╚╝╚═╝╚═╝ ╩ ╚═╝${NC}"
+    echo -e "${ORANGE}      ┴  ┴ ─ ─   ─   ─  ┴  ─${NC}"
+    echo -e "${ORANGE}                              ${NC}"
+    echo ""
+    echo -e "${WHITE}      with claude code${NC}"
+    echo ""
+    echo -e "${BLUE}═════════════════════════════════════════${NC}"
+    echo ""
+}
+
+# Medium banner for standard terminals
+show_banner_medium() {
+    echo ""
+    echo -e "${BLUE}   ════════════════════════════════════════${NC}"
+    echo ""
+    echo -e "${BLUE}   ██████╗ ██████╗  ██████╗      ██╗███████╗${NC}"
+    echo -e "${BLUE}   ██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝${NC}"
+    echo -e "${ORANGE}   ██████╔╝██████╔╝██║   ██║     ██║█████╗${NC}"
+    echo -e "${ORANGE}   ██╔═══╝ ██╔══██╗██║   ██║██   ██║██╔══╝${NC}"
+    echo -e "${BLUE}   ██║     ██║  ██║╚██████╔╝╚█████╔╝███████╗${NC}"
+    echo -e "${BLUE}   ╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚════╝ ╚══════╝${NC}"
+    echo ""
+    echo -e "${WHITE}           w i t h   c l a u d e   c o d e${NC}"
+    echo ""
+    echo -e "${BLUE}   ════════════════════════════════════════${NC}"
+    echo ""
+}
+
+# Large banner (original) for wide terminals
+show_banner_large() {
+    echo ""
+    echo -e "${BLUE}     ═════════════════════════════════════════════════════${NC}"
     echo ""
     echo -e "${BLUE}     ██████╗ ██████╗  ██████╗      ██╗███████╗ ██████╗████████╗███████╗${NC}"
     echo -e "${BLUE}     ██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝██╔════╝╚══██╔══╝██╔════╝${NC}"
@@ -226,7 +322,7 @@ show_banner() {
     echo ""
     echo -e "${WHITE}                      w i t h   c l a u d e   c o d e${NC}"
     echo ""
-    echo -e "${BLUE}     ════════════════════════════════════════════════════════════════════${NC}"
+    echo -e "${BLUE}     ═════════════════════════════════════════════════════${NC}"
     echo ""
 }
 
@@ -236,21 +332,21 @@ show_menu() {
 
     if [ ${#domains[@]} -eq 0 ]; then
         # No domains found - launch normal Claude
-        echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
+        echo -e "${BLUE}═════════════════════════════════════════${NC}"
         echo ""
-        echo -e "     ${ORANGE}${BOLD}🚀 Welcome to Claude Projects!${NC}"
+        echo -e "${ORANGE}${BOLD}🚀 Welcome to Claude Projects!${NC}"
         echo ""
-        echo -e "     ${WHITE}No project domains found. Starting Claude Code...${NC}"
+        echo -e "${WHITE}No project domains found. Starting Claude Code...${NC}"
         echo ""
-        echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
+        echo -e "${BLUE}═════════════════════════════════════════${NC}"
         echo ""
         sleep 1
         return 1
     fi
 
-    echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
+    echo -e "${BLUE}═════════════════════════════════════════${NC}"
     echo ""
-    echo -e "     ${ORANGE}${BOLD}🚀 Select Your Domain${NC}"
+    echo -e "${ORANGE}${BOLD}🚀 Select Your Domain${NC}"
     echo ""
 
     local i=1
@@ -258,23 +354,18 @@ show_menu() {
         local desc=$(get_domain_description "$domain")
         local style=$(detect_output_style "$domain")
 
-        printf "     ${WHITE}%d)${NC} ${ORANGE}%-30s${NC}" $i "$domain"
-
-        if [ -n "$style" ]; then
-            printf " ${WHITE}→ ${style}${NC}"
-        fi
-
+        printf "${WHITE}%d)${NC} ${ORANGE}%-30s${NC}" $i "$domain"
         echo ""
         ((i++))
     done
 
     echo ""
-    echo -e "     ${WHITE}Or press ${ORANGE}Enter${WHITE} to start without a domain${NC}"
+    echo -e "${WHITE}Or press ${ORANGE}Enter${WHITE} to start without a domain${NC}"
     echo ""
-    echo -e "${BLUE}     ═══════════════════════════════════════════════════════════════════${NC}"
+    echo -e "${BLUE}═════════════════════════════════════════${NC}"
     echo ""
 
-    echo -ne "     ${WHITE}Select [1-${#domains[@]}] or Enter: ${NC}"
+    echo -ne "${WHITE}Select [1-${#domains[@]}] or Enter: ${NC}"
     read -r choice
 
     if [[ -z "$choice" ]]; then
@@ -292,10 +383,10 @@ show_menu() {
         cd "$PROJECTS_DIR/$selected_domain"
 
         echo ""
-        echo -e "     ${GREEN}✓ Switching to ${ORANGE}$selected_domain${NC}"
+        echo -e "${GREEN}✓ Switching to ${ORANGE}$selected_domain${NC}"
 
         if [ -n "$style" ]; then
-            echo -e "     ${GREEN}✓ Style available: ${ORANGE}$style${NC}"
+            echo -e "${GREEN}✓ Style available: ${ORANGE}$style${NC}"
         fi
 
         echo ""
@@ -309,7 +400,7 @@ show_menu() {
 
         return 0
     else
-        echo -e "     ${RED}Invalid selection. Starting Claude Code...${NC}"
+        echo -e "${RED}Invalid selection. Starting Claude Code...${NC}"
         sleep 1
         return 1
     fi
@@ -328,10 +419,10 @@ launch_claude() {
     # Show style hint if style is set
     if [ -n "$style" ]; then
         echo ""
-        echo -e "     ${CYAN}═══════════════════════════════════════════════════════════════════${NC}"
-        echo -e "     ${WHITE}Starting Claude Code in domain context${NC}"
-        echo -e "     ${WHITE}To activate output-style, run: ${ORANGE}/output-style $style${NC}"
-        echo -e "     ${CYAN}═══════════════════════════════════════════════════════════════════${NC}"
+        echo -e "${CYAN}═════════════════════════════════════════${NC}"
+        echo -e "${WHITE}Starting Claude Code in domain context${NC}"
+        echo -e "${WHITE}To activate output-style, run: ${ORANGE}/output-style $style${NC}"
+        echo -e "${CYAN}═════════════════════════════════════════${NC}"
         echo ""
         sleep 1
     fi
@@ -344,11 +435,11 @@ launch_claude() {
         # Check if in development domain for extended permissions
         if [[ "$PWD" == *"claude-projects-development"* ]]; then
             allowed_tools="$DEV_TOOLS"
-            echo -e "     ${GREEN}✓ Development mode: Extended permissions enabled${NC}"
+            echo -e "${GREEN}✓ Development mode: Extended permissions enabled${NC}"
         else
-            echo -e "     ${GREEN}✓ Framework mode: Standard permissions enabled${NC}"
+            echo -e "${GREEN}✓ Framework mode: Standard permissions enabled${NC}"
         fi
-        echo -e "     ${WHITE}Less chatty experience: auto-approving common operations${NC}"
+        echo -e "${WHITE}Less chatty experience: auto-approving common operations${NC}"
         echo ""
         sleep 0.5
     fi

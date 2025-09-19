@@ -1,0 +1,11 @@
+{
+  "banner_size": "small",
+  "_comment": "Banner size options: auto, tiny, small, medium, large",
+  "_description": {
+    "auto": "Automatically detect based on terminal width",
+    "tiny": "Minimal banner for very narrow terminals (<60 cols)",
+    "small": "Compact banner for narrow terminals (<80 cols)",
+    "medium": "Standard banner for regular terminals (<100 cols)",
+    "large": "Full-size banner for wide terminals (100+ cols)"
+  }
+}

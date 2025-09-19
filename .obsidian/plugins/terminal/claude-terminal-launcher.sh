@@ -63,7 +63,7 @@ if [ -f "$SCRIPT_DIR/data.json" ]; then
       },
       "cwd": "$ACTUAL_ROOT",
       "fontFamily": "SF Mono, Monaco, Consolas, monospace",
-      "fontSize": 16,
+      "fontSize": 10,
       "lineHeight": 1.4,
       "type": "shell"
     }

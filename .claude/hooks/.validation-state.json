@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-09-19T15:25:40Z",
+  "timestamp": "2025-09-19T15:46:12Z",
   "validation_type": "post-install-verify-hook",
   "validation_passed": true,
   "warnings_count": 4,
@@ -15,7 +15,7 @@
   "performance_baseline": {
     "agents_available":        6,
     "hooks_available":        0,
-    "validation_duration": "1758295540"
+    "validation_duration": "1758296772"
   },
   "recommendations": {
     "use_installation_validator": true,

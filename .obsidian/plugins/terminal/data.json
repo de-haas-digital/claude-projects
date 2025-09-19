@@ -17,13 +17,16 @@
     "claude": {
       "name": "Claude Terminal",
       "executable": "/bin/bash",
-      "args": ["-c", "cd /Users/stephan/GitHub/claude-projects && exec /Users/stephan/GitHub/claude-projects/.obsidian/plugins/terminal/claude-terminal"],
+      "args": [
+        "-c",
+        "cd /Users/stephan/GitHub/claude-projects && exec /Users/stephan/GitHub/claude-projects/.obsidian/plugins/terminal/claude-terminal"
+      ],
       "env": {
         "TERM": "xterm-256color"
       },
       "cwd": "/Users/stephan/GitHub/claude-projects",
-      "fontFamily": "SF Mono, Monaco, Consolas, monospace",
-      "fontSize": 16,
+      "fontFamily": "Courier New,JetBrains Mono,SF Mono,Monaco,Menlo,Consolas,monospace",
+      "fontSize": 10,
       "lineHeight": 1.4,
       "type": "shell"
     }

@@ -1,0 +1,31 @@
+{
+  "addToCommand": true,
+  "addToContextMenu": true,
+  "createInstanceNearExistingOnes": true,
+  "errorNoticeTimeout": 0,
+  "exposeInternalModules": true,
+  "focusOnNewInstance": true,
+  "hideStatusBar": "never",
+  "interceptLogging": true,
+  "language": "",
+  "newInstanceBehavior": "newTab",
+  "noticeTimeout": 5,
+  "openChangelogOnUpdate": true,
+  "pinNewInstance": true,
+  "preferredRenderer": "dom",
+  "profiles": {
+    "claude": {
+      "name": "Claude Terminal",
+      "executable": "/bin/bash",
+      "args": ["-c", "cd /Users/stephan/GitHub/claude-projects && exec /Users/stephan/GitHub/claude-projects/.obsidian/plugins/terminal/claude-terminal"],
+      "env": {
+        "TERM": "xterm-256color"
+      },
+      "cwd": "/Users/stephan/GitHub/claude-projects",
+      "fontFamily": "SF Mono, Monaco, Consolas, monospace",
+      "fontSize": 16,
+      "lineHeight": 1.4,
+      "type": "shell"
+    }
+  }
+}
