@@ -70,6 +70,11 @@ Execute comprehensive framework installation using the revolutionary **Installat
 - Provide step-by-step installation guidance with immediate validation
 - Prompt user to document any confusion points for system improvement
 - Guide through all selected repository combinations systematically
+- **NEW**: Secure API Key Setup
+  - Check for existing secure key storage
+  - If not configured, prompt: "Would you like to set up secure API key storage? (recommended)"
+  - Guide through `/secure-setup-guide` for encrypted key management
+  - Validate secure storage before proceeding
 - Focus special attention on Obsidian Terminal integration complexity
 - Use gap-detector automatically when user shows any confusion
 - Validate each step immediately before proceeding to next
@@ -165,6 +170,7 @@ Execute comprehensive framework installation using the revolutionary **Installat
 
 ✅ Framework Structure: Complete and accessible
 ✅ MCP Servers: Loaded and responding (3/3 functional)
+✅ API Key Security: Keys encrypted and protected (never in repository)
 ✅ Obsidian Terminal: Integrated and operational
 ✅ Claude Code Access: Framework components accessible
 ✅ Performance: All baselines within optimal ranges

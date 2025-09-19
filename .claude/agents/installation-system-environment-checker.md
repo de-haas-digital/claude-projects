@@ -95,30 +95,40 @@ which rg 2>/dev/null
 ```bash
 # Check MCP server configuration for claude-api tool availability
 if [[ -f ".mcp.json" ]]; then
-  # Check if claude-api MCP server is configured
-  if jq -e '.mcpServers."mcp-server-claude-api"' .mcp.json >/dev/null 2>&1; then
-    echo "Claude API MCP Server: Present in .mcp.json ✓"
+  # Check if claude-api MCP server is configured (check both .mcp.json and template)
+  if jq -e '.mcpServers."claude-api"' .mcp.json >/dev/null 2>&1 || \
+     jq -e '.mcpServers."claude-api"' .mcp.template.json >/dev/null 2>&1; then
+    echo "Claude API MCP Server: Configured ✓"
 
-    # Check for API key (required for MCP server to function)
-    if [[ -n "$CLAUDE_API_KEY" ]]; then
-      echo "API Key Status: Found in environment - MCP server should work ✓"
-    elif jq -e '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' .mcp.json >/dev/null 2>&1; then
-      key_value=$(jq -r '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' .mcp.json)
-      if [[ -n "$key_value" && "$key_value" != "null" ]]; then
-        echo "API Key Status: Configured in .mcp.json - MCP server should work ✓"
+    # Check for secure key storage (NEW SYSTEM)
+    if [[ -f "$HOME/.claude-projects/secrets/keys.json" ]]; then
+      echo "API Key Status: 🔐 SECURE storage detected - keys protected ✓"
+      echo "Security: Keys encrypted and never exposed in repository"
+    elif [[ -n "$CLAUDE_API_KEY" ]]; then
+      echo "API Key Status: Found in environment - MCP server works ✓"
+      echo "Recommendation: Run '/secure-setup-guide' for secure key management"
+    elif jq -e '.mcpServers."claude-api".env.CLAUDE_API_KEY' .mcp.json >/dev/null 2>&1; then
+      key_value=$(jq -r '.mcpServers."claude-api".env.CLAUDE_API_KEY' .mcp.json)
+      if [[ "$key_value" == "{{CLAUDE_API_KEY}}" ]]; then
+        echo "API Key Status: Using secure template placeholder ✓"
+        if [[ ! -f "$HOME/.claude-projects/secrets/keys.json" ]]; then
+          echo "Action Required: Run '/secure-setup-guide' to set up your API key"
+        fi
+      elif [[ -n "$key_value" && "$key_value" != "null" && "$key_value" != "" ]]; then
+        echo "API Key Status: ⚠️  SECURITY RISK - Key exposed in .mcp.json ✗"
+        echo "URGENT: Run '/secure-setup-guide' to migrate to secure storage"
+        echo "Then remove the key from .mcp.json"
       else
-        echo "API Key Status: MISSING - MCP server won't function ✗"
-        echo "Impact: Agents using mcp__claude-api__send-message tool will fail"
-        echo "Affected: deep-research agents, framework-slide-consultant, etc."
-        echo "Fix: Set CLAUDE_API_KEY environment variable with your Anthropic API key"
+        echo "API Key Status: NOT CONFIGURED - MCP server won't function ✗"
+        echo "Action: Run '/secure-setup-guide' to securely configure your API key"
       fi
     else
-      echo "API Key Status: NOT CONFIGURED - MCP server won't function ✗"
-      echo "Impact: Cannot use mcp__claude-api__send-message tool"
-      echo "Fix: export CLAUDE_API_KEY='your-anthropic-api-key'"
+      echo "API Key Status: NOT CONFIGURED - needs secure setup ✗"
+      echo "Action: Run '/secure-setup-guide' to configure your API key"
+      echo "Get your key from: https://console.anthropic.com/settings/keys"
     fi
   else
-    echo "Claude API MCP Server: Not configured in .mcp.json"
+    echo "Claude API MCP Server: Not configured"
     echo "Note: Some agents require this MCP server for Claude API access"
   fi
 else

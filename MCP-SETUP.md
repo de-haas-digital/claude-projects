@@ -11,18 +11,23 @@ This framework includes pre-configured MCP (Model Context Protocol) servers to e
 
 ## Setup Instructions
 
-### Step 1: API Key Configuration (Optional)
+### Step 1: API Key Configuration (Secure)
 
-If you want to use Excel/PowerPoint consultants, add your Claude API key:
+To use Excel/PowerPoint consultants, securely configure your Claude API key:
 
-1. Open `.mcp.json` in your installation directory
-2. Find the `claude-api` section
-3. Add your API key:
-   ```json
-   "env": {
-     "CLAUDE_API_KEY": "sk-ant-your-key-here"
-   }
+1. Get setup instructions in Claude Code:
    ```
+   /secure-setup-guide
+   ```
+
+2. Then run the script in your LOCAL terminal:
+   ```bash
+   ./.claude/scripts/collect-secrets.sh
+   ```
+
+3. Enter your API key when prompted (format: `sk-ant-...`)
+
+The key will be encrypted and stored securely, never exposed in the repository.
 
 ### Step 2: Restart Claude Code
 
@@ -58,9 +63,9 @@ To verify MCP servers are working, ask Claude:
 
 ### Excel/PowerPoint not working?
 
-1. Verify Claude API key is set in .mcp.json
+1. Verify Claude API key is configured: Run `/install-secrets`
 2. Ensure the key is valid and has appropriate permissions
-3. Restart Claude Code after adding the key
+3. Restart Claude Code after configuration
 
 ### npx command not found?
 
@@ -69,21 +74,16 @@ Install Node.js from https://nodejs.org/ or via your package manager:
 - Ubuntu: `sudo apt install nodejs npm`
 - Windows: Download from nodejs.org
 
-## Optional: Environment Variables
+## Security Note
 
-Instead of hardcoding your API key, you can use environment variables:
+API keys are securely managed:
 
-1. Set in your shell profile:
-   ```bash
-   export CLAUDE_API_KEY="sk-ant-your-key-here"
-   ```
+1. Keys are encrypted and stored in `~/.claude-projects/secrets/`
+2. Never hardcode keys in `.mcp.json` files
+3. Use templates with `{{CLAUDE_API_KEY}}` placeholders
+4. Keys are injected at runtime only
 
-2. Reference in .mcp.json:
-   ```json
-   "env": {
-     "CLAUDE_API_KEY": "${CLAUDE_API_KEY}"
-   }
-   ```
+To update or rotate keys, run `/install-secrets` again.
 
 ## MCP Server Documentation
 

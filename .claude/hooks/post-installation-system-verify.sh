@@ -133,27 +133,38 @@ else
     log_validation "WARNING" "MCP server not accessible (may not be running)"
 fi
 
-# Claude API MCP server validation
-if [[ -f "$FRAMEWORK_ROOT/.mcp.json" ]]; then
+# Claude API MCP server validation with secure key management
+if [[ -f "$FRAMEWORK_ROOT/.mcp.json" ]] || [[ -f "$FRAMEWORK_ROOT/.mcp.template.json" ]]; then
     # Check if the claude-api MCP server is configured
-    if jq -e '.mcpServers."mcp-server-claude-api"' "$FRAMEWORK_ROOT/.mcp.json" >/dev/null 2>&1; then
-        log_validation "SUCCESS" "Claude API MCP server present in .mcp.json"
+    if jq -e '.mcpServers."claude-api"' "$FRAMEWORK_ROOT/.mcp.json" >/dev/null 2>&1 || \
+       jq -e '.mcpServers."claude-api"' "$FRAMEWORK_ROOT/.mcp.template.json" >/dev/null 2>&1; then
+        log_validation "SUCCESS" "Claude API MCP server configured"
 
-        # Check if API key is available (required for the MCP server to work)
-        if [[ -n "${CLAUDE_API_KEY:-}" ]]; then
-            log_validation "SUCCESS" "CLAUDE_API_KEY found - MCP server operational"
-        elif jq -e '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' "$FRAMEWORK_ROOT/.mcp.json" >/dev/null 2>&1; then
-            local key_value=$(jq -r '.mcpServers."mcp-server-claude-api".env.CLAUDE_API_KEY' "$FRAMEWORK_ROOT/.mcp.json")
-            if [[ -n "$key_value" && "$key_value" != "null" ]]; then
-                log_validation "SUCCESS" "API key in .mcp.json - MCP server operational"
+        # Check for secure key storage (new system)
+        if [[ -f "$HOME/.claude-projects/secrets/keys.json" ]]; then
+            log_validation "SUCCESS" "🔐 Secure key storage detected - API keys protected"
+        elif [[ -n "${CLAUDE_API_KEY:-}" ]]; then
+            log_validation "WARNING" "Using environment variable - consider secure storage"
+            echo "   ℹ️  Run /secure-setup-guide for secure key management"
+        elif jq -e '.mcpServers."claude-api".env.CLAUDE_API_KEY' "$FRAMEWORK_ROOT/.mcp.json" >/dev/null 2>&1; then
+            local key_value=$(jq -r '.mcpServers."claude-api".env.CLAUDE_API_KEY' "$FRAMEWORK_ROOT/.mcp.json")
+            if [[ "$key_value" == "{{CLAUDE_API_KEY}}" ]]; then
+                log_validation "SUCCESS" "Using secure template placeholder"
+                if [[ ! -f "$HOME/.claude-projects/secrets/keys.json" ]]; then
+                    log_validation "WARNING" "No secure keys configured yet"
+                    echo "   ℹ️  Run: /secure-setup-guide to set up your API key"
+                fi
+            elif [[ -n "$key_value" && "$key_value" != "null" && "$key_value" != "" ]]; then
+                log_validation "CRITICAL" "⚠️  API key exposed in .mcp.json - SECURITY RISK"
+                echo "   🔐 URGENT: Run /secure-setup-guide to migrate to secure storage"
+                echo "   🔐 Then remove key from .mcp.json"
             else
-                log_validation "WARNING" "Claude API MCP server missing API key"
-                echo "   ℹ️  Set CLAUDE_API_KEY environment variable with your Anthropic API key"
-                echo "   ℹ️  Required for agents using mcp__claude-api__send-message tool"
+                log_validation "WARNING" "Claude API MCP server needs configuration"
+                echo "   ℹ️  Run: /secure-setup-guide to set up your API key securely"
             fi
         else
-            log_validation "WARNING" "Claude API MCP server needs CLAUDE_API_KEY"
-            echo "   ℹ️  export CLAUDE_API_KEY='your-anthropic-api-key'"
+            log_validation "WARNING" "Claude API MCP server needs secure key setup"
+            echo "   ℹ️  Run: /secure-setup-guide to configure your API key"
             echo "   ℹ️  Get your key from: https://console.anthropic.com/"
         fi
     else
@@ -161,7 +172,7 @@ if [[ -f "$FRAMEWORK_ROOT/.mcp.json" ]]; then
         echo "   ℹ️  Optional: Needed for deep-research and other advanced agents"
     fi
 else
-    log_validation "WARNING" "No .mcp.json file - MCP servers unavailable"
+    log_validation "WARNING" "No MCP configuration files found"
 fi
 
 # Obsidian Terminal plugin validation

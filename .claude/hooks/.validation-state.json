@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-09-18T17:39:00Z",
+  "timestamp": "2025-09-19T07:43:22Z",
   "validation_type": "post-install-verify-hook",
   "validation_passed": true,
-  "warnings_count": 2,
+  "warnings_count": 3,
   "critical_issues": 0,
   "components_validated": [
     "directory_structure",
@@ -15,11 +15,11 @@
   "performance_baseline": {
     "agents_available":       10,
     "hooks_available":        0,
-    "validation_duration": "1758217140"
+    "validation_duration": "1758267802"
   },
   "recommendations": {
     "use_installation_validator": true,
     "comprehensive_validation_needed": false,
-    "monitoring_required": false
+    "monitoring_required": true
   }
 }

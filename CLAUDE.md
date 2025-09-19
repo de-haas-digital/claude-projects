@@ -61,8 +61,8 @@ MCP servers are pre-configured. Restart Claude Code after installation to activa
 
 Projects follow a sprint structure:
 ```
-project/
-├── 00-sprints/               # Sprint execution
+my-project/
+├── 00-sprints/               # Sprint execution with activities
 ├── 00-pm/                    # Project management
 └── 99-research/              # Research assets
 ```

@@ -48,6 +48,8 @@ node_modules/
 # Environment files
 .env
 .env.local
+.env.*
 
 # Obsidian workspace (user-specific)
-.obsidian/workspace.json.mcp.json
+.obsidian/workspace.json
+*.mcp.json
