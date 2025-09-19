@@ -10,23 +10,45 @@
       "hooks": [
         {
           "type": "command",
-          "command": "bash .claude/hooks/post-framework-design-approval-gate.sh"
+          "command": "bash .claude/hooks/post-framework-design-approval-gate.sh",
+          "timeout": 10,
+          "name": "design-approval-gate",
+          "description": "Framework design validation gateway (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/post-framework-sprint-closedown.sh"
+          "command": "bash .claude/hooks/post-framework-sprint-closedown.sh",
+          "timeout": 10,
+          "name": "sprint-closedown",
+          "description": "Framework sprint completion procedures (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/post-framework-sync-docs.sh"
+          "command": "bash .claude/hooks/post-framework-sync-docs.sh",
+          "timeout": 10,
+          "name": "sync-docs",
+          "description": "Framework documentation synchronization (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/post-framework-trigger-docs.sh"
+          "command": "bash .claude/hooks/post-framework-terminal-config-validate.sh",
+          "timeout": 10,
+          "name": "terminal-config-validate",
+          "description": "Framework Terminal configuration validation post-setup (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/post-framework-trigger-validation.sh"
+          "command": "bash .claude/hooks/post-framework-trigger-docs.sh",
+          "timeout": 10,
+          "name": "trigger-docs",
+          "description": "Framework documentation generation triggers (5-10s limit)"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/post-framework-trigger-validation.sh",
+          "timeout": 10,
+          "name": "trigger-validation",
+          "description": "Framework post-installation validation cascade (5-10s limit)"
         }
       ]
     }
@@ -39,31 +61,59 @@
       "hooks": [
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-approval-enforcement.sh"
+          "command": "bash .claude/hooks/pre-framework-approval-enforcement.sh",
+          "timeout": 10,
+          "name": "approval-enforcement",
+          "description": "Framework installation approval requirement (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-check-boundary.sh"
+          "command": "bash .claude/hooks/pre-framework-check-boundary.sh",
+          "timeout": 10,
+          "name": "check-boundary",
+          "description": "Framework installation boundary validation (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-enforce-initialization.sh"
+          "command": "bash .claude/hooks/pre-framework-enforce-initialization.sh",
+          "timeout": 10,
+          "name": "enforce-initialization",
+          "description": "Framework project initialization requirements (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-enforce-sprint-structure.sh"
+          "command": "bash .claude/hooks/pre-framework-enforce-sprint-structure.sh",
+          "timeout": 10,
+          "name": "enforce-sprint-structure",
+          "description": "Framework sprint structure compliance (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-install-validate.sh"
+          "command": "bash .claude/hooks/pre-framework-install-validate.sh",
+          "timeout": 10,
+          "name": "install-validate",
+          "description": "Framework core installation prerequisites (5-10s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-validate-sprint-naming.sh"
+          "command": "bash .claude/hooks/pre-framework-terminal-check.sh",
+          "timeout": 5,
+          "name": "terminal-check",
+          "description": "Framework MANDATORY Obsidian Terminal plugin validation (3-5s limit)"
         },
         {
           "type": "command",
-          "command": "bash .claude/hooks/pre-framework-validate-structure.sh"
+          "command": "bash .claude/hooks/pre-framework-validate-sprint-naming.sh",
+          "timeout": 10,
+          "name": "validate-sprint-naming",
+          "description": "Framework sprint naming convention validation (5-10s limit)"
+        },
+        {
+          "type": "command",
+          "command": "bash .claude/hooks/pre-framework-validate-structure.sh",
+          "timeout": 10,
+          "name": "validate-structure",
+          "description": "Framework project structure compliance (5-10s limit)"
         }
       ]
     }
@@ -74,7 +124,10 @@
       "hooks": [
         {
           "type": "command",
-          "command": "bash .claude/hooks/prompt-framework-trigger-switch.sh"
+          "command": "bash .claude/hooks/prompt-framework-trigger-switch.sh",
+          "timeout": 5,
+          "name": "trigger-switch",
+          "description": "Framework domain switching triggers (3-5s limit)"
         }
       ]
     }
@@ -85,7 +138,10 @@
       "hooks": [
         {
           "type": "command",
-          "command": "bash .claude/hooks/stop-framework-check-quality.sh"
+          "command": "bash .claude/hooks/stop-framework-check-quality.sh",
+          "timeout": 10,
+          "name": "check-quality",
+          "description": "Framework final quality gate for installation (5-10s limit)"
         }
       ]
     }
