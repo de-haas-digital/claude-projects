@@ -30,12 +30,12 @@
   "hooks": {
     "universal": [
       {
-        "name": "universal-auto-distribute.sh",
+        "name": "builder-auto-distribute.sh",
         "purpose": "Automatic distribution of framework-level assets after modifications",
         "classification": "universal",
         "event": "PostToolUse",
         "deploy_to": ["*"],
-        "source": "claude-projects-development/.claude/hooks/universal-auto-distribute.sh",
+        "source": ".claude/hooks/builder-auto-distribute.sh",
         "performance": "8-10s",
         "exit_codes": "0=success (non-blocking), 1=warning",
         "features": [
