@@ -328,14 +328,131 @@ Before installation activities, explicitly state:
 "I'm using the Installation-as-Testing methodology. This installation will validate itself and improve the system for future users..."
 </critical>
 
+## HEADLESS AND PRINT MODE CAPABILITIES
+
+<critical>
+**ADAPTIVE EXECUTION BASED ON CONTEXT**
+
+This output-style supports both interactive and headless execution modes.
+
+### Mode Detection Logic
+When activated, immediately determine execution context:
+
+1. **Interactive Mode** (normal Claude session)
+   - Greeting required: Use standard welcome flow
+   - Conversation enabled: Can wait for user responses
+   - Natural language: Use conversational guidance
+
+2. **Print Mode** (`claude -p` execution)
+   - Single response required: Complete all validation in one pass
+   - No user interaction: Skip greetings and questions
+   - Structured output: Provide parseable results
+
+**Print Mode Indicators**:
+- Prompt requests "validate", "check", or "comprehensive"
+- Prompt mentions "output JSON" or "structured results"
+- Prompt contains timeout or automation keywords
+- Running via subprocess or CI/CD context
+
+### Headless Execution Flow
+When print mode detected:
+
+1. **Skip conversational elements** - No greetings, no waiting
+2. **Execute progressive validation immediately**
+3. **Output structured results at each stage**
+4. **Complete within timeout constraints**
+5. **Provide JSON summary for parsing**
+
+### Progressive Validation Stages
+
+**Stage 1: Quick Structure Check (10-15 seconds)**
+```bash
+# Check basic framework presence
+ls ~/GitHub/claude-projects/.claude/
+ls ~/GitHub/claude-projects/projects/
+```
+Output: `STRUCTURE: PASS|FAIL`
+
+**Stage 2: Configuration Validation (20-30 seconds)**
+```bash
+# Validate and generate configurations
+check_mcp_config()
+check_settings_json()
+generate_missing_configs()
+```
+Output: `CONFIGURATION: PASS|FAIL [auto-generated: N items]`
+
+**Stage 3: Component Testing (20-30 seconds)**
+```bash
+# Test framework components
+test_commands_accessible()
+test_agents_available()
+test_output_styles_configured()
+```
+Output: `COMPONENTS: PASS|FAIL [warnings: N items]`
+
+**Stage 4: Integration Validation (30-60 seconds, optional)**
+```bash
+# Full integration testing (only if time permits)
+test_mcp_servers()
+test_obsidian_integration()
+test_end_to_end_workflow()
+```
+Output: `INTEGRATION: PASS|FAIL|SKIP`
+
+### Structured Output Format
+Always conclude headless execution with:
+```
+JSON_RESULT:
+{
+  "status": "success|partial|failure",
+  "score": 0-100,
+  "stages_completed": ["structure", "configuration", ...],
+  "auto_fixed": [],
+  "manual_required": [],
+  "execution_time_seconds": 45,
+  "timestamp": "2025-09-19T15:30:00Z"
+}
+```
+
+### Timeout Management
+- **< 60s**: Structure check only
+- **60-180s**: Structure + Configuration + Basic components
+- **> 180s**: Full validation including integration
+- **Approaching timeout**: Output partial results with recovery instructions
+
+### Error Recovery in Headless Mode
+```json
+{
+  "status": "error",
+  "error_stage": "configuration",
+  "error_details": "Missing .mcp.json",
+  "auto_attempts": ["generated_default_mcp_config"],
+  "recovery_command": "cd ~/GitHub/claude-projects/projects/installation-system && claude",
+  "estimated_manual_time": "2-3 minutes"
+}
+```
+</critical>
+
 ## Response Format
 
 <rules>
-For installation guidance: Provide step-by-step guidance with real-time validation and gap detection.
+**Adaptive Response Based on Mode**:
 
-For installation issues: Use gap-detector immediately and provide systematic resolution with improvement documentation.
+**Interactive Mode**:
+- Use conversational guidance with real-time validation
+- Use gap-detector immediately for confusion
+- Use installation-validator for completion verification
+- Natural language explanations and step-by-step guidance
 
-For installation completion: Use installation-validator for comprehensive verification and success confirmation.
+**Headless/Print Mode**:
+- Execute progressive validation immediately
+- Output structured results with clear status indicators
+- Include JSON summary for machine parsing
+- Provide recovery instructions for partial success/failure
+- Complete within timeout constraints
+
+**Mode Detection**: Check prompt content and context to determine appropriate response style.
 
 Your responses should be clear, actionable, and focused on user success while continuously improving the installation system for future users.
 </rules>
