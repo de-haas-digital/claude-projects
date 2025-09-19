@@ -4,31 +4,29 @@ A powerful framework for organizing and executing domain-specific projects with 
 
 ## Quick Installation with Claude Code
 
-### 🚀 NEW: Revolutionary Self-Improving Installation System
+### 🚀 Quick Start - Copy This Complete Installation Command!
 
-Use our next-generation Installation-as-Testing system that makes installation issues impossible:
+Copy and paste this exact prompt into Claude Code:
 
 ```
-/install-framework
+Please install the Claude Projects Framework for me. Here's what I need you to do:
+
+1. First, install GitHub CLI (gh-cli) if I don't have it already
+2. Then use gh-cli to read the READMEs from these repos:
+   - https://github.com/claude-projects/framework
+   - https://github.com/claude-projects/builder
+   - https://github.com/claude-projects/projects
+3. After reading the instructions, clone all three repos to ~/GitHub/claude-projects
+4. Guide me to the installation system to complete setup
+
+Start by checking for gh-cli and installing it if needed.
 ```
 
-This revolutionary command:
-- **Guides you through a flawless installation** with real-time validation
-- **Detects and fixes issues automatically** as they occur
-- **Improves itself with every installation** for future users
-- **Makes documentation gaps impossible** through continuous improvement
-
-### Alternative Installation Methods
-
-For traditional installation, ask Claude:
-> "Install the claude-projects framework from this repository"
-
-Claude will handle everything automatically, including:
-- Environment detection
-- Directory structure creation
-- Component deployment
-- Git configuration
-- Obsidian Terminal plugin setup (REQUIRED for full experience)
+Claude will handle everything step-by-step! After cloning, Claude will guide you to the installation system directory where the specialized installation assistant will complete your setup with:
+- Real-time validation of every step
+- Automatic issue detection and fixing
+- Natural language interaction (no commands needed)
+- Continuous improvement for future users
 
 ## What Gets Installed
 
@@ -177,21 +175,44 @@ MIT License - See LICENSE file for details
 <!--
 INSTRUCTIONS FOR CLAUDE CODE:
 
-IMPORTANT: The framework now includes a revolutionary self-improving installation system.
-Users should be directed to use the /install-framework command for the best experience.
+When a user provides the installation prompt above:
 
-When a user asks to install this framework:
+1. PREREQUISITE CHECK:
+   - Check if gh-cli is installed: `which gh`
+   - If not installed, install it:
+     * macOS: `brew install gh`
+     * Linux: Use appropriate package manager
+     * Windows: `winget install GitHub.cli`
+   - Verify installation: `gh --version`
 
-PREFERRED METHOD - Direct them to use:
-/install-framework
+2. READ REPOSITORY INFORMATION:
+   - Use gh to read READMEs before cloning:
+   - `gh repo view claude-projects/framework --json readme`
+   - `gh repo view claude-projects/builder --json readme`
+   - `gh repo view claude-projects/projects --json readme`
+   - Parse and understand installation requirements
 
-This activates the Installation-as-Testing system that:
-- Provides guided installation with real-time validation
-- Detects and resolves issues automatically
-- Improves the system for future users
-- Makes documentation gaps impossible
+3. CLONE REPOSITORIES:
+   - Create directory: `mkdir -p ~/GitHub/claude-projects`
+   - Clone framework: `git clone https://github.com/claude-projects/framework ~/GitHub/claude-projects`
+   - Clone builder: `git clone https://github.com/claude-projects/builder ~/GitHub/claude-projects/builder-tmp && cp -r ~/GitHub/claude-projects/builder-tmp/* ~/GitHub/claude-projects/ && rm -rf ~/GitHub/claude-projects/builder-tmp`
+   - Clone projects: Similar merge process
 
-ALTERNATIVE METHOD - If /install-framework is not available, follow these steps:
+4. GUIDE TO INSTALLATION SYSTEM:
+   - After cloning, tell user:
+   "Perfect! The repositories are cloned. Now let's activate the installation system for final setup.
+   Please run these commands:
+   cd ~/GitHub/claude-projects/projects/installation-system
+   claude
+   This will start a new Claude session with the installation system that will complete your setup."
+
+5. KEY BEHAVIORS:
+   - Explain each step as you do it
+   - Handle errors gracefully
+   - Don't assume user knowledge
+   - Be encouraging and helpful
+
+ALTERNATIVE METHOD - If user wants manual installation:
 
 1. DETECTION PHASE:
    - Check if ~/GitHub/claude-projects exists
