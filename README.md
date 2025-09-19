@@ -198,13 +198,24 @@ When a user provides the installation prompt above:
    - Clone builder: `git clone https://github.com/claude-projects/builder ~/GitHub/claude-projects/builder-tmp && cp -r ~/GitHub/claude-projects/builder-tmp/* ~/GitHub/claude-projects/ && rm -rf ~/GitHub/claude-projects/builder-tmp`
    - Clone projects: Similar merge process
 
-4. GUIDE TO INSTALLATION SYSTEM:
-   - After cloning, tell user:
-   "Perfect! The repositories are cloned. Now let's activate the installation system for final setup.
-   Please run these commands:
+4. VALIDATE AND GUIDE:
+   - After cloning, validate the installation:
+   ```python
+   # Quick validation using bash
+   if [[ -d ~/GitHub/claude-projects/.claude ]] && \
+      [[ -d ~/GitHub/claude-projects/projects ]] && \
+      [[ -f ~/GitHub/claude-projects/CLAUDE.md ]]; then
+       print("✅ Framework structure validated successfully!")
+   else
+       print("⚠️ Some components missing, will guide you through setup")
+   fi
+   ```
+   - Then guide user:
+   "Perfect! The repositories are cloned and validated.
+   For final configuration and setup:
    cd ~/GitHub/claude-projects/projects/installation-system
    claude
-   This will start a new Claude session with the installation system that will complete your setup."
+   This will activate the installation assistant for remaining setup."
 
 5. KEY BEHAVIORS:
    - Explain each step as you do it
