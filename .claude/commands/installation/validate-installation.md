@@ -42,8 +42,11 @@ Execute quick post-installation validation and comprehensive health checking for
 ## Validation Process
 
 ### Automatic Execution Flow
-1. **Activates installation-validator agent for systematic verification**
-2. **Tests critical integration points (MCP, Obsidian Terminal, framework access)**
+1. **MANDATORY: Validates Obsidian Terminal installation (blocks if missing)**
+2. **Activates installation-terminal-configurator for Terminal setup**
+3. **Runs font-sync-manager for screen-adaptive font configuration**
+4. **Activates installation-validator agent for systematic verification**
+5. **Tests critical integration points (MCP, Obsidian Terminal, framework access)**
 3. **Validates framework component accessibility and performance**
 4. **Checks performance baselines and resource utilization**
 5. **Generates comprehensive health status report with remediation guidance**
@@ -63,8 +66,9 @@ Execute quick post-installation validation and comprehensive health checking for
 #### Integration Health Assessment
 ```markdown
 **Critical Integration Points**:
+❗ MANDATORY: Obsidian Terminal plugin installation and configuration
+✅ Terminal font synchronization with screen-adaptive sizing
 ✅ MCP server functionality and connectivity
-✅ Obsidian Terminal plugin operation and configuration
 ✅ Claude Code framework access and component visibility
 ✅ Cross-component communication and data flow
 ✅ Subagent accessibility and operational status
@@ -109,9 +113,15 @@ Execute quick post-installation validation and comprehensive health checking for
 ✓ Configuration files: All present and valid
 ✓ Permissions: Proper access levels confirmed
 
+## Obsidian Terminal (MANDATORY) ✅
+✓ Plugin Installation: Verified and enabled
+✓ Configuration: Auto-generated and validated
+✓ Font Synchronization: 14px (adapted from 16px for 14" screen)
+✓ Font Family: SF Mono (synced with Obsidian)
+✓ Launcher: Executable and functional
+
 ## Integration Health ✅
 ✓ MCP Servers: 3/3 responding (web-search, claude-api, filesystem)
-✓ Obsidian Terminal: Plugin active, configuration valid
 ✓ Claude Code Access: Framework components accessible
 ✓ Cross-Component: All integrations operational
 
@@ -145,6 +155,18 @@ Execute quick post-installation validation and comprehensive health checking for
 ⚠️ **VALIDATION ISSUES DETECTED**
 
 ## Critical Issues (Require Immediate Attention)
+❌ **BLOCKING: Obsidian Terminal Not Installed**
+   - **Impact**: Framework cannot function without Terminal integration
+   - **Resolution**: Install Terminal from Obsidian Community Plugins
+   - **Command**: Open Settings → Community Plugins → Browse → Search "Terminal"
+   - **Auto-Fix**: Run `/validate-installation --repair` after plugin installation
+
+❌ **Terminal Font Configuration**: Not optimized for screen size
+   - **Impact**: Font too large on 14" screen (16px instead of 14px)
+   - **Resolution**: Run font synchronization
+   - **Command**: `bash .claude/scripts/font-sync-manager.sh`
+   - **Auto-Fix**: Included in repair mode
+
 ❌ **MCP Server Connectivity**: claude-api server not responding
    - **Impact**: Excel/PowerPoint generation unavailable
    - **Resolution**: Check API key configuration in .mcp.json
