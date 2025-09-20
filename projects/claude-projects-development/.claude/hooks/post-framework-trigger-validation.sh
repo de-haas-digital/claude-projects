@@ -1,1 +1,0 @@
-universal-trigger-validation.sh

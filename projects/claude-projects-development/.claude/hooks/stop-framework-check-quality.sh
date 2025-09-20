@@ -1,1 +1,0 @@
-/Users/stephan/GitHub/claude-projects/.claude/hooks/stop-framework-check-quality.sh
