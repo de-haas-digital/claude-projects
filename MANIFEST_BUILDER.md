@@ -1,0 +1,76 @@
+# BUILDER Repository Distribution Manifest
+
+**Repository**: `claude-projects/builder` (PRIVATE)
+**Purpose**: Meta-development and framework building tools
+**Last Updated**: 2025-09-20
+
+## What Goes in BUILDER Repository
+
+This repository contains tools for building and maintaining the Claude Projects Framework.
+
+## Repository Contents
+
+```
+builder/
+├── FRAMEWORK-AGENT-DISTRIBUTION.md    # Internal distribution strategy doc
+├── README.md                          # Repository documentation
+└── .claude/
+    ├── agents/                        # Builder specialist agents
+    │   ├── claude-projects-builder.md
+    │   ├── claude-projects-deployment-coordinator.md
+    │   ├── claude-projects-documentation-generator.md
+    │   ├── claude-projects-hook-manager.md
+    │   ├── claude-projects-subagent-builder.md
+    │   ├── claude-projects-test-runner.md
+    │   └── claude-projects-validation-specialist.md
+    ├── hooks/                         # Builder automation hooks
+    │   └── builder-auto-distribute.sh
+    ├── scripts/                       # Builder utility scripts
+    │   ├── builder-collect-secrets.sh
+    │   ├── builder-distribute-agents.sh
+    │   ├── builder-distribution-engine.sh
+    │   ├── builder-distribution-registry.sh
+    │   ├── builder-init-domain-style.sh
+    │   └── builder-manifest-processor.sh
+    └── output-styles/                 # Builder workflow definitions
+        └── claude-projects-builder.md
+```
+
+## Distribution Rules
+
+### What BELONGS in BUILDER:
+- All `claude-projects-*.md` agents
+- All `builder-*.sh` scripts
+- All `builder-*.sh` hooks
+- `claude-projects-builder.md` output-style
+- Internal framework documentation (FRAMEWORK-AGENT-DISTRIBUTION.md)
+
+### What NEVER goes in BUILDER:
+- Framework infrastructure (.obsidian, .message-bus, etc.)
+- Project implementations (/projects/)
+- Framework hooks or scripts
+- Public documentation
+- User-facing installation tools
+
+## Naming Conventions
+
+| Type | Pattern | Example |
+|------|---------|---------|
+| Scripts | `builder-*.sh` | `builder-distribute-agents.sh` |
+| Hooks | `builder-*.sh` | `builder-auto-distribute.sh` |
+| Agents | `claude-projects-*.md` | `claude-projects-validation-specialist.md` |
+| Output Styles | `claude-projects-*.md` | `claude-projects-builder.md` |
+
+## Sync Command
+
+```bash
+# From local development to BUILDER repo
+git push builder main
+```
+
+## Security Notes
+
+- **PRIVATE REPOSITORY** - Never make public
+- Contains proprietary framework building methodology
+- Internal development tools only
+- No client data or implementations
