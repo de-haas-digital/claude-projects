@@ -28,7 +28,7 @@
       "fontFamily": "Courier New,JetBrains Mono,SF Mono,Monaco,Menlo,Consolas,monospace",
       "fontSize": 10,
       "lineHeight": 1.4,
-      "type": "shell"
+      "type": "invalid"
     }
   }
 }
