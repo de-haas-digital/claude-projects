@@ -27,8 +27,12 @@ projects/
     ├── app-prototyping/                   # Application prototyping domain
     │   ├── .claude/                      # Domain-specific claude assets
     │   └── [prototype projects]          # Client prototypes
-    ├── installation-system/               # Installation automation domain
+    ├── installation-system/               # Installation automation domain (Sprints 33-36)
     │   ├── .claude/                      # Domain-specific claude assets
+    │   │   ├── agents/                   # Installation-specific agents
+    │   │   ├── commands/                 # /install, /install-headless commands
+    │   │   └── output-styles/            # Installation workflow styles
+    │   ├── CLAUDE.md                     # Proactive installation guidance
     │   └── [installation configs]        # Installation configurations
     └── communication/                     # Documentation/communication domain
         ├── .claude/                      # Domain-specific claude assets
