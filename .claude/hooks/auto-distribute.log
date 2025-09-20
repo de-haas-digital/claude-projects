@@ -1,0 +1,98 @@
+2025-09-17 16:43:13 [universal-auto-distribute] Hook triggered - checking for framework modifications
+2025-09-17 16:43:13 [universal-auto-distribute] Framework asset detected: /Users/stephan/GitHub/claude-projects/projects/deep-research/.claude/output-styles/deep-research.md
+2025-09-17 16:43:13 [universal-auto-distribute] Debounce window passed, proceeding with distribution
+2025-09-17 16:43:13 [universal-auto-distribute] Starting distribution for 3 assets
+[0;34m═══════════════════════════════════════════════════════════════════[0m
+[38;5;208m🚀 Framework Agent Distribution[0m
+[0;34m═══════════════════════════════════════════════════════════════════[0m
+
+[1;33m📋 Scanning for framework-level agents...[0m
+   Found: framework-excel-consultant.md
+   Found: framework-slide-consultant.md
+
+[0;34m📦 Found 2 framework agent(s) to distribute[0m
+
+[1;33m🔍 Finding domains to distribute to...[0m
+Found 4 domain(s)
+
+[1;33m📁 Processing domain: claude-projects-development[0m
+   [0;32m✓[0m Copied: framework-excel-consultant.md
+   [0;32m✓[0m Copied: framework-slide-consultant.md
+   [0;32m✅ Distributed 2 framework agent(s)[0m
+
+[1;33m📁 Processing domain: deep-research[0m
+   [0;32m✓[0m Copied: framework-excel-consultant.md
+   [0;32m✓[0m Copied: framework-slide-consultant.md
+   [0;32m✅ Distributed 2 framework agent(s)[0m
+
+[1;33m📁 Processing domain: lean-canvas[0m
+   [0;32m✓[0m Copied: framework-excel-consultant.md
+   [0;32m✓[0m Copied: framework-slide-consultant.md
+   [0;32m✅ Distributed 2 framework agent(s)[0m
+
+[1;33m📁 Processing domain: templates[0m
+   [0;32m✓[0m Copied: framework-excel-consultant.md
+   [0;32m✓[0m Copied: framework-slide-consultant.md
+   [0;32m✅ Distributed 2 framework agent(s)[0m
+
+[0;34m═══════════════════════════════════════════════════════════════════[0m
+[0;32m✅ Distribution Complete![0m
+[0;34m═══════════════════════════════════════════════════════════════════[0m
+
+Framework agents distributed to 4 domain(s):
+  • framework-excel-consultant.md
+  • framework-slide-consultant.md
+
+[1;33m🔍 Verifying distribution...[0m
+  [0;32m✓[0m claude-projects-development:        2 framework agent(s)
+  [0;32m✓[0m deep-research:        2 framework agent(s)
+  [0;32m✓[0m lean-canvas:        2 framework agent(s)
+  [0;32m✓[0m templates:        2 framework agent(s)
+
+[0;34m💡 Tip: Framework agents are now available in all domains[0m
+   They can be invoked using the Task tool with subagent_type[0m
+2025-09-17 16:43:13 [universal-auto-distribute] Framework agents distributed successfully
+🚀 Distributing public components from development source to root hub
+Source: /Users/stephan/GitHub/claude-projects/projects/claude-projects-development/.claude
+Hub: /Users/stephan/GitHub/claude-projects/.claude
+
+📦 Distributing components...
+   Cleaning hub directories...
+   📄 Copying public agents...
+   🔗 Copying public hooks...
+      ✓ post-framework-design-approval-gate.sh
+      ✓ post-framework-sprint-closedown.sh
+      ✓ post-framework-sync-docs.sh
+      ✓ post-framework-trigger-docs.sh
+      ✓ post-framework-trigger-validation.sh
+      ✓ pre-framework-approval-enforcement.sh
+      ✓ pre-framework-check-boundary.sh
+      ✓ pre-framework-enforce-initialization.sh
+      ✓ pre-framework-enforce-sprint-structure.sh
+      ✓ pre-framework-validate-sprint-naming.sh
+      ✓ pre-framework-validate-structure.sh
+      ✓ prompt-framework-trigger-switch.sh
+      ✓ stop-framework-check-quality.sh
+   🎨 Copying public output-styles...
+      ✓ documentation-writer.md
+   📋 Copying public commands...
+
+🔍 Verifying distribution...
+   Hub contains:
+   - 5 agents
+   - 13 hooks
+   - 1 output-styles
+   - 1 commands
+   ✅ No private components in hub (correct)
+
+✅ Distribution complete!
+
+📝 Next steps:
+1. Run create-domain-symlinks.sh to link domains to hub
+2. Test Claude Code from each domain
+3. Verify components are accessible
+2025-09-17 16:43:13 [universal-auto-distribute] Hub distribution completed successfully
+2025-09-17 16:43:13 [universal-auto-distribute] All distributions completed successfully
+2025-09-17 16:43:13 [universal-auto-distribute] Auto-distribution completed successfully
+[2025-09-17 17:04:54] [UNIVERSAL-AUTO-DISTRIBUTE] Universal auto-distribute triggered for: 
+[2025-09-17 17:04:54] [UNIVERSAL-AUTO-DISTRIBUTE] No FILE_PATH provided, skipping distribution

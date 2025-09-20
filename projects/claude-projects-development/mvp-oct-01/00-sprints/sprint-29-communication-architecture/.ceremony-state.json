@@ -1,0 +1,18 @@
+{
+  "sprint": "sprint-29-communication-architecture",
+  "phase": 5,
+  "status": "closed",
+  "closed": "2025-01-18T14:00:00Z",
+  "started": "2025-01-18T12:00:00Z",
+  "phases": {
+    "0": {"name": "research", "status": "completed"},
+    "1": {"name": "think", "status": "completed"},
+    "2": {"name": "design", "status": "completed"},
+    "3": {"name": "plan", "status": "completed"},
+    "4": {"name": "build", "status": "completed"},
+    "5": {"name": "validate", "status": "completed"}
+  },
+  "approval_gates": {
+    "design": {"required": true, "status": "approved"}
+  }
+}

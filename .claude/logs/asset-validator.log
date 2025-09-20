@@ -1,0 +1,57 @@
+[2025-09-17 16:53:57] Starting validation for: good-script.sh
+[2025-09-17 16:53:57] Size check passed: good-script.sh (       4 lines)
+[2025-09-17 16:53:57] Naming convention check passed: good-script.sh
+[2025-09-17 16:53:57] Shell syntax check passed: good-script.sh
+[2025-09-17 16:53:57] Content security check passed: good-script.sh
+[2025-09-17 16:53:57] ✅ Validation PASSED: good-script.sh
+[2025-09-17 16:54:06] Starting validation for: bad-script.sh
+[2025-09-17 16:54:06] Size check passed: bad-script.sh (       6 lines)
+[2025-09-17 16:54:06] Naming convention check passed: bad-script.sh
+[2025-09-17 16:54:06] ERROR: Bash syntax error in bad-script.sh
+[2025-09-17 16:54:06] Content security check passed: bad-script.sh
+[2025-09-17 16:54:06] ❌ Validation FAILED: bad-script.sh
+[2025-09-17 16:54:08] Starting validation for: good-agent.md
+[2025-09-17 16:54:08] Size check passed: good-agent.md (       9 lines)
+[2025-09-17 16:54:08] Naming convention check passed: good-agent.md
+[2025-09-17 16:54:08] Agent metadata check passed: good-agent.md
+[2025-09-17 16:54:09] Content security check passed: good-agent.md
+[2025-09-17 16:54:09] ✅ Validation PASSED: good-agent.md
+[2025-09-17 16:54:12] Starting validation for: BadCaseFile.md
+[2025-09-17 16:54:12] Size check passed: BadCaseFile.md (       2 lines)
+[2025-09-17 16:54:12] WARNING: Filename not in kebab-case: BadCaseFile.md
+[2025-09-17 16:54:12] Content security check passed: BadCaseFile.md
+[2025-09-17 16:54:12] ⚠️  Validation PASSED with warnings: BadCaseFile.md
+[2025-09-17 16:54:16] Starting validation for: security-issue.md
+[2025-09-17 16:54:16] Size check passed: security-issue.md (       4 lines)
+[2025-09-17 16:54:16] Naming convention check passed: security-issue.md
+[2025-09-17 16:54:16] WARNING: Potential security issue found in security-issue.md: pattern 'password'
+[2025-09-17 16:54:16] ⚠️  Validation PASSED with warnings: security-issue.md
+[2025-09-17 16:54:19] Starting validation for: large-file.md
+[2025-09-17 16:54:19] WARNING: File exceeds 500 lines (     600): large-file.md
+[2025-09-17 16:54:19] Naming convention check passed: large-file.md
+[2025-09-17 16:54:19] Content security check passed: large-file.md
+[2025-09-17 16:54:19] ⚠️  Validation PASSED with warnings: large-file.md
+[2025-09-17 16:54:43] Starting batch validation of 4 assets
+[2025-09-17 16:54:43] Starting validation for: good-script.sh
+[2025-09-17 16:54:43] Size check passed: good-script.sh (       4 lines)
+[2025-09-17 16:54:43] Naming convention check passed: good-script.sh
+[2025-09-17 16:54:43] Shell syntax check passed: good-script.sh
+[2025-09-17 16:54:43] Content security check passed: good-script.sh
+[2025-09-17 16:54:43] ✅ Validation PASSED: good-script.sh
+[2025-09-17 16:54:43] Starting validation for: good-agent.md
+[2025-09-17 16:54:43] Size check passed: good-agent.md (       9 lines)
+[2025-09-17 16:54:43] Naming convention check passed: good-agent.md
+[2025-09-17 16:54:43] Agent metadata check passed: good-agent.md
+[2025-09-17 16:54:43] Content security check passed: good-agent.md
+[2025-09-17 16:54:43] ✅ Validation PASSED: good-agent.md
+[2025-09-17 16:54:43] Starting validation for: BadCaseFile.md
+[2025-09-17 16:54:43] Size check passed: BadCaseFile.md (       2 lines)
+[2025-09-17 16:54:43] WARNING: Filename not in kebab-case: BadCaseFile.md
+[2025-09-17 16:54:43] Content security check passed: BadCaseFile.md
+[2025-09-17 16:54:43] ⚠️  Validation PASSED with warnings: BadCaseFile.md
+[2025-09-17 16:54:43] Starting validation for: security-issue.md
+[2025-09-17 16:54:43] Size check passed: security-issue.md (       4 lines)
+[2025-09-17 16:54:43] Naming convention check passed: security-issue.md
+[2025-09-17 16:54:43] WARNING: Potential security issue found in security-issue.md: pattern 'password'
+[2025-09-17 16:54:43] ⚠️  Validation PASSED with warnings: security-issue.md
+[2025-09-17 16:54:43] Batch validation complete: 2 passed, 0 warned, 2 failed

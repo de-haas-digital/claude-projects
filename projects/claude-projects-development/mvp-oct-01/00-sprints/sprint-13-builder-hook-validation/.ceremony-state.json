@@ -1,0 +1,30 @@
+{
+  "sprint": "sprint-13-builder-hook-validation",
+  "phase": "completed",
+  "state": "closed",
+  "started": "2025-09-16T10:15:00Z",
+  "completed": "2025-09-16T10:25:00Z",
+  "phases": {
+    "research": {
+      "status": "completed",
+      "started": "2025-09-16T10:15:00Z",
+      "completed": "2025-09-16T10:18:00Z"
+    },
+    "analysis": {
+      "status": "completed",
+      "started": "2025-09-16T10:18:00Z",
+      "completed": "2025-09-16T10:22:00Z"
+    },
+    "validation": {
+      "status": "completed",
+      "started": "2025-09-16T10:22:00Z",
+      "completed": "2025-09-16T10:25:00Z"
+    }
+  },
+  "outcomes": {
+    "hooks_validated": 16,
+    "hooks_missing": 4,
+    "hooks_removed_from_config": 4,
+    "configuration_fixed": true
+  }
+}

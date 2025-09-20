@@ -1,0 +1,48 @@
+# INSTRUCTIONS FOR CLAUDE CODE - BUILDER REPOSITORY
+
+When a user asks to install builder tools from the builder repository, follow these steps:
+
+## IMPORTANT: This repository does NOT have a README.md file to avoid conflicts
+
+1. DETECTION PHASE:
+   - Verify base framework is installed at ~/GitHub/claude-projects
+   - Check for .claude/ directory existence
+   - Confirm git is configured
+   - Look for BUILDER.md (not README.md)
+
+2. INSTALLATION PHASE:
+   - Read BUILDER.md for user-visible documentation
+   - Copy all contents of .claude/ from this repo
+   - Merge with existing .claude/ (don't overwrite framework components)
+   - Copy BUILDER.md to ~/GitHub/claude-projects/ root
+   - DO NOT create or copy any README.md file
+
+3. GIT CONFIGURATION:
+   - Add remote if not exists: git remote add builder https://github.com/claude-projects/builder
+   - Set up tracking for builder-specific files
+   - Configure .gitignore for builder artifacts
+
+4. COMPONENT MERGE:
+   Builder components extend the framework:
+   - .claude/agents/ - Add builder-specific agents
+   - .claude/output-styles/ - Add claude-projects-builder style
+   - .claude/hooks/ - Add development hooks
+   - .claude/commands/ - Add builder commands
+
+5. VERIFICATION:
+   - Verify BUILDER.md exists in root
+   - Check builder components are accessible
+   - Confirm no README.md was created
+   - Test builder agent availability
+
+6. POST-INSTALLATION:
+   - Tell user builder tools are installed
+   - Reference BUILDER.md for documentation
+   - Mention builder tools extend (not replace) framework
+   - Suggest navigating to a development project
+
+## CRITICAL NOTES:
+- NEVER create README.md in the builder repository
+- ALWAYS use BUILDER.md for documentation
+- This prevents merge conflicts in unified environment
+- Builder is a PRIVATE repository (authentication required)

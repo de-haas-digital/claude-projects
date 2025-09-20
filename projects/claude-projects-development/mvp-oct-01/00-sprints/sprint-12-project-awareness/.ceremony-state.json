@@ -1,0 +1,69 @@
+{
+  "sprint_number": 12,
+  "sprint_name": "project-awareness",
+  "status": "completed",
+  "phase": "closed",
+  "start_date": "2025-01-16",
+  "end_date": "2025-01-16",
+  "ceremonies": {
+    "planning": {
+      "completed": true,
+      "date": "2025-01-16"
+    },
+    "architecture": {
+      "started": true,
+      "completed": true,
+      "date": "2025-01-16"
+    },
+    "design_review": {
+      "completed": true,
+      "date": "2025-01-16"
+    },
+    "operations": {
+      "started": true,
+      "completed": true,
+      "date": "2025-01-16"
+    },
+    "implementation": {
+      "started": true,
+      "completed": true,
+      "date": "2025-01-16"
+    },
+    "validation": {
+      "completed": true,
+      "date": "2025-01-16"
+    },
+    "closeout": {
+      "completed": true,
+      "date": "2025-01-16"
+    }
+  },
+  "approval_gates": {
+    "design": {
+      "status": "approved",
+      "reviewer": "user",
+      "date": "2025-01-16"
+    }
+  },
+  "deliverables": {
+    "architecture": [
+      "01-context-detection-design.md",
+      "02-project-management-patterns.md",
+      "03-user-interaction-flow.md",
+      "04-migration-strategy.md"
+    ],
+    "operations": [
+      "01-implementation-plan.md",
+      "02-testing-strategy.md"
+    ],
+    "artifacts": [
+      "simple-solution.md",
+      "implementation-summary.md"
+    ],
+    "updated_files": [
+      "deep-research.md",
+      "claude-projects-builder.md",
+      "CLAUDE.md"
+    ]
+  }
+}

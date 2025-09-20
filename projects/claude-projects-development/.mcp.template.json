@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "claude-api": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-claude-api"],
+      "env": {
+        "CLAUDE_API_KEY": "${CLAUDE_API_KEY}"
+      }
+    }
+  }
+}

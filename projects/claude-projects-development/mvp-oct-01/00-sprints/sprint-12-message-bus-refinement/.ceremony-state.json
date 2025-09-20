@@ -1,0 +1,58 @@
+{
+  "sprint_id": "sprint-12-message-bus-refinement",
+  "description": "Refine message bus extension based on lean canvas test results",
+  "domain": "claude-projects-development",
+  "type": "enhancement",
+  "start_date": "2025-01-17",
+  "current_phase": 0,
+  "phases": {
+    "0": {
+      "name": "RESEARCH",
+      "status": "pending",
+      "deliverables": []
+    },
+    "1": {
+      "name": "THINK",
+      "status": "pending",
+      "deliverables": []
+    },
+    "2": {
+      "name": "DESIGN",
+      "status": "pending",
+      "approval_required": true,
+      "deliverables": []
+    },
+    "3": {
+      "name": "PLAN",
+      "status": "pending",
+      "deliverables": []
+    },
+    "4": {
+      "name": "BUILD",
+      "status": "pending",
+      "deliverables": []
+    },
+    "5": {
+      "name": "VALIDATE",
+      "status": "pending",
+      "deliverables": []
+    }
+  },
+  "focus_areas": [
+    "message_bus_performance",
+    "request_tracking_reliability",
+    "hook_agent_communication",
+    "lean_canvas_integration"
+  ],
+  "test_sources": [
+    "projects/lean-canvas",
+    ".message-bus/requests",
+    "hook_execution_logs"
+  ],
+  "approval_gates": {
+    "design": {
+      "required": true,
+      "approved": false
+    }
+  }
+}

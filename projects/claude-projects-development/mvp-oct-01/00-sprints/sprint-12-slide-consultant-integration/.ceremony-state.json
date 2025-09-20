@@ -1,0 +1,35 @@
+{
+  "sprint": "sprint-12-slide-consultant-integration",
+  "description": "Integrate framework-slide-consultant into research workflow with template detection",
+  "status": "active",
+  "phase": "design_complete",
+  "started": "2025-01-17T10:00:00Z",
+  "ceremonies": {
+    "init": {
+      "completed": true,
+      "timestamp": "2025-01-17T10:00:00Z"
+    },
+    "design_approval": {
+      "completed": false,
+      "ready": true,
+      "designs": [
+        "01-architecture/01-template-detection-design.md",
+        "01-architecture/02-workflow-mapping.md",
+        "01-architecture/03-hooks-design.md",
+        "01-architecture/04-consolidation-strategy.md"
+      ]
+    },
+    "validation": {
+      "completed": false
+    },
+    "closedown": {
+      "completed": false
+    }
+  },
+  "deliverables": [
+    "Template detection mechanism",
+    "Research-to-presentation workflow",
+    "Integration hooks and commands",
+    "Quality validation framework"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sprint": "sprint-25-deployment-coordination",
+  "status": "initialized",
+  "phase": "planning",
+  "created": "2025-01-18T00:00:00Z",
+  "ceremonies": {
+    "init": "2025-01-18T00:00:00Z",
+    "planning": "in_progress",
+    "design_review": "pending",
+    "implementation": "pending",
+    "validation": "pending",
+    "closure": "pending"
+  }
+}

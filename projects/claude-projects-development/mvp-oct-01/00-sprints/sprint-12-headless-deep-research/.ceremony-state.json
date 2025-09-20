@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "sprint": {
+    "number": 12,
+    "name": "headless-deep-research",
+    "status": "active",
+    "start_date": "2025-01-16"
+  },
+  "phases": {
+    "research": "pending",
+    "think": "pending",
+    "design": "pending",
+    "plan": "pending",
+    "build": "pending",
+    "validate": "pending"
+  },
+  "checkpoints": {
+    "design_approval": null,
+    "validation_complete": null
+  }
+}

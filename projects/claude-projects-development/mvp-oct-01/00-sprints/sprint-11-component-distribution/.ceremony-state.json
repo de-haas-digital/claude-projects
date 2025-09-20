@@ -1,0 +1,11 @@
+{
+  "sprint": "sprint-11-component-distribution",
+  "phase": "research",
+  "status": "active",
+  "started": "2025-01-16T08:45:00Z",
+  "gates": {
+    "design_approval": "pending",
+    "validation": "pending",
+    "closedown": "pending"
+  }
+}

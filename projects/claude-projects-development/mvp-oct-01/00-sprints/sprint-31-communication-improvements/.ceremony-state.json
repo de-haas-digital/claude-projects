@@ -1,0 +1,19 @@
+{
+  "sprint": "sprint-31-communication-improvements",
+  "domain": "communication",
+  "phase": "completed",
+  "status": "closed",
+  "created": "2025-09-18T00:00:00Z",
+  "lastUpdated": "2025-09-18T19:40:00Z",
+  "gates": {
+    "design": "approved",
+    "validation": "passed"
+  },
+  "components": {
+    "hooks": ["pre-communication-segment-check", "pre-framework-communication-template-selector", "post-framework-communication-quality-gate", "post-communication-message-bus-relay"],
+    "commands": ["generate-messaging", "message-test", "optimize-content", "segment-analyzer"],
+    "agents": ["communication-editorial-validator", "communication-message-optimizer", "communication-readme-architect", "communication-research-integrator", "communication-segment-analyzer"],
+    "outputStyles": ["communication"]
+  },
+  "completionReport": "00-pm/completion-report.md"
+}

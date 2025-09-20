@@ -1,0 +1,22 @@
+{
+  "sprint_id": "sprint-27-implement-readme-solution",
+  "state": "closed",
+  "phase": "complete",
+  "created_at": "2025-01-18T12:00:00Z",
+  "updated_at": "2025-01-18T12:30:00Z",
+  "completed_at": "2025-01-18T12:30:00Z",
+  "goals": [
+    "Implement the documented solution from Sprint 26",
+    "Update builder repository template",
+    "Update projects repository template",
+    "Ensure conflict-free merging"
+  ],
+  "deliverables": [
+    "Updated builder-repo template with BUILDER.md",
+    "Updated projects-repo template with PROJECTS.md",
+    "Updated framework-repo template README.md",
+    "Hidden instruction files for Claude Code",
+    "Tested and verified conflict-free merging",
+    "Closed GitHub Issue #2"
+  ]
+}

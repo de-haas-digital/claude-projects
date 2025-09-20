@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "description": "Domain-specific Claude configuration",
+  "domain": "claude-projects-development",
+  "hooks": {
+    "post": {"framework-design-approval-gate": "hooks/post-framework-design-approval-gate.sh"},
+    "post": {"framework-sprint-closedown": "hooks/post-framework-sprint-closedown.sh"},
+    "post": {"framework-sync-docs": "hooks/post-framework-sync-docs.sh"},
+    "post": {"framework-trigger-docs": "hooks/post-framework-trigger-docs.sh"},
+    "post": {"framework-trigger-validation": "hooks/post-framework-trigger-validation.sh"},
+    "pre": {"framework-approval-enforcement": "hooks/pre-framework-approval-enforcement.sh"},
+    "pre": {"framework-check-boundary": "hooks/pre-framework-check-boundary.sh"},
+    "pre": {"framework-enforce-initialization": "hooks/pre-framework-enforce-initialization.sh"},
+    "pre": {"framework-enforce-sprint-structure": "hooks/pre-framework-enforce-sprint-structure.sh"},
+    "pre": {"framework-validate-sprint-naming": "hooks/pre-framework-validate-sprint-naming.sh"},
+    "pre": {"framework-validate-structure": "hooks/pre-framework-validate-structure.sh"},
+    "prompt": {"framework-trigger-switch": "hooks/prompt-framework-trigger-switch.sh"},
+    "stop": {"framework-check-quality": "hooks/stop-framework-check-quality.sh"}
+  },
+  "commands": {
+    "searchPaths": ["commands"]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "phase": "initialization",
+  "status": "in_progress",
+  "created": "2025-09-17",
+  "sprint": 20,
+  "title": "project-selection-behavior-fix",
+  "workflow": {
+    "current_phase": "setup",
+    "phases_completed": [],
+    "approval_gates": {
+      "design_approval": "pending",
+      "final_validation": "pending"
+    }
+  },
+  "deliverables": {
+    "required": [
+      "Analysis of current project selection behavior",
+      "Improved user prompt mechanism design",
+      "Updated output-style implementations",
+      "Behavioral validation tests"
+    ],
+    "completed": []
+  }
+}

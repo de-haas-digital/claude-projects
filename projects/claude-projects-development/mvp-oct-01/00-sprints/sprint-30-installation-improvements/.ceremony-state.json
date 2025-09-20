@@ -1,0 +1,19 @@
+{
+  "sprint": "sprint-30-installation-improvements",
+  "phase": "completed",
+  "status": "closed",
+  "created": "2025-01-18",
+  "checkpoints": {
+    "init": true,
+    "design_approval": true,
+    "validation": true,
+    "close": true
+  },
+  "artifacts": {
+    "readme": true,
+    "ceremony_state": true,
+    "architecture": true,
+    "operations": true,
+    "artifacts": true
+  }
+}

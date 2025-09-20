@@ -1,0 +1,30 @@
+{
+  "sprint_id": "sprint-01-deep-research-universal-structure",
+  "created": "2025-01-15T00:00:00Z",
+  "status": "active",
+  "phase": "initialization",
+  "ceremonies": {
+    "init": {
+      "completed": true,
+      "timestamp": "2025-01-15T00:00:00Z"
+    },
+    "design_approval": {
+      "completed": false,
+      "timestamp": null
+    },
+    "validation": {
+      "completed": false,
+      "timestamp": null
+    },
+    "closedown": {
+      "completed": false,
+      "timestamp": null
+    }
+  },
+  "workflow": "5-phase",
+  "domain": "deep-research",
+  "deliverables": [],
+  "approval_pending": true,
+  "design_docs_count": 3,
+  "triggered_at": "2025-09-15T13:36:47+02:00"
+}

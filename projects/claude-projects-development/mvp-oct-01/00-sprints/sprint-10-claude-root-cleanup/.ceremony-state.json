@@ -1,0 +1,25 @@
+{
+  "sprint": 10,
+  "name": "claude-root-cleanup",
+  "phase": "analysis",
+  "status": "active",
+  "created": "2025-09-16",
+  "goals": [
+    "Clean up root .claude directory after Sprint 08 changes",
+    "Remove obsolete components",
+    "Organize files by domain",
+    "Update distribution manifests"
+  ],
+  "phases": {
+    "analysis": {
+      "status": "in-progress",
+      "started": "2025-09-16"
+    },
+    "cleanup": {
+      "status": "pending"
+    },
+    "validation": {
+      "status": "pending"
+    }
+  }
+}

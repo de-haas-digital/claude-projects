@@ -1,0 +1,50 @@
+# INSTRUCTIONS FOR CLAUDE CODE - PROJECTS REPOSITORY
+
+When a user asks to install example projects from the projects repository, follow these steps:
+
+## IMPORTANT: This repository does NOT have a README.md file to avoid conflicts
+
+1. DETECTION PHASE:
+   - Verify base framework is installed at ~/GitHub/claude-projects
+   - Check for projects/ directory existence
+   - Confirm git is configured
+   - Look for PROJECTS.md (not README.md)
+
+2. INSTALLATION PHASE:
+   - Read PROJECTS.md for user-visible documentation
+   - Copy all example project directories from this repo
+   - Place in ~/GitHub/claude-projects/projects/
+   - Preserve any existing user projects (don't overwrite)
+   - Copy PROJECTS.md to ~/GitHub/claude-projects/ root
+   - DO NOT create or copy any README.md file
+
+3. GIT CONFIGURATION:
+   - Add remote if not exists: git remote add projects https://github.com/claude-projects/projects
+   - Set up tracking for example projects
+   - Configure .gitignore to protect user projects
+
+4. PROJECT STRUCTURE:
+   Example projects to copy:
+   - deep-research/* - Research workflow examples
+   - app-prototyping/* - Application development examples
+   - lean-canvas/* - Business model examples
+   - strategic-planning/* - Strategy examples
+
+5. VERIFICATION:
+   - Verify PROJECTS.md exists in root
+   - Check example projects are accessible
+   - Confirm no README.md was created
+   - Validate project structures
+
+6. POST-INSTALLATION:
+   - Tell user example projects are installed
+   - Reference PROJECTS.md for documentation
+   - List available example projects
+   - Suggest exploring a specific example
+
+## CRITICAL NOTES:
+- NEVER create README.md in the projects repository
+- ALWAYS use PROJECTS.md for documentation
+- This prevents merge conflicts in unified environment
+- Example projects are templates (users should copy, not modify)
+- Respect existing user projects during installation

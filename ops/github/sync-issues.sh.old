@@ -1,0 +1,294 @@
+#!/bin/bash
+
+# sync-issues.sh - Sync GitHub issues with local backlog
+# Part of the simplified GitHub integration system
+
+set -euo pipefail
+
+# Configuration
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+SYNC_CONFIG="${PROJECT_ROOT}/.github/sync-config.json"
+BACKLOG_DIR="${PROJECT_ROOT}/projects/cpd/backlogs"
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Logging function
+log() {
+    echo -e "${BLUE}[$(date +'%Y-%m-%d %H:%M:%S')]${NC} $1"
+}
+
+error() {
+    echo -e "${RED}[ERROR]${NC} $1" >&2
+}
+
+success() {
+    echo -e "${GREEN}[SUCCESS]${NC} $1"
+}
+
+warn() {
+    echo -e "${YELLOW}[WARNING]${NC} $1"
+}
+
+# Help function
+show_help() {
+    cat << EOF
+sync-issues.sh - Sync GitHub issues with local backlog
+
+USAGE:
+    sync-issues.sh [OPTIONS]
+
+OPTIONS:
+    -r, --repo REPO         GitHub repository (owner/repo format)
+    -b, --backlog DIR       Local backlog directory (default: projects/cpd/backlogs)
+    -l, --labels LABELS     Comma-separated list of labels to sync
+    -s, --state STATE       Issue state: open, closed, all (default: open)
+    -d, --dry-run          Show what would be synced without making changes
+    -f, --format FORMAT     Output format: json, markdown, csv (default: markdown)
+    -h, --help             Show this help message
+
+EXAMPLES:
+    # Sync all open issues from current repository
+    sync-issues.sh
+
+    # Sync specific labels from a repository
+    sync-issues.sh -r owner/repo -l "bug,feature" -s open
+
+    # Dry run to see what would be synced
+    sync-issues.sh -d
+
+CONFIGURATION:
+    Create .github/sync-config.json to set default sync preferences:
+    {
+        "default_repo": "owner/repo",
+        "default_labels": ["bug", "feature", "enhancement"],
+        "backlog_format": "markdown",
+        "sync_closed": false
+    }
+EOF
+}
+
+# Parse command line arguments
+REPO=""
+BACKLOG_DIR="${PROJECT_ROOT}/projects/cpd/backlogs"
+LABELS=""
+STATE="open"
+DRY_RUN=false
+FORMAT="markdown"
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -r|--repo)
+            REPO="$2"
+            shift 2
+            ;;
+        -b|--backlog)
+            BACKLOG_DIR="$2"
+            shift 2
+            ;;
+        -l|--labels)
+            LABELS="$2"
+            shift 2
+            ;;
+        -s|--state)
+            STATE="$2"
+            shift 2
+            ;;
+        -d|--dry-run)
+            DRY_RUN=true
+            shift
+            ;;
+        -f|--format)
+            FORMAT="$2"
+            shift 2
+            ;;
+        -h|--help)
+            show_help
+            exit 0
+            ;;
+        *)
+            error "Unknown option: $1"
+            show_help
+            exit 1
+            ;;
+    esac
+done
+
+# Load configuration if it exists
+load_config() {
+    if [[ -f "$SYNC_CONFIG" ]]; then
+        log "Loading sync configuration from $SYNC_CONFIG"
+        
+        # Extract configuration values using basic JSON parsing
+        if command -v jq >/dev/null 2>&1; then
+            local default_repo=$(jq -r '.default_repo // ""' "$SYNC_CONFIG")
+            local default_labels=$(jq -r '.default_labels // [] | join(",")' "$SYNC_CONFIG")
+            local backlog_format=$(jq -r '.backlog_format // "markdown"' "$SYNC_CONFIG")
+            
+            # Use config defaults if not specified on command line
+            [[ -z "$REPO" && -n "$default_repo" ]] && REPO="$default_repo"
+            [[ -z "$LABELS" && -n "$default_labels" ]] && LABELS="$default_labels"
+            [[ "$FORMAT" == "markdown" && -n "$backlog_format" ]] && FORMAT="$backlog_format"
+        else
+            warn "jq not found - unable to parse sync configuration"
+        fi
+    fi
+}
+
+# Auto-detect repository from git remote
+detect_repo() {
+    if [[ -z "$REPO" ]]; then
+        log "Auto-detecting repository from git remote..."
+        
+        if cd "$PROJECT_ROOT" 2>/dev/null && git remote -v >/dev/null 2>&1; then
+            local origin_url=$(git remote get-url origin 2>/dev/null || echo "")
+            if [[ "$origin_url" =~ github\.com[:/]([^/]+/[^/]+)(\.git)?$ ]]; then
+                REPO="${BASH_REMATCH[1]}"
+                log "Detected repository: $REPO"
+            else
+                warn "Could not parse GitHub repository from remote URL: $origin_url"
+            fi
+        else
+            warn "Not in a git repository or no remote configured"
+        fi
+    fi
+}
+
+# Validate repository format
+validate_repo() {
+    if [[ -z "$REPO" ]]; then
+        error "No repository specified. Use -r owner/repo or configure default_repo in .github/sync-config.json"
+        exit 1
+    fi
+    
+    if [[ ! "$REPO" =~ ^[^/]+/[^/]+$ ]]; then
+        error "Invalid repository format: $REPO (expected: owner/repo)"
+        exit 1
+    fi
+}
+
+# Create backlog directory structure
+setup_backlog_dir() {
+    if [[ ! -d "$BACKLOG_DIR" ]]; then
+        log "Creating backlog directory: $BACKLOG_DIR"
+        mkdir -p "$BACKLOG_DIR"
+    fi
+    
+    # Create subdirectories for organization
+    mkdir -p "$BACKLOG_DIR/issues"
+    mkdir -p "$BACKLOG_DIR/metrics"
+    mkdir -p "$BACKLOG_DIR/sync-logs"
+}
+
+# Generate issue filename
+generate_issue_filename() {
+    local issue_number="$1"
+    local issue_title="$2"
+    local sanitized_title=$(echo "$issue_title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-\|-$//g')
+    echo "issue-${issue_number}-${sanitized_title}.md"
+}
+
+# Format issue as markdown
+format_issue_markdown() {
+    local issue_data="$1"
+    
+    # Basic JSON parsing without jq (fallback)
+    local number=$(echo "$issue_data" | grep -o '"number":[0-9]*' | cut -d: -f2)
+    local title=$(echo "$issue_data" | grep -o '"title":"[^"]*"' | cut -d: -f2- | sed 's/^"//;s/"$//')
+    local body=$(echo "$issue_data" | grep -o '"body":"[^"]*"' | cut -d: -f2- | sed 's/^"//;s/"$//')
+    local state=$(echo "$issue_data" | grep -o '"state":"[^"]*"' | cut -d: -f2- | sed 's/^"//;s/"$//')
+    local created_at=$(echo "$issue_data" | grep -o '"created_at":"[^"]*"' | cut -d: -f2- | sed 's/^"//;s/"$//')
+    local updated_at=$(echo "$issue_data" | grep -o '"updated_at":"[^"]*"' | cut -d: -f2- | sed 's/^"//;s/"$//')
+    
+    cat << EOF
+# Issue #${number}: ${title}
+
+**Status**: ${state}  
+**Created**: ${created_at}  
+**Updated**: ${updated_at}  
+**Repository**: ${REPO}
+
+## Description
+
+${body}
+
+## GitHub Links
+
+- [View on GitHub](https://github.com/${REPO}/issues/${number})
+- [Edit Issue](https://github.com/${REPO}/issues/${number}/edit)
+
+---
+*Synced from GitHub on $(date +'%Y-%m-%d %H:%M:%S')*
+EOF
+}
+
+# Sync issues using Claude Code's MCP GitHub integration
+sync_issues() {
+    log "Starting GitHub issues sync for repository: $REPO"
+    log "State filter: $STATE"
+    [[ -n "$LABELS" ]] && log "Label filter: $LABELS"
+    
+    # Create sync log entry
+    local sync_log="$BACKLOG_DIR/sync-logs/sync-$(date +'%Y%m%d-%H%M%S').log"
+    echo "Sync started at $(date)" > "$sync_log"
+    echo "Repository: $REPO" >> "$sync_log"
+    echo "State: $STATE" >> "$sync_log"
+    echo "Labels: $LABELS" >> "$sync_log"
+    echo "Format: $FORMAT" >> "$sync_log"
+    echo "Dry run: $DRY_RUN" >> "$sync_log"
+    echo "---" >> "$sync_log"
+    
+    # Note: This script provides the framework for sync operations
+    # The actual GitHub API calls would be made by the github-ops agent
+    # using MCP GitHub tools when this script is called by the agent
+    
+    log "Sync framework ready. This script should be called by the github-ops agent."
+    log "The agent will use MCP GitHub tools to fetch issues and call this script for processing."
+    
+    # For demonstration, show what the sync would do
+    if [[ "$DRY_RUN" == "true" ]]; then
+        log "DRY RUN MODE - No changes will be made"
+        log "Would sync issues from $REPO to $BACKLOG_DIR/issues/"
+        log "Would create ${FORMAT} files for each issue"
+        log "Would update sync log: $sync_log"
+    else
+        log "Ready to process GitHub issues data provided by github-ops agent"
+        log "Output directory: $BACKLOG_DIR/issues/"
+        log "Output format: $FORMAT"
+    fi
+    
+    echo "sync_log=$sync_log" >> "$sync_log"
+    echo "backlog_dir=$BACKLOG_DIR" >> "$sync_log"
+    echo "format=$FORMAT" >> "$sync_log"
+    
+    success "Sync framework initialized successfully"
+}
+
+# Main execution
+main() {
+    log "GitHub Issues Sync Tool"
+    log "======================="
+    
+    # Load configuration and detect repository
+    load_config
+    detect_repo
+    validate_repo
+    
+    # Setup directory structure
+    setup_backlog_dir
+    
+    # Perform sync
+    sync_issues
+    
+    log "Sync process completed"
+}
+
+# Script execution guard
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi

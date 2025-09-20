@@ -1,0 +1,16 @@
+{
+  "sprint": "sprint-22-branding-template-logic",
+  "phase": "COMPLETE",
+  "status": "closed",
+  "created": "2025-01-17T10:00:00Z",
+  "completed": "2025-01-17T15:50:00Z",
+  "description": "Add branding template logic to framework-slide-consultant",
+  "achievements": [
+    "Implemented template detection and loading system",
+    "Fixed YAML frontmatter tool naming issue",
+    "Set consulting template as default",
+    "Created 7 working presentations with templates",
+    "Distributed corrected agent to all domains"
+  ],
+  "key_fix": "YAML frontmatter had incorrect tool names causing execution failure"
+}

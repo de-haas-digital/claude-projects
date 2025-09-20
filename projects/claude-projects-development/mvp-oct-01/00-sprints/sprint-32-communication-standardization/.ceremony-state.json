@@ -1,0 +1,18 @@
+{
+  "sprint": "sprint-32-communication-standardization",
+  "goal": "Standardize communication domain to framework structure",
+  "phase": "planning",
+  "status": "active",
+  "created": "2025-09-18",
+  "gates": {
+    "design_approval": "pending",
+    "implementation_complete": "pending",
+    "validation_passed": "pending"
+  },
+  "deliverables": [
+    "Standardized communication domain structure",
+    "Migrated domain-specific folders",
+    "Consolidated sprint management",
+    "Updated documentation"
+  ]
+}
