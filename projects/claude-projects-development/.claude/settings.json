@@ -1,0 +1,42 @@
+{
+  "domain": "claude-projects-development",
+  "version": "2.0.0",
+  "description": "Development and builder domain for Claude Projects Framework",
+  "outputStyle": "claude-projects-builder",
+  "capabilities": {
+    "git_operations": false,
+    "component_creation": true,
+    "manifest_updates": true,
+    "architecture_building": true
+  },
+  "integration": {
+    "delegates_git_to": "claude-projects-deployment",
+    "works_with": ["claude-projects-deployment", "framework"],
+    "handles": ["building", "architecture", "component_creation"],
+    "forbidden": ["git_operations", "deployment"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": {
+          "tools": ["Write", "Edit", "MultiEdit"],
+          "patterns": ["*.md", "*.sh", "*.json"]
+        },
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/builder-auto-distribute.sh",
+            "timeout": 30,
+            "name": "builder-auto-distribute",
+            "description": "Automatically distributes framework components to appropriate repositories"
+          }
+        ]
+      }
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "sequential-thinking",
+    "obsidian"
+  ]
+}
