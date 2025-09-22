@@ -1,0 +1,147 @@
+{
+  "hooks": {
+    "userPromptSubmit": [
+      {
+        "type": "command",
+        "command": ".claude/hooks/prompt-framework-trigger-switch.sh",
+        "timeout": 5000,
+        "name": "framework-context-switch",
+        "description": "Framework context switching triggers (3-5s, Framework tier)"
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-approval-enforcement.sh",
+        "timeout": 8000,
+        "name": "framework-approval-enforcement",
+        "description": "Approval requirement enforcement (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-check-boundary.sh",
+        "timeout": 8000,
+        "name": "framework-boundary-check",
+        "description": "Repository boundary validation (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-enforce-initialization.sh",
+        "timeout": 8000,
+        "name": "framework-initialization-enforcement",
+        "description": "Project initialization enforcement (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-enforce-sprint-structure.sh",
+        "timeout": 8000,
+        "name": "framework-sprint-structure",
+        "description": "Sprint structure validation (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-install-validate.sh",
+        "timeout": 8000,
+        "name": "framework-install-validation",
+        "description": "Framework installation validation (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-validate-sprint-naming.sh",
+        "timeout": 8000,
+        "name": "framework-sprint-naming",
+        "description": "Sprint naming convention validation (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-validate-structure.sh",
+        "timeout": 8000,
+        "name": "framework-structure-validation",
+        "description": "Framework structure validation (5-8s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/pre-framework-obsidian-install.sh",
+        "timeout": 10000,
+        "name": "framework-obsidian-prerequisites",
+        "description": "Obsidian Terminal prerequisites validation (8-10s, Framework tier)"
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-design-approval-gate.sh",
+        "timeout": 10000,
+        "name": "framework-design-approval",
+        "description": "Design review and approval enforcement (8-10s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-sprint-closedown.sh",
+        "timeout": 10000,
+        "name": "framework-sprint-closedown",
+        "description": "Sprint completion validation (8-10s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-sync-docs.sh",
+        "timeout": 10000,
+        "name": "framework-docs-sync",
+        "description": "Documentation synchronization (8-10s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-trigger-docs.sh",
+        "timeout": 10000,
+        "name": "framework-docs-trigger",
+        "description": "Documentation generation triggers (8-10s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-trigger-validation.sh",
+        "timeout": 10000,
+        "name": "framework-validation-trigger",
+        "description": "Framework validation triggers (8-10s, Framework tier)"
+      },
+      {
+        "type": "command",
+        "command": ".claude/hooks/post-framework-obsidian-verify.sh",
+        "timeout": 15000,
+        "name": "framework-obsidian-verification",
+        "description": "Obsidian Terminal installation verification (10-15s, Framework tier)"
+      }
+    ],
+    "stop": [
+      {
+        "type": "command",
+        "command": ".claude/hooks/stop-framework-check-quality.sh",
+        "timeout": 8000,
+        "name": "framework-quality-check",
+        "description": "Quality gate enforcement (5-8s, Framework tier)"
+      }
+    ]
+  },
+  "obsidianIntegration": {
+    "sprint40": {
+      "validationScript": "projects/claude-projects-development/mvp-oct-01/00-sprints/sprint-40-obsidian-terminal-complete/99-artifacts/validate-obsidian-integration.sh",
+      "timeout": 25000,
+      "description": "Comprehensive end-to-end validation (20-25s, Builder tier)"
+    }
+  },
+  "performanceRequirements": {
+    "frameworkHooks": {
+      "maxTimeout": 10000,
+      "description": "Framework hooks limited to 10 seconds maximum"
+    },
+    "builderHooks": {
+      "maxTimeout": 30000,
+      "description": "Builder hooks limited to 30 seconds maximum"
+    }
+  },
+  "sprint56": {
+    "version": "1.0",
+    "performanceFirst": true,
+    "timeoutEnforcement": "strict",
+    "threeTierClassification": true
+  }
+}

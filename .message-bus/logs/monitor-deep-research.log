@@ -1,0 +1,20 @@
+🔄 Monitor starting - checking every 10s
+📥 Processing request: monitor-test-004
+   Service: test-service
+   From: claude-projects-development
+🔒 Request claimed
+🚀 Spawning headless Claude Code for request monitor-test-004
+✅ Spawned with PID: 87488
+📝 Log: /Users/stephan/GitHub/claude-projects/.message-bus/logs/20250917-043823-monitor-test-004.log
+⚠️ Error processing req-test-001.json
+📥 Processing request: req-test-migration-001
+   Service: market-research
+   From: lean-canvas
+🔒 Request claimed
+🚀 Spawning headless Claude Code for request req-test-migration-001
+✅ Spawned with PID: 87522
+📝 Log: /Users/stephan/GitHub/claude-projects/.message-bus/logs/20250917-043823-req-test-migration-001.log
+⚠️ Error processing req-test-001.json
+⚠️ Error processing req-test-001.json
+⚠️ Error processing req-test-001.json
+⚠️ Error processing req-test-001.json

@@ -1,0 +1,42 @@
+{
+  "domain": "claude-projects-deployment",
+  "version": "1.0.0",
+  "description": "Deployment and DevOps protection domain for Claude Projects Framework",
+  "default_style": "devops-safe-operations",
+  "capabilities": {
+    "git_operations": true,
+    "backup_recovery": true,
+    "manifest_enforcement": true,
+    "workspace_protection": true
+  },
+  "protected_paths": [
+    ".obsidian",
+    "ops",
+    "CLAUDE.md",
+    ".mcp.json",
+    ".claude/agents/claude-projects-*",
+    ".claude/scripts/builder-*",
+    ".claude/hooks/builder-*"
+  ],
+  "backup_config": {
+    "root": "~/.claude-backups",
+    "keep_count": 10,
+    "auto_backup": true
+  },
+  "manifest_files": {
+    "framework": "MANIFEST_FRAMEWORK.md",
+    "builder": "MANIFEST_BUILDER.md",
+    "projects": "MANIFEST_PROJECTS.md"
+  },
+  "hooks": {
+    "pre-checkout": "pre-checkout-protection.sh",
+    "post-checkout": "post-checkout-recovery.sh",
+    "pre-commit": "pre-commit-manifest-check.sh",
+    "pre-push": "pre-push-repository-guard.sh"
+  },
+  "integration": {
+    "works_with": ["claude-projects-development", "framework"],
+    "handles": ["git_operations", "deployment", "recovery"],
+    "delegates_to": []
+  }
+}
