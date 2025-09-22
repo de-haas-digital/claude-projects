@@ -1,0 +1,12 @@
+{
+  "mode": "single-repo",
+  "enabled": false,
+  "repository_name": "claude-projects",
+  "future_repositories": {
+    "framework": "claude-projects",
+    "development": "claude-projects-development",
+    "projects": "claude-projects-projects"
+  },
+  "distribution_rules": "See MANIFEST_*.md files for distribution rules when splitting",
+  "note": "Distribution engine is inactive in single-repo mode. Set mode to 'multi-repo' and enabled to true when ready to split."
+}

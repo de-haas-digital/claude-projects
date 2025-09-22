@@ -3,15 +3,17 @@
 # Distribution Engine - Central orchestration for framework asset distribution
 # Handles automatic distribution of framework components to appropriate domains
 # Integrates with MANIFEST rules and existing distribution scripts
+# Now supports single-repo mode where distribution is inactive
 
 set -e
 
 # Configuration
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 PROJECTS_DIR="$REPO_ROOT/projects"
-SCRIPTS_DIR="$REPO_ROOT/.claude/scripts"
-LOG_FILE="$REPO_ROOT/.claude/logs/distribution-engine.log"
-STATE_FILE="$REPO_ROOT/.claude/.distribution-state.json"
+SCRIPTS_DIR="$REPO_ROOT/projects/claude-projects-development/.claude/scripts"
+LOG_FILE="$REPO_ROOT/projects/claude-projects-development/.claude/logs/distribution-engine.log"
+STATE_FILE="$REPO_ROOT/projects/claude-projects-development/.claude/.distribution-state.json"
+CONFIG_FILE="$REPO_ROOT/.distribution-config"
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -269,6 +271,19 @@ distribute_asset() {
 
 # Command line interface
 main() {
+    # Check for single-repo mode
+    if [[ -f "$CONFIG_FILE" ]]; then
+        local repo_mode=$(grep '"mode"' "$CONFIG_FILE" | cut -d'"' -f4)
+        local enabled=$(grep '"enabled"' "$CONFIG_FILE" | cut -d':' -f2 | tr -d ' ,"')
+
+        if [[ "$repo_mode" == "single-repo" ]] || [[ "$enabled" == "false" ]]; then
+            echo -e "${GREEN}📦 Distribution Engine: Single-repo mode active${NC}"
+            echo -e "${YELLOW}   All assets remain in current repository${NC}"
+            echo -e "${BLUE}   Distribution skipped (preserved for future use)${NC}"
+            exit 0
+        fi
+    fi
+
     local asset_path=""
     local mode="auto"
 

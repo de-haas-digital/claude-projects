@@ -1,0 +1,27 @@
+{
+  "sprint": "sprint-44-single-repo-consolidation",
+  "phase": "architecture",
+  "status": "active",
+  "created": "2025-01-22T00:00:00Z",
+  "updated": "2025-01-22T00:00:00Z",
+  "activities": {
+    "architecture": {
+      "status": "in-progress",
+      "started": "2025-01-22T00:00:00Z",
+      "completed": null,
+      "deliverables": []
+    },
+    "operations": {
+      "status": "pending",
+      "started": null,
+      "completed": null,
+      "deliverables": []
+    },
+    "validation": {
+      "status": "pending",
+      "started": null,
+      "completed": null,
+      "deliverables": []
+    }
+  }
+}

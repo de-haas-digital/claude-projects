@@ -3,9 +3,9 @@
 **Version**: 4.0
 **Type**: Framework Installation
 
-## Repository Distribution Architecture
+## Repository Architecture
 
-This local environment is the development workspace for a three-repository system. Assets are distributed according to their prefixes: `framework-*` assets belong in the public FRAMEWORK repository, `builder-*` and `claude-projects-*` assets belong in the private BUILDER repository, and domain-specific assets stay in the PROJECTS repository. See MANIFEST_FRAMEWORK.md, MANIFEST_BUILDER.md, and MANIFEST_PROJECTS.md for detailed distribution rules.
+This is a single-repository system containing the complete Claude Projects Framework. All components - framework, development tools, and domain projects - are maintained in this unified repository. The structure supports future splitting into multiple repositories if needed. Distribution rules are documented in MANIFEST files but currently inactive. See .distribution-config for repository settings.
 
 ## Directory Structure
 
